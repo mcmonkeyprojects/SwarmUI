@@ -1103,7 +1103,6 @@ public class T2IModelClassSorter
         Remaps["hidream_o1_image"] = "hidream-o1";
         // ====================== kohya ss_network_module remaps ======================
         Remaps["networks.lora_minimax_h3"] = "minimax-h3/lora";
-        Remaps["MiniMax-H3-Image/lora"] = "minimax-h3-image/lora";
         Remaps["minimaxh3image"] = "minimax-h3-image/lora";
     }
 
