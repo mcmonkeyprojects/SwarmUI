@@ -90,7 +90,7 @@ public class UserImageHistoryHelper
                         long totalSeconds = double.IsFinite(durationMs) ? Math.Max(0, (long)(durationMs / 1000)) : 0;
                         string duration = totalSeconds >= 3600 ? $"{totalSeconds / 3600:00}:{totalSeconds / 60 % 60:00}:{totalSeconds % 60:00}" : $"{totalSeconds / 60:00}:{totalSeconds % 60:00}";
                         using MagickImage preview = new(tempPreviewPath);
-                        IDrawables<ushort> text = new Drawables().Font("src/wwwroot/fonts/Inter.woff2", FontStyleType.Normal, FontWeight.Bold, FontStretch.Normal).FontPointSize(32).TextAlignment(TextAlignment.Center);
+                        IDrawables<ushort> text = new Drawables().Font("src/wwwroot/fonts/Inter-Bold.ttf", FontStyleType.Normal, FontWeight.Bold, FontStretch.Normal).FontPointSize(32).TextAlignment(TextAlignment.Center);
                         ITypeMetric metrics = text.FontTypeMetrics($"Audio {duration}");
                         double baseline = 128 + (metrics.Ascent + metrics.Descent) / 2;
                         text.FillColor(new MagickColor("#27272a"));
