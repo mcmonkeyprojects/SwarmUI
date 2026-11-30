@@ -1015,9 +1015,13 @@ public class T2IModelClassSorter
         {
             return isFibo2(h);
         }});
-        Register(new() { ID = "ming-image", CompatClass = CompatMingImage, Name = "Ming Image", StandardWidth = 2048, StandardHeight = 2048, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "ming-image", CompatClass = CompatMingImage, Name = "Ming Image 0.1", StandardWidth = 2048, StandardHeight = 2048, IsThisModelOfClass = (m, h) =>
         {
             return isMingImage(h);
+        }});
+        Register(new() { ID = "ming-image-0.2", CompatClass = CompatMingImage, Name = "Ming Image 0.2", StandardWidth = 2048, StandardHeight = 2048, IsThisModelOfClass = (m, h) =>
+        {
+            return false;
         }});
         Register(new() { ID = "ming-image/vae", CompatClass = CompatMingImage, Name = "Ming Image VAE", StandardWidth = 2048, StandardHeight = 2048, IsThisModelOfClass = (m, h) =>
         {
