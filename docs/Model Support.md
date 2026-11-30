@@ -713,7 +713,7 @@ For upscaling with SD3, the `Refiner Do Tiling` parameter is highly recommended 
     - Download here: [Comfy-Org/Ming-Image](<https://huggingface.co/Comfy-Org/Ming-Image/blob/main/diffusion_models/ming_image_0.1_design_int8_convrot.safetensors>)
     - Or download 0.2 here: [Comfy-Org/Ming-Image/0.2](<https://huggingface.co/Comfy-Org/Ming-Image/blob/main/diffusion_models/ming_image_0.2_design_int8_convrot.safetensors>)
         - You will have to hit "Edit Metadata" and change architecture to "Ming Image 0.2" instead of 0.1, as this cannot be autodetected but it is a meaningful difference
-    - Or a "dekitchened" 0.2 that may run faster [Hippotes/Ming-Image-Experiments](<https://huggingface.co/Hippotes/Ming-Image-Experiments/blob/main/ming_image_0.2_design_int8_convrot_dekitchened.safetensors>) (Note: use with default or sage attention, not comfy kitchen attention)
+    - Or a "dekitchened" 0.2 that may have better quality [Hippotes/Ming-Image-Experiments](<https://huggingface.co/Hippotes/Ming-Image-Experiments/blob/main/ming_image_0.2_design_int8_convrot_dekitchened.safetensors>) (Note: use with default or sage attention, not comfy kitchen attention)
     - There is also a 'layer' model, not currently supported
 - Supports generating transparency (will break if image format is jpg)
 - VAE and text encoder will be automatically downloaded
