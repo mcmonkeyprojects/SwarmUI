@@ -711,11 +711,13 @@ For upscaling with SD3, the `Refiner Do Tiling` parameter is highly recommended 
 - [Ming Image](<https://huggingface.co/inclusionAI/Ming-Image-0.1-Design>) is supported in SwarmUI!
 - It is a 6B model intended for infographic generation
     - Download here: [Comfy-Org/Ming-Image](<https://huggingface.co/Comfy-Org/Ming-Image/blob/main/diffusion_models/ming_image_0.1_design_int8_convrot.safetensors>)
-    - Or download 0.2 here: [Comfy-Orig/Ming-Image/0.2](<https://huggingface.co/Comfy-Org/Ming-Image/blob/main/diffusion_models/ming_image_0.2_design_int8_convrot.safetensors>)
+    - Or download 0.2 here: [Comfy-Org/Ming-Image/0.2](<https://huggingface.co/Comfy-Org/Ming-Image/blob/main/diffusion_models/ming_image_0.2_design_int8_convrot.safetensors>)
         - You will have to hit "Edit Metadata" and change architecture to "Ming Image 0.2" instead of 0.1, as this cannot be autodetected but it is a meaningful difference
+    - Or a "dekitchened" 0.2 that may run faster [Hippotes/Ming-Image-Experiments](<https://huggingface.co/Hippotes/Ming-Image-Experiments/blob/main/ming_image_0.2_design_int8_convrot_dekitchened.safetensors>) (Note: use with default or sage attention, not comfy kitchen attention)
     - There is also a 'layer' model, not currently supported
 - Supports generating transparency (will break if image format is jpg)
 - VAE and text encoder will be automatically downloaded
+    - There is an alternate VAE that may produce better quality here: [Hippotes/Ming-Image-Experiments](<https://huggingface.co/Hippotes/Ming-Image-Experiments/tree/main/vae_finetune>)
 - **Parameters:**
     - **Prompt:** Likes JSON blocks, similar to ideogram
     - **CFG Scale:** `1`
