@@ -684,6 +684,14 @@ public abstract class ComfyUIAPIAbstractBackend : AbstractT2IBackend
                             Program.RequestRestart();
                         }
                     }
+                    else if (cleanCheckMessage.StartsWith("allocation on device 0 would exceed allowed memory"))
+                    {
+                        note = $"\n\n-- This looks like a memory issue. Check whether you have other programs competing for VRAM. This failure may leave a corrupt memory state and may benefit from a restart.";
+                        if (Program.ServerSettings.Maintenance.RestartOnGpuCriticalError)
+                        {
+                            Program.RequestRestart();
+                        }
+                    }
                     JObject errData = msg[1] as JObject;
                     string context = "";
                     if (errData.TryGetValue("node_id", out JToken nodeId) && !string.IsNullOrWhiteSpace($"{nodeId}"))
