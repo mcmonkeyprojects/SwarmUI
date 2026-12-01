@@ -398,6 +398,7 @@ public static class ModelsAPI
         {
             return refusal;
         }
+        using ManyReadOneWriteLock.WriteClaim claim = Program.RefreshLock.LockWrite();
         if (!File.Exists($"{WildcardsHelper.Folder}/{card}.txt"))
         {
             return new JObject() { ["error"] = "Model not found." };
@@ -438,6 +439,7 @@ public static class ModelsAPI
         {
             return refusal;
         }
+        using ManyReadOneWriteLock.WriteClaim claim = Program.RefreshLock.LockWrite();
         string path = $"{WildcardsHelper.Folder}/{card}.txt";
         string folder = Path.GetDirectoryName(path);
         Directory.CreateDirectory(folder);
