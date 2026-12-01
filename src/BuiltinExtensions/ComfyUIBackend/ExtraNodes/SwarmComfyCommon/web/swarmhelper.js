@@ -17,6 +17,10 @@ app.registerExtension({
                 button.name = value.hidden ? 'Show value' : 'Hide value';
                 node.setDirtyCanvas(true, true);
             }, { serialize: false });
+            button.serialize = false;
+            if (value.name == 'value') {
+                node.widgets.splice(node.widgets.indexOf(value) + 1, 0, node.widgets.pop());
+            }
         }
     }
 });
