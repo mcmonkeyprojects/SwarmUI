@@ -9,11 +9,14 @@ let swarmExecutingNode = null;
 app.registerExtension({
     name: 'SwarmUI.MediaInputVisibility',
     nodeCreated(node) {
-        if (['SwarmLoadImageB64', 'SwarmLoadVideoB64', 'SwarmLoadAudioB64'].includes(node.comfyClass)) {
-            node.flags.collapsed = true;
-        }
-        else if (['SwarmInputImage', 'SwarmInputVideo', 'SwarmInputAudio'].includes(node.comfyClass)) {
-            node.widgets.find(widget => widget.name == 'value').hidden = true;
+        if (['SwarmLoadImageB64', 'SwarmLoadVideoB64', 'SwarmLoadAudioB64', 'SwarmInputImage', 'SwarmInputVideo', 'SwarmInputAudio'].includes(node.comfyClass)) {
+            let value = node.widgets.find(widget => widget.name == 'value' || widget.name.endsWith('_base64'));
+            value.hidden = true;
+            let button = node.addWidget('button', 'Show value', null, () => {
+                value.hidden = !value.hidden;
+                button.name = value.hidden ? 'Show value' : 'Hide value';
+                node.setDirtyCanvas(true, true);
+            }, { serialize: false });
         }
     }
 });
