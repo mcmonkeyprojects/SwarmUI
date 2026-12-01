@@ -6,6 +6,18 @@ window.swarmApiDirect = api;
 let swarmSaveNodes = ['SwarmSaveImageWS', 'SwarmSaveAudioWS', 'SwarmSaveAnimatedWebpWS', 'SwarmSaveAnimationWS'];
 let swarmExecutingNode = null;
 
+app.registerExtension({
+    name: 'SwarmUI.MediaInputVisibility',
+    nodeCreated(node) {
+        if (['SwarmLoadImageB64', 'SwarmLoadVideoB64', 'SwarmLoadAudioB64'].includes(node.comfyClass)) {
+            node.flags.collapsed = true;
+        }
+        else if (['SwarmInputImage', 'SwarmInputVideo', 'SwarmInputAudio'].includes(node.comfyClass)) {
+            node.widgets.find(widget => widget.name == 'value').hidden = true;
+        }
+    }
+});
+
 function swarmSniffMime(bytes) {
     let ascii = (start, len) => String.fromCharCode(...bytes.slice(start, start + len));
     if (ascii(0, 4) == 'RIFF' && ascii(8, 4) == 'WEBP') {
