@@ -243,13 +243,11 @@ public class T2IModel(T2IModelHandler handler, string folderPath, string filePat
                 }
                 specSetEmptyable("lora_default_weight", Metadata.LoraDefaultWeight);
                 specSetEmptyable("lora_default_confinement", Metadata.LoraDefaultConfinement);
-                metaHeader["__spacer"] = "";
                 byte[] encode()
                 {
                     json["__metadata__"] = metaHeader;
                     return Encoding.UTF8.GetBytes(json.ToString(Newtonsoft.Json.Formatting.None));
                 }
-                byte[] headerBytes = encode();
                 void HandleResave(string path)
                 {
                     if (reader is null)
@@ -261,6 +259,8 @@ public class T2IModel(T2IModelHandler handler, string folderPath, string filePat
                         reader.ReadExactly(headerLen, 0, 8);
                         len = BitConverter.ToInt64(headerLen, 0);
                     }
+                    metaHeader["__spacer"] = "";
+                    byte[] headerBytes = encode();
                     Logs.Verbose($"Metadata resave: file at '{path}', header len is {len}, will save new header len {headerBytes.Length}");
                     if (headerBytes.Length <= len)
                     {
@@ -268,6 +268,7 @@ public class T2IModel(T2IModelHandler handler, string folderPath, string filePat
                         metaHeader["__spacer"] = new string(' ', (int)(len - headerBytes.Length));
                         headerBytes = encode();
                         reader.Dispose();
+                        reader = null;
                         using FileStream writer = File.OpenWrite(path);
                         writer.Seek(8, SeekOrigin.Begin);
                         writer.Write(headerBytes);
