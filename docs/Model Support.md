@@ -10,22 +10,17 @@
 [Flux.1](#black-forest-labs-flux1-models) | MMDiT | 2024 | Black Forest Labs | 12B | Partial | Outdated, High Quality for its time |
 [Flux.2](#flux-2) | MMDiT | 2025 | Black Forest Labs | 4B, 9B, 32B | Minimal | Recent, Incredible Quality, choice of speed or quality preference |
 [Chroma](#chroma) | MMDiT | 2025 | Lodestone Rock | 8.9B  | No | Recent, Decent Quality |
-[Chroma Radiance](#chroma-radiance) | Pixel MMDiT | 2025 | Lodestone Rock | 8.9B  | No | Recent, Bad Quality (WIP) |
-[Lumina 2.0](#lumina-2) | NextDiT | 2025 | Alpha-VLLM | 2.6B | Partial | Recent, Passable Quality |
 [Qwen Image](#qwen-image) | MMDiT | 2025 | Alibaba-Qwen | 20B | Minimal | Recent, Great Quality, very memory intense |
 [Hunyuan Image 2.1](#hunyuan-image-21) | MMDiT | 2025 | Tencent | 17B | No | Recent, Great Quality, very memory intense |
 [Z-Image](#z-image) | S3-DiT | 2025 | Tongyi MAI (Alibaba) | 6B | No | Recent, Great Quality, lightweight |
-[Kandinsky 5](#kandinsky-5) | DiT | 2025 | Kandinsky Lab | 6B | No | Recent, Decent Quality |
 [Anima](#anima) | DiT | 2026 | Circlestone Labs | 2B | WTF | Modern, very small, decent for anime |
 [HiDream O1](#hidream-o1) | "Pixel UiT" | 2026 | HiDream | 8B | Minimal | Modern, intelligent, fast, decent quality |
 [Ideogram 4](#ideogram-4) | DiT | 2026 | Ideogram AI | 9B | Yes | Modern, advanced on input understanding |
 [Krea 2](#krea-2) | DiT | 2026 | Krea AI | 12B | Yes | Modern, extremely smart and great quality |
-[Boogu](#boogu) | MMDiT | 2026 | Boogu | 10B | Minimal | Modern, fast |
 [Qwen Image 2.1](#qwen-image-21) | MMDiT | 2026 | Alibaba-Qwen | 7B | No | Modern, creative, slow |
 [Ming Image](#ming-image) | DiT | 2026 | InclusionAI | 6B | Minimal | Modern, intelligent but ugly |
 [Flux 3 Image](#flux-3-image) | DiT | 2026 | Black Forest Labs | 5.6B | Yes | Modern, intelligent but poor details |
 [MOSS Image](#moss-image) | DiT | 2026 | OpenMOSS | 5B | No | Modern, extremely capable |
-[Fibo 2](#bria-fibo-2) | DiT | 2026 | Bria | 8B | Minimal | Modern, meh quality |
 [MiniMax H3 Image](#minimax-h3-image) | DiT | 2026 | MiniMax AI | 20B | Minimal | Modern, intelligent but poor details |
 
 Old or bad options also tracked listed via [Obscure Model Support](/docs/Obscure%20Model%20Support.md):
@@ -42,6 +37,9 @@ Old or bad options also tracked listed via [Obscure Model Support](/docs/Obscure
 [Nvidia Cosmos Predict2](/docs/Obscure%20Model%20Support.md#cosmos-predict2) | DiT | 2025 | NVIDIA | 2B/14B | Partial | Just Bad |
 [HiDream i1](/docs/Obscure%20Model%20Support.md#hidream-i1) | MMDiT | 2025 | HiDream AI (Vivago) | 17B | Minimal | Good Quality, lost community attention |
 [OmniGen 2](/docs/Obscure%20Model%20Support.md#omnigen-2) | MLLM | 2025 | VectorSpaceLab | 7B | No | Modern, Decent Quality, quickly outclassed |
+[Chroma Radiance](/docs/Obscure%20Model%20Support.md#chroma-radiance) | Pixel MMDiT | 2025 | Lodestone Rock | 8.9B  | No | Recent, Bad Quality (WIP) |
+[Lumina 2.0](/docs/Obscure%20Model%20Support.md#lumina-2) | NextDiT | 2025 | Alpha-VLLM | 2.6B | Partial | Recent, Passable Quality |
+[Kandinsky 5](/docs/Obscure%20Model%20Support.md#kandinsky-5-image) | DiT | 2025 | Kandinsky Lab | 6B | No | Recent, Decent Quality |
 [Ovis](/docs/Obscure%20Model%20Support.md#ovis) | MMDiT | 2025 | AIDC-AI (Alibaba) | 7B | No | Passable quality, but outclassed on launch |
 [LongCat-Image](/docs/Obscure%20Model%20Support.md#longcat-image) | MMDiT | 2025 | LongCat | 6B | No | Passable quality, but outclassed on launch |
 [Zeta Chroma](/docs/Obscure%20Model%20Support.md#zeta-chroma) | Pixel S3-DiT | 2026 | Lodestone Rock | 6B | No | Modern, Pixel-space Z-Image variant |
@@ -50,6 +48,8 @@ Old or bad options also tracked listed via [Obscure Model Support](/docs/Obscure
 [ERNIE](/docs/Obscure%20Model%20Support.md#ernie) | DiT | 2026 | Baidu | 8B | Minimal | Modern, intelligent, good quality, fast |
 [Lens](/docs/Obscure%20Model%20Support.md#lens) | MMDiT | 2026 | Microsoft | 4B | Minimal | Modern, lightweight, eh quality |
 [SenseNova-U1](/docs/Obscure%20Model%20Support.md#sensenova) | "Pixel UiT" | 2026 | SenseNova | 8B | Minimal | Modern, very intelligent but bad details |
+[Boogu](/docs/Obscure%20Model%20Support.md#boogu) | MMDiT | 2026 | Boogu | 10B | Minimal | Modern, fast |
+[Fibo 2](/docs/Obscure%20Model%20Support.md#bria-fibo-2) | DiT | 2026 | Bria | 8B | Minimal | Modern, meh quality |
 
 - **Architecture** is the fundamental machine learning structure used for the model, UNet's were used in the past but DiT (Diffusion Transformers) are the modern choice
 - **Scale** is how big the model is - "B" for "Billion", so for example "2B" means "Two billion parameters".
@@ -352,52 +352,6 @@ For upscaling with SD3, the `Refiner Do Tiling` parameter is highly recommended 
     - **Sigma Shift:** Defaults to `1`
     - **Resolution:** `1024x1024` or nearby values. The *HD* models were trained extra on `1152x1152`.
 
-# Chroma Radiance
-
-- Chroma Radiance is a pixel-space model derived from Flux, and is supported in SwarmUI
-    - It is a work in progress, expect quality to be limited for now
-    - Download here [lodestones/Chroma1-Radiance](<https://huggingface.co/lodestones/Chroma1-Radiance/tree/main>)
-        - Model files goes in `diffusion_models`
-    - It does not use a VAE
-- **Parameters**
-    - **CFG Scale:** around `3.5`
-    - **Sampler:** Defaults to regular `Euler`
-    - **Scheduler:** Defaults to `Beta`
-    - **Steps:** Normal step counts work, higher is recommended to reduce quality issues
-    - **Sigma Shift:** Defaults to `1`. Set to `0` to explicitly remove shift and use the underlying comfy default behavior.
-    - **Prompt:** Long and detailed prompts are recommended.
-    - **Negative Prompt:** Due to the model's experimental early train status, a good negative prompt is essential.
-        - Official example: `This low quality greyscale unfinished sketch is inaccurate and flawed. The image is very blurred and lacks detail with excessive chromatic aberrations and artifacts. The image is overly saturated with excessive bloom. It has a toony aesthetic with bold outlines and flat colors.`
-
-# Lumina 2
-
-![img](/docs/images/models/lumina-2.png)
-*(Generated with the `highest degree of image-text alignment` preprompt, CFG=4, SigmaShift=6, Steps=20)*
-
-- Lumina 2 is an image diffusion transformer model, similar in structure to SD3/Flux/etc. rectified flow DiTs, with an LLM (Gemma 2 2B) as its input handler.
-- It is a 2.6B model, similar size to SDXL or SD3.5M, much smaller than Flux or SD3.5L
-- You can download the Comfy Org repackaged version of the model for use in SwarmUI here: <https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/blob/main/all_in_one/lumina_2.safetensors>
-    - Or the `diffusion_models` variant <https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/blob/main/split_files/diffusion_models/lumina_2_model_bf16.safetensors> (this version will by default load in fp8, and run a bit faster on 40xx cards)
-- Because of the LLM input, you have to prompt it like an LLM.
-    - This means `a cat` yields terrible results, instead give it: `You are an assistant designed to generate superior images with the superior degree of image-text alignment based on textual prompts or user prompts. <Prompt Start> a cat` to get good results
-    - Lumina's published reference list of prompt prefixes from [source code](https://github.com/Alpha-VLLM/Lumina-Image-2.0/blob/main/sample.py#L246):
-        - `You are an assistant designed to generate high-quality images with the highest degree of image-text alignment based on textual prompts. <Prompt Start> `
-        - `You are an assistant designed to generate high-quality images based on user prompts. <Prompt Start> `
-        - `You are an assistant designed to generate high-quality images with highest degree of aesthetics based on user prompts. <Prompt Start> `
-        - `You are an assistant designed to generate superior images with the superior degree of image-text alignment based on textual prompts or user prompts. <Prompt Start> `
-        - `You are an assistant designed to generate four high-quality images with highest degree of aesthetics arranged in 2x2 grids based on user prompts. <Prompt Start> `
-        - You can absolutely make up your own though.
-        - For longer prompts the prefix becomes less needed.
-- The model uses the Flux.1 VAE
-- **Parameters:**
-    - **CFG**: 4 is their base recommendation
-    - **Sigma Shift:** The default is `6` per Lumina reference script, Comfy recommends `3` for use with lower step counts, so you can safely mess with this parameter if you want to. 6 seems to be generally better for structure, while 3 is better for fine details by sacrificing structure, but may have unwanted artifacts. Raising step count reduces some artifacts.
-    - **Steps:** The usual 20 steps is fine, but reference Lumina script uses 250(?!) by default (it has a weird sampler that is akin to Euler at 36 steps actually supposedly?)
-        - Quick initial testing shows that raising steps high doesn't work any particularly different on this model than others, but the model at SigmaShift=6 produces some noise artifacts at regular 20 steps, raising closer to 40 cuts those out.
-    - **Renorm CFG:** Lumina 2 reference code sets a new advanced parameter `Renorm CFG` to 1. This is available in Swarm under `Advanced Sampling`.
-        - The practical difference is subjective and hard to predict, but enabling it seems to tend towards more fine detail
-
-
 # Qwen Image
 
 ![img](/docs/images/models/qwen-image.jpg)
@@ -571,16 +525,6 @@ For upscaling with SD3, the `Refiner Do Tiling` parameter is highly recommended 
     - Despite being a Union controlnet, the Union Type parameter is not used.
     - Because it is "Model Patch" based, the Start and End parameters also do not work.
 
-# Kandinsky 5
-
-- Kandinsky 5 Image Lite is supported in SwarmUI
-    - Also the video models, docs [in the video model support doc](/docs/Video%20Model%20Support.md#kandinsky-5)
-- There are multiple variants, pick one to download from here: [kandinskylab/kandinsky-50-image-lite](<https://huggingface.co/collections/kandinskylab/kandinsky-50-image-lite>)
-- **Parameters:**
-    - **CFG Scale:** regular CFG such as `5` works.
-    - **Steps:** Regular 20+ steps.
-    - **Resolution:** Side length 1024.
-
 # Anima
 
 - [Anima by Circlestone Labs](<https://huggingface.co/circlestone-labs/Anima>) is a 2B anime model build on Cosmos, and it is fully supported in SwarmUI.
@@ -684,28 +628,6 @@ For upscaling with SD3, the `Refiner Do Tiling` parameter is highly recommended 
     - **Scheduler:** Default is fine.
     - **Sigma Shift:** Defaults to `1.15`
 
-# Boogu
-
-![img](/docs/images/models2/boogu.jpg)
-
-- [Boogu](<https://huggingface.co/Boogu>) is supported in SwarmUI!
-- It is a 10B model, derived from OmniGen, that comes in three separate variants - **Base**, **Edit**, and **Turbo**:
-    - **Base**: [Comfy-Org/Boogu-Image - Base FP8](<https://huggingface.co/Comfy-Org/Boogu-Image/resolve/main/diffusion_models/boogu_image_base_fp8_scaled.safetensors>)
-    - **Turbo** - very fast, low step counts: [Comfy-Org/Boogu-Image - Turbo FP8](<https://huggingface.co/Comfy-Org/Boogu-Image/resolve/main/diffusion_models/boogu_image_turbo_fp8_scaled.safetensors>)
-        - Or the NVFP4 (6 gigs) here: [Comfy-Org/Boogu-Image - Turbo nvfp4](<https://huggingface.co/Comfy-Org/Boogu-Image/resolve/main/diffusion_models/boogu_image_turbo_nvfp4.safetensors>)
-    - **Edit** - image editing, takes a prompt image as a reference: [Comfy-Org/Boogu-Image - Edit FP8](<https://huggingface.co/Comfy-Org/Boogu-Image/resolve/main/diffusion_models/boogu_image_edit_fp8_scaled.safetensors>)
-        - Or the NVFP4 (6 gigs) here: [Comfy-Org/Boogu-Image - Edit nvfp4](<https://huggingface.co/Comfy-Org/Boogu-Image/resolve/main/diffusion_models/boogu_image_edit_nvfp4.safetensors>)
-    - **Edit Turbo** - image editing, takes a prompt image as a reference, turbo step/cfg handling: [Comfy-Org/Boogu-Image - Edit Turbo int8](<https://huggingface.co/Comfy-Org/Boogu-Image/blob/main/diffusion_models/boogu_image_edit_turbo_int8_convrot.safetensors>)
-- Uses the Flux.1 VAE and a Qwen3-VL8B text encoder, both downloaded and handled automatically.
-- For editing, use the `Edit` model and give it a prompt image - SwarmUI automatically wires it in as the reference.
-- **Parameters:** recommendations differ between the Base, Edit, and Turbo models:
-    - **Sampler:** For Turbo, use LCM, otherwise default is fine, DPM++ 2M is recommended as a bit better than Euler for these models.
-    - **Scheduler:** For Turbo, use SGM Uniform, otherwise default is fine.
-    - **CFG Scale:** For Turbo, `1`, otherwise normal CFG ranges (around `4`).
-    - **Steps:** For Turbo, `4` is recommended, otherwise `20` as normal.
-    - **Resolution:** Side length `1024` is the default.
-    - **Sigma Shift:** Default is `3.16`.
-
 # Ming Image
 
 - [Ming Image](<https://huggingface.co/inclusionAI/Ming-Image-0.1-Design>) is supported in SwarmUI!
@@ -768,24 +690,6 @@ For upscaling with SD3, the `Refiner Do Tiling` parameter is highly recommended 
     - **Steps:** normal ranges like `20` though higher may be needed for the raw models
     - **Resolution:** `1024`, lower values down to 256 work as expected, higher values are quite variable
     - **SkipLayerGuidance:** The OpenMOSS team recommends skip layer guidance with Scale set to `0` and Layer Target set to `22`, but the benefit is questionable. This is available in Swarm's extension list if you'd like to try it.
-
-# Bria Fibo 2
-
-![img](/docs/images/models2/fibo2.jpg)
-
-- [Fibo 2](<https://huggingface.co/briaai/Fibo-2.0-dev>) is supported in SwarmUI!
-- It is an 8B model with a "dev" model and an Edit model
-    - Download here [Comfy-Org/Fibo-2.0](<https://huggingface.co/Comfy-Org/Fibo-2.0/tree/main/diffusion_models>)
-    - int8_convrot recommended
-    - You can probably ignore dev and just grab the Edit, it does regular t2i fine
-    - Save in `diffusion_models`
-- The VAE (Flux 2) and Text Encoder (Qwen 3 VL 4B) will be automatically downloaded
-- **Parameters:**
-    - **Prompt:** This model was trained for very long JSON prompts.
-        - It works without those, but the quality and understanding is poor.
-    - **CFG Scale:** `1`
-    - **Steps:** `8` or higher for dev, `4` for edit
-    - **Resolution:** defaults to `1024` but can do anywhere from `256` to `1536` well, starts losing coherence above that but not unusuable
 
 # MiniMax H3 Image
 
@@ -878,6 +782,11 @@ For upscaling with SD3, the `Refiner Do Tiling` parameter is highly recommended 
 ### Cosmos Predict2
 ### OmniGen 2
 ### Ovis
+### Chroma Radiance
+### Lumina 2
+### Kandinsky 5
+### Boogu
+### Bria Fibo 2
 # ERNIE
 # Lens
 These obscure/old/bad/unpopular/etc. models have been moved to [Obscure Model Support](/docs/Obscure%20Model%20Support.md)
