@@ -1154,6 +1154,7 @@ public static class AdminAPI
             "password_set_by_admin": true, // false if set by user
             "settings": { ... }, // User settings, same format as GetUserSettings
             "oauth_email": "", // OAuth email associated with the user, if any
+            "total_gen_time_seconds": 0, // total backend generation time, excluding model loading
             "max_t2i": 32 // actual value of max t2i simultaneous, calculated from current roles and available backends
         """)]
     [API.APINonfinalMark]
@@ -1171,6 +1172,7 @@ public static class AdminAPI
             ["password_set_by_admin"] = user.Data.IsPasswordSetByAdmin,
             ["settings"] = AutoConfigToParamData(user.Settings, false),
             ["oauth_email"] = user.Data.OAuthEmail,
+            ["total_gen_time_seconds"] = user.Data.TotalGenTimeSeconds,
             ["max_t2i"] = user.CalcMaxT2ISimultaneous
         };
     }
