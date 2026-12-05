@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using FreneticUtilities.FreneticExtensions;
 using Newtonsoft.Json.Linq;
 using SwarmUI.Core;
@@ -1879,7 +1880,7 @@ public class WorkflowGeneratorSteps
                             newSegmentNode = g.CreateNode("SwarmYoloDetection", new JObject()
                             {
                                 ["image"] = g.CurrentMedia.Path,
-                                ["model_name"] = fullname,
+                                ["model_name"] = fullname.Replace('\\', '/').Replace("/", g.ModelFolderFormat ?? $"{Path.DirectorySeparatorChar}"),
                                 ["index"] = index,
                                 ["class_filter"] = classFilter,
                                 ["sort_order"] = g.UserInput.Get(T2IParamTypes.SegmentSortOrder, "left-right"),
