@@ -18,6 +18,7 @@ class ModelClass {
     constructor(data, compatClass) {
         this.id = data.id;
         this.name = data.name;
+        this.docsUrl = data.docs_url;
         this.compatClass = compatClass;
         this.standardWidth = data.standard_width;
         this.standardHeight = data.standard_height;
@@ -784,6 +785,10 @@ class ModelBrowserWrapper {
                 callback(result, model);
             }
             return result;
+        }
+        let docsUrl = modelsHelpers.modelClasses[model.data.architecture]?.docsUrl;
+        if (docsUrl) {
+            buttons.push({ label: 'View Model Type Docs', onclick: () => window.open(docsUrl, '_blank') });
         }
         let isCorrect = this.subType == 'Stable-Diffusion' || isModelArchCorrect(model.data);
         let interject = '';
