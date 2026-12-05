@@ -15,20 +15,20 @@ This doc tracks specifically the old, bad, unpopular, etc. models that are suppo
 [Nvidia Sana](#nvidia-sana) | DiT | 2024 | NVIDIA | 1.6B | No | Just Bad |
 [Nvidia Cosmos Predict2](#cosmos-predict2) | DiT | 2025 | NVIDIA | 2B/14B | Partial | Just Bad |
 [HiDream i1](#hidream-i1) | MMDiT | 2025 | HiDream AI (Vivago) | 17B | Minimal | Good Quality, lost community attention |
-[OmniGen 2](#omnigen-2) | MLLM | 2025 | VectorSpaceLab | 7B | No | Modern, Decent Quality, quickly outclassed |
-[Chroma Radiance](#chroma-radiance) | Pixel MMDiT | 2025 | Lodestone Rock | 8.9B  | No | Recent, Bad Quality (WIP) |
-[Lumina 2.0](#lumina-2) | NextDiT | 2025 | Alpha-VLLM | 2.6B | Partial | Recent, Passable Quality |
-[Kandinsky 5](#kandinsky-5-image) | DiT | 2025 | Kandinsky Lab | 6B | No | Recent, Decent Quality |
+[OmniGen 2](#omnigen-2) | MLLM | 2025 | VectorSpaceLab | 7B | No | Decent Quality, quickly outclassed |
+[Chroma Radiance](#chroma-radiance) | Pixel MMDiT | 2025 | Lodestone Rock | 8.9B  | No | Recent, Bad Quality (WIP, abandoned) |
+[Lumina 2.0](#lumina-2) | NextDiT | 2025 | Alpha-VLLM | 2.6B | Partial | Passable Quality, but outclassed |
+[Kandinsky 5](#kandinsky-5-image) | DiT | 2025 | Kandinsky Lab | 6B | No | Decent Quality, but outclassed |
 [Ovis](#ovis) | MMDiT | 2025 | AIDC-AI (Alibaba) | 7B | No | Passable quality, but outclassed on launch |
 [LongCat-Image](#longcat-image) | MMDiT | 2025 | LongCat | 6B | No | Passable quality, but outclassed on launch |
-[Zeta Chroma](#zeta-chroma) | Pixel S3-DiT | 2026 | Lodestone Rock | 6B | No | Modern, Pixel-space Z-Image variant |
-[PixelDiT](#pixeldit) | Pixel DiT | 2026 | NVIDIA | 1.3B | Minimal | Modern, fast, pixel-space, but very bad relative quality on launch |
+[Zeta Chroma](#zeta-chroma) | Pixel S3-DiT | 2026 | Lodestone Rock | 6B | No | Interesting concept (WIP, abandoned) |
+[PixelDiT](#pixeldit) | Pixel DiT | 2026 | NVIDIA | 1.3B | Minimal | Fast, pixel-space, but very bad relative quality on launch |
 [MageFlow](#mageflow) | MMDiT | 2026 | Microsoft | 4B | No | Very bad quality compared to contemporary models |
-[ERNIE](#ernie) | DiT | 2026 | Baidu | 8B | Minimal | Modern, intelligent, good quality, fast |
-[Lens](#lens) | MMDiT | 2026 | Microsoft | 4B | Minimal | Modern, lightweight, eh quality |
+[ERNIE](#ernie) | DiT | 2026 | Baidu | 8B | Minimal | Intelligent, good quality, fast, outclassed quickly |
+[Lens](#lens) | MMDiT | 2026 | Microsoft | 4B | Minimal | Lightweight, eh quality |
 [SenseNova-U1](#sensenova) | "Pixel UiT" | 2026 | SenseNova | 8B | Minimal | Modern, very intelligent but bad details |
-[Boogu](#boogu) | MMDiT | 2026 | Boogu | 10B | Minimal | Modern, fast |
-[Fibo 2](#bria-fibo-2) | DiT | 2026 | Bria | 8B | Minimal | Modern, meh quality |
+[Boogu](#boogu) | MMDiT | 2026 | Boogu | 10B | Minimal | Fast, decent quality but outclassed on launch |
+[Fibo 2](#bria-fibo-2) | DiT | 2026 | Bria | 8B | Minimal | Meh quality, outclassed on launch |
 
 Obscure video models are tracked at the [Video Models heading](#video-models)
 

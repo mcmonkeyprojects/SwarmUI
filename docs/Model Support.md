@@ -24,32 +24,7 @@
 [MiniMax H3 Image](#minimax-h3-image) | DiT | 2026 | MiniMax AI | 20B | Minimal | Modern, intelligent but poor details |
 
 Old or bad options also tracked listed via [Obscure Model Support](/docs/Obscure%20Model%20Support.md):
-
-| Model | Architecture | Year | Author | Scale | Censored? | Quality/Status |
-| ----  | ---- | ---- | ---- | ---- | ---- | ---- |
-[Stable Diffusion v1 and v2](/docs/Obscure%20Model%20Support.md#stable-diffusion-v1-and-v2) | unet | 2022 | Stability AI | 1B | No | Outdated |
-[Stable Diffusion v1 Inpainting Models](/docs/Obscure%20Model%20Support.md#stable-diffusion-v1-inpainting-models) | unet | 2022 | RunwayML | 1B | No | Outdated |
-[Segmind SSD 1B](/docs/Obscure%20Model%20Support.md#segmind-ssd-1b) | unet | 2023 | Segmind | 1B | Partial | Outdated |
-[Stable Cascade](/docs/Obscure%20Model%20Support.md#stable-cascade) | unet cascade | 2024 | Stability AI | 5B | Partial | Outdated |
-[PixArt Sigma](/docs/Obscure%20Model%20Support.md#pixart-sigma) | DiT | 2024 | PixArt | 1B | ? | Outdated |
-[AuraFlow](/docs/Obscure%20Model%20Support.md#auraflow) | MMDiT | 2024 | Fal.AI | 6B | Yes | Outdated |
-[Nvidia Sana](/docs/Obscure%20Model%20Support.md#nvidia-sana) | DiT | 2024 | NVIDIA | 1.6B | No | Just Bad |
-[Nvidia Cosmos Predict2](/docs/Obscure%20Model%20Support.md#cosmos-predict2) | DiT | 2025 | NVIDIA | 2B/14B | Partial | Just Bad |
-[HiDream i1](/docs/Obscure%20Model%20Support.md#hidream-i1) | MMDiT | 2025 | HiDream AI (Vivago) | 17B | Minimal | Good Quality, lost community attention |
-[OmniGen 2](/docs/Obscure%20Model%20Support.md#omnigen-2) | MLLM | 2025 | VectorSpaceLab | 7B | No | Modern, Decent Quality, quickly outclassed |
-[Chroma Radiance](/docs/Obscure%20Model%20Support.md#chroma-radiance) | Pixel MMDiT | 2025 | Lodestone Rock | 8.9B  | No | Recent, Bad Quality (WIP) |
-[Lumina 2.0](/docs/Obscure%20Model%20Support.md#lumina-2) | NextDiT | 2025 | Alpha-VLLM | 2.6B | Partial | Recent, Passable Quality |
-[Kandinsky 5](/docs/Obscure%20Model%20Support.md#kandinsky-5-image) | DiT | 2025 | Kandinsky Lab | 6B | No | Recent, Decent Quality |
-[Ovis](/docs/Obscure%20Model%20Support.md#ovis) | MMDiT | 2025 | AIDC-AI (Alibaba) | 7B | No | Passable quality, but outclassed on launch |
-[LongCat-Image](/docs/Obscure%20Model%20Support.md#longcat-image) | MMDiT | 2025 | LongCat | 6B | No | Passable quality, but outclassed on launch |
-[Zeta Chroma](/docs/Obscure%20Model%20Support.md#zeta-chroma) | Pixel S3-DiT | 2026 | Lodestone Rock | 6B | No | Modern, Pixel-space Z-Image variant |
-[PixelDiT](/docs/Obscure%20Model%20Support.md#pixeldit) | Pixel DiT | 2026 | NVIDIA | 1.3B | Minimal | Modern, fast, pixel-space, but very bad relative quality on launch |
-[MageFlow](/docs/Obscure%20Model%20Support.md#mageflow) | MMDiT | 2026 | Microsoft | 4B | No | Very bad quality compared to contemporary models |
-[ERNIE](/docs/Obscure%20Model%20Support.md#ernie) | DiT | 2026 | Baidu | 8B | Minimal | Modern, intelligent, good quality, fast |
-[Lens](/docs/Obscure%20Model%20Support.md#lens) | MMDiT | 2026 | Microsoft | 4B | Minimal | Modern, lightweight, eh quality |
-[SenseNova-U1](/docs/Obscure%20Model%20Support.md#sensenova) | "Pixel UiT" | 2026 | SenseNova | 8B | Minimal | Modern, very intelligent but bad details |
-[Boogu](/docs/Obscure%20Model%20Support.md#boogu) | MMDiT | 2026 | Boogu | 10B | Minimal | Modern, fast |
-[Fibo 2](/docs/Obscure%20Model%20Support.md#bria-fibo-2) | DiT | 2026 | Bria | 8B | Minimal | Modern, meh quality |
+- [Stable Diffusion v1 and v2](/docs/Obscure%20Model%20Support.md#stable-diffusion-v1-and-v2), [Stable Diffusion v1 Inpainting Models](/docs/Obscure%20Model%20Support.md#stable-diffusion-v1-inpainting-models), [Segmind SSD 1B](/docs/Obscure%20Model%20Support.md#segmind-ssd-1b), [Stable Cascade](/docs/Obscure%20Model%20Support.md#stable-cascade), [PixArt Sigma](/docs/Obscure%20Model%20Support.md#pixart-sigma), [AuraFlow](/docs/Obscure%20Model%20Support.md#auraflow), [Nvidia Sana](/docs/Obscure%20Model%20Support.md#nvidia-sana), [Nvidia Cosmos Predict2](/docs/Obscure%20Model%20Support.md#cosmos-predict2), [HiDream i1](/docs/Obscure%20Model%20Support.md#hidream-i1), [OmniGen 2](/docs/Obscure%20Model%20Support.md#omnigen-2), [Chroma Radiance](/docs/Obscure%20Model%20Support.md#chroma-radiance), [Lumina 2.0](/docs/Obscure%20Model%20Support.md#lumina-2), [Kandinsky 5](/docs/Obscure%20Model%20Support.md#kandinsky-5-image), [Ovis](/docs/Obscure%20Model%20Support.md#ovis), [LongCat-Image](/docs/Obscure%20Model%20Support.md#longcat-image), [Zeta Chroma](/docs/Obscure%20Model%20Support.md#zeta-chroma), [PixelDiT](/docs/Obscure%20Model%20Support.md#pixeldit), [MageFlow](/docs/Obscure%20Model%20Support.md#mageflow), [ERNIE](/docs/Obscure%20Model%20Support.md#ernie), [Lens](/docs/Obscure%20Model%20Support.md#lens), [SenseNova-U1](/docs/Obscure%20Model%20Support.md#sensenova), [Boogu](/docs/Obscure%20Model%20Support.md#boogu), [Fibo 2](/docs/Obscure%20Model%20Support.md#bria-fibo-2).
 
 - **Architecture** is the fundamental machine learning structure used for the model, UNet's were used in the past but DiT (Diffusion Transformers) are the modern choice
 - **Scale** is how big the model is - "B" for "Billion", so for example "2B" means "Two billion parameters".
