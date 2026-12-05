@@ -11,8 +11,8 @@
 
 Support for image models and technical formats is documented in [the Model Support doc](/docs/Model%20Support.md), as well as explanation of the table columns above
 
-Old or bad options also tracked listed via [Obscure Model Support](/docs/Obscure%20Model%20Support.md):
-- [Stable Video Diffusion](/docs/Obscure%20Model%20Support.md#stable-video-diffusion), [Genmo Mochi 1](/docs/Obscure%20Model%20Support.md#genmo-mochi-1-text2video), [Nvidia Cosmos](/docs/Obscure%20Model%20Support.md#nvidia-cosmos), [Kandinsky 5](/docs/Obscure%20Model%20Support.md#kandinsky-5).
+- Old or bad options also tracked listed via [Obscure Model Support](/docs/Obscure%20Model%20Support.md):
+    - [Stable Video Diffusion](/docs/Obscure%20Model%20Support.md#stable-video-diffusion), [Genmo Mochi 1](/docs/Obscure%20Model%20Support.md#genmo-mochi-1-text2video), [Nvidia Cosmos](/docs/Obscure%20Model%20Support.md#nvidia-cosmos), [Kandinsky 5](/docs/Obscure%20Model%20Support.md#kandinsky-5).
 
 ## Current Recommendations
 
