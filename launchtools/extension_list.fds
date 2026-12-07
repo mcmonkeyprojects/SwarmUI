@@ -470,3 +470,14 @@ H3SeamMatch:
     - nodes
     # Vibecoded, questionable implementation
     - low quality
+
+Omnichar:
+    author: Omnichar
+    description: Consistent .char characters on the Generate tab, and a tab to train LoRAs on your own GPU.
+    url: https://github.com/omnichar/SwarmUI-Omnichar
+    license: MIT
+    tags:
+    - parameters
+    - tabs
+    - ui
+    - nodes
