@@ -386,7 +386,7 @@ public class User
         public OutpathFillHelper(T2IParamInput user_input, User user, string batchId)
         {
             UserInput = user_input;
-            ExtraMetaSimplified = user_input.ExtraMeta.ToDictionary(p => T2IParamTypes.CleanTypeName(p.Key), p => p.Value);
+            ExtraMetaSimplified = user_input.ExtraMeta.Select(p => (T2IParamTypes.CleanTypeName(p.Key), p.Value)).PairsToDictionary(false);
             LinkedUser = user;
             BatchID = batchId;
             SkipFolders = LinkedUser?.Settings?.OutPathBuilder?.ModelPathsSkipFolders ?? false;
