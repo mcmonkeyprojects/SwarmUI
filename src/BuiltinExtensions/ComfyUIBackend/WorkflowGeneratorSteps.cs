@@ -1549,13 +1549,26 @@ public class WorkflowGeneratorSteps
         {
             (string boundsNode, string croppedMask, string masked, string scaledImage) = g.MaskShrunkInfo;
             g.MaskShrunkInfo = new(null, null, null, null);
-            if (boundsNode is not null)
+            if (boundsNode is not null || (g.UserInput.Get(T2IParamTypes.InitImageRecompositeMask, true) && g.FinalMask is not null && !g.NodeHelpers.ContainsKey("recomposite_mask_result")))
             {
-                imgIn = g.RecompositeCropped(boundsNode, [croppedMask, 0], g.BasicInputImage.Path, imgIn);
-            }
-            else if (g.UserInput.Get(T2IParamTypes.InitImageRecompositeMask, true) && g.FinalMask is not null && !g.NodeHelpers.ContainsKey("recomposite_mask_result"))
-            {
-                imgIn = g.CompositeMask(g.BasicInputImage.Path, imgIn, g.FinalMask);
+                JArray baseImage = g.BasicInputImage.Path;
+                if (g.UserInput.TryGet(T2IParamTypes.BatchSize, out int batchSize) && batchSize > 1)
+                {
+                    string batchNode = g.CreateNode("RepeatImageBatch", new JObject()
+                    {
+                        ["image"] = baseImage,
+                        ["amount"] = batchSize
+                    });
+                    baseImage = [batchNode, 0];
+                }
+                if (boundsNode is not null)
+                {
+                    imgIn = g.RecompositeCropped(boundsNode, [croppedMask, 0], baseImage, imgIn);
+                }
+                else
+                {
+                    imgIn = g.CompositeMask(baseImage, imgIn, g.FinalMask);
+                }
             }
             g.NodeHelpers["recomposite_mask_result"] = $"{imgIn[0]}";
             return imgIn;
