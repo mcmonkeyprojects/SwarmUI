@@ -739,6 +739,37 @@ body.small-window > .tab-content.tab-hundred {
     display: inline-block;
     margin-bottom: 0;
 }
+.gen-tab-layout-config {
+    overflow-x: auto;
+}
+.gen-tab-layout-table {
+    width: 100%;
+}
+.gen-tab-layout-table .gen-tab-layout-group-title th {
+    border-top: 0.75rem solid var(--background);
+    background-color: var(--background-soft);
+    text-align: left;
+}
+.gen-tab-layout-table .gen-tab-layout-drag-cell {
+    min-width: 0;
+    width: 2.5rem;
+}
+.gen-tab-layout-drag-handle {
+    cursor: grab;
+    touch-action: none;
+}
+.gen-tab-layout-config-dragging {
+    cursor: grabbing;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.gen-tab-layout-dragging {
+    opacity: 0.5;
+    outline: 2px dashed var(--emphasis);
+}
+.gen-tab-layout-dragging .gen-tab-layout-drag-handle {
+    cursor: grabbing;
+}
 .settings-container {
     padding-left: 1rem;
     padding-top: 1rem;

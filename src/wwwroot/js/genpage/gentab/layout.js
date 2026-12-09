@@ -1263,22 +1263,94 @@ class GenTabLayout {
         }
     }
 
+    startRowDrag(e, tab) {
+        if (e.button != 0 || !e.isPrimary) {
+            return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        let area = this.layoutConfigArea;
+        let row = getRequiredElementById(`tabconfig_${tab.id}_row`);
+        let originalGroup = row.parentElement;
+        let originalNext = row.nextElementSibling;
+        let pointerId = e.pointerId;
+        row.classList.add('gen-tab-layout-dragging');
+        area.classList.add('gen-tab-layout-config-dragging');
+        area.setPointerCapture(pointerId);
+        let move = (e) => {
+            if (e.pointerId != pointerId) {
+                return;
+            }
+            let target = document.elementFromPoint(e.clientX, e.clientY);
+            let group = target?.closest('.gen-tab-layout-group');
+            if (!group || !area.contains(group)) {
+                return;
+            }
+            let targetRow = target.closest('tr');
+            if (targetRow == row) {
+                return;
+            }
+            if (targetRow && targetRow.dataset.tabId) {
+                let bounds = targetRow.getBoundingClientRect();
+                group.insertBefore(row, e.clientY < bounds.top + bounds.height / 2 ? targetRow : targetRow.nextElementSibling);
+            }
+            else {
+                group.insertBefore(row, group.querySelector('[data-tab-id]'));
+            }
+        };
+        let finish = (e) => {
+            if (e.pointerId != pointerId) {
+                return;
+            }
+            if (e.type == 'pointerup') {
+                move(e);
+            }
+            area.removeEventListener('pointermove', move);
+            area.removeEventListener('pointerup', finish);
+            area.removeEventListener('pointercancel', finish);
+            area.removeEventListener('lostpointercapture', finish);
+            row.classList.remove('gen-tab-layout-dragging');
+            area.classList.remove('gen-tab-layout-config-dragging');
+            if (area.hasPointerCapture(pointerId)) {
+                area.releasePointerCapture(pointerId);
+            }
+            let group = document.elementFromPoint(e.clientX, e.clientY)?.closest('.gen-tab-layout-group');
+            if (e.type == 'pointerup' && group && area.contains(group) && (row.parentElement != originalGroup || row.nextElementSibling != originalNext)) {
+                tab.targetGroupId = row.parentElement.dataset.groupId;
+                let rows = [...row.parentElement.querySelectorAll('[data-tab-id]')];
+                for (let i = 0; i < rows.length; i++) {
+                    let orderedTab = this.managedTabs.find(t => t.id == rows[i].dataset.tabId);
+                    orderedTab.priority = i;
+                    orderedTab.update();
+                }
+            }
+            this.buildConfigArea();
+            this.reapplyPositions();
+        };
+        area.addEventListener('pointermove', move);
+        area.addEventListener('pointerup', finish);
+        area.addEventListener('pointercancel', finish);
+        area.addEventListener('lostpointercapture', finish);
+    }
+
+    /** Builds layout controls grouped in the same order as the Generate tab navigation. */
     buildConfigArea() {
+        let html = '<table class="simple-table gen-tab-layout-table"><thead><tr><th class="gen-tab-layout-drag-cell"></th><th>Tab</th><th>Group</th><th>Visible</th><th>Priority</th></tr></thead>';
+        let selectOptions = [...this.tabCollections].map(e => `<option value="${e.id}">${escapeHtml(e.dataset.title)}</option>`).join('\n');
         for (let collection of this.tabCollections) {
             let tabs = [...collection.querySelectorAll('.nav-link')].map(e => this.managedTabs.find(t => t.navElem == e));
+            html += `<tbody class="gen-tab-layout-group" data-group-id="${collection.id}"><tr class="gen-tab-layout-group-title"><th colspan="5">${escapeHtml(collection.dataset.title)}</th></tr>`;
             for (let tab of tabs.sort((a, b) => a.priority - b.priority)) {
                 collection.appendChild(tab.navElem.parentElement);
+                html += `<tr id="tabconfig_${tab.id}_row" data-tab-id="${tab.id}">
+                        <td class="gen-tab-layout-drag-cell"><button type="button" class="basic-button gen-tab-layout-drag-handle" id="tabconfig_${tab.id}_drag" title="Drag to reorder or move between groups" aria-label="Move ${escapeHtmlNoBr(tab.title)}">&#9776;</button></td>
+                        <td><b>${escapeHtml(tab.title)}</b></td>
+                        <td><select id="tabconfig_${tab.id}_group">${selectOptions}</select></td>
+                        <td><input type="checkbox" id="tabconfig_${tab.id}_visible" ${tab.visible ? 'checked' : ''}></td>
+                        <td><input class="auto-number-small" type="number" id="tabconfig_${tab.id}_priority" value="${tab.priority}"></td>
+                    </tr>`;
             }
-        }
-        let html = '<table class="simple-table">\n<tr><th>Tab</th><th>Group</th><th>Visible</th><th>Priority</th></tr>\n';
-        let selectOptions = filterDistinctBy(this.managedTabs.map(t => t.defaultGroup), g => g.id).map(e => `<option value="${e.id}">${escapeHtml(e.dataset.title)}</option>`).join('\n');
-        for (let tab of this.managedTabs) {
-            html += `<tr>
-                    <td><b>${escapeHtml(tab.title)}</b></td>
-                    <td><select id="tabconfig_${tab.id}_group">${selectOptions}</select></td>
-                    <td><input type="checkbox" id="tabconfig_${tab.id}_visible" ${tab.visible ? 'checked' : ''}></td>
-                    <td><input class="auto-number-small" type="number" id="tabconfig_${tab.id}_priority" value="${tab.priority}"></td>
-                </tr>`;
+            html += '</tbody>';
         }
         html += '</table>';
         this.layoutConfigArea.innerHTML = html;
@@ -1287,6 +1359,7 @@ class GenTabLayout {
             getRequiredElementById(`tabconfig_${tab.id}_visible`).addEventListener('change', () => this.updateConfigFor(tab.id));
             getRequiredElementById(`tabconfig_${tab.id}_group`).addEventListener('change', () => this.updateConfigFor(tab.id));
             getRequiredElementById(`tabconfig_${tab.id}_priority`).addEventListener('change', () => this.updateConfigFor(tab.id));
+            getRequiredElementById(`tabconfig_${tab.id}_drag`).addEventListener('pointerdown', (e) => this.startRowDrag(e, tab));
         }
         this.saveHiddenTabs();
     }
