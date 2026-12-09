@@ -243,6 +243,7 @@ class SwarmMaskBlur:
             mask = mask.unsqueeze(0)
         padded_mask = torch.nn.functional.pad(mask, (blur_radius,blur_radius,blur_radius,blur_radius), 'reflect')
         blurred = torch.nn.functional.conv2d(padded_mask, kernel, padding=kernel_size // 2, groups=1)[:,:,blur_radius:-blur_radius, blur_radius:-blur_radius]
+        blurred = blurred.masked_fill(blurred > 0.9999, 1.0).masked_fill(blurred < 0.0001, 0.0)
         blurred = blurred.squeeze(0).squeeze(0)
         mask = mask.to(device=intermediate_device)
         return (blurred.to(device=intermediate_device),)
