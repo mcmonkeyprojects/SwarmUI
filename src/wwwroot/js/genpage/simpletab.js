@@ -45,7 +45,7 @@ class SimpleTab {
 
     onFolderSelected() {
         this.setNoImage();
-        this.browser.fullContentDiv.style.display = 'inline-block';
+        this.browser.fullContentDiv.style.display = '';
         this.containerDiv.style.display = 'none';
         setTimeout(() => updateHash(), 10);
     }
