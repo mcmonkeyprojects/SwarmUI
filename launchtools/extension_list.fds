@@ -420,6 +420,15 @@ RTXVideo:
     - parameters
     - nodes
 
+IntuitiveLLM:
+    author: MiniEval
+    description: Easy-to-use LLM prompt enhancement extension for SwarmUI, with OpenAI-compatible APIs.
+    url: https://github.com/MiniEval/SwarmUI-IntuitiveLLM
+    license: MIT
+    tags:
+    - parameters
+    - ui
+
 PromptEnhancer:
     author: Hippotes
     description: use the GenerateText node of ComfyUI for prompt enhancement from the Generate tab without an external inference engine, reusing the LLMs we have as text encoder.
