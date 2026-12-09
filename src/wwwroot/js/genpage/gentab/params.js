@@ -652,7 +652,7 @@ function genInputs(delay_final = false) {
             let inputSideLengthParent = findParentOfClass(inputSideLength, 'auto-slider-box');
             let inputSideLengthSlider = getRequiredElementById('input_sidelength_rangeslider');
             let inputSideLengthToggle = getRequiredElementById('input_sidelength_toggle');
-            let resGroupLabel = findParentOfClass(inputWidth, 'input-group').querySelector('.header-label');
+            let resGroupLabel = document.getElementById('input_group_resolution')?.querySelector('.header-label');
             let inputAspectRatioParent = findParentOfClass(inputAspectRatio, 'auto-dropdown-box');
             let inputAspectRatioParentStyles = window.getComputedStyle(inputAspectRatioParent);
             let swapAspectRatioButton = document.createElement("button");
@@ -686,7 +686,9 @@ function genInputs(delay_final = false) {
                     delete inputSideLengthParent.dataset.visible_controlled;
                     aspect = inputAspectRatio.value;
                 }
-                resGroupLabel.innerText = `${translate('Resolution')}: ${aspect} (${inputWidth.value}x${inputHeight.value})`;
+                if (resGroupLabel) {
+                    resGroupLabel.innerText = `${translate('Resolution')}: ${aspect} (${inputWidth.value}x${inputHeight.value})`;
+                }
             };
             for (let target of [inputWidth, inputWidthSlider, inputHeight, inputHeightSlider]) {
                 target.addEventListener('input', resTrick);
