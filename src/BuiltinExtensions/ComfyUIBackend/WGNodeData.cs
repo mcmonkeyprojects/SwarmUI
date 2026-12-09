@@ -626,7 +626,7 @@ public class WGNodeData(JArray _path, WorkflowGenerator _gen, string _dataType, 
                 return Gen.CreateNode("SwarmSaveImageWS", new JObject()
                 {
                     ["images"] = Path,
-                    ["bit_depth"] = UserInput.Get(T2IParamTypes.BitDepth, "8bit")
+                    ["bit_depth"] = UserInput.Get(T2IParamTypes.ColorDepth, "8bit")
                 }, id);
             }
             else
