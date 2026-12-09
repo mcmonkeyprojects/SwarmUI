@@ -4,7 +4,7 @@ from PIL import Image
 import latent_preview, comfy
 from server import PromptServer
 from comfy.model_base import SDXL, SVD_img2vid, Flux, Flux2, WAN21, Chroma, QwenImage21
-from comfy import nested_tensor
+from comfy import nested_tensor, supported_models
 import numpy as np
 from math import ceil
 from comfy_execution.utils import get_executing_context
@@ -461,10 +461,12 @@ class SwarmKSampler:
                 sigmas = loglinear_interp(sigmas, steps + 1)
             sigmas[-1] = 0
             sigmas = torch.FloatTensor(sigmas)
+        elif scheduler == "ideogram4" and isinstance(model.model.model_config, supported_models.Ideogram46):
+            sigmas = ideogram4_sigmas(steps, width * 16, height * 16, 1.25, 2.25, alpha=0.25)
         elif scheduler == "ideogram4":
-            sigmas = ideogram4_sigmas(steps, width * 16, height * 16, 0, 1.75)
+            sigmas = ideogram4_sigmas(steps, width * 16, height * 16, 0, 1.75, alpha=0.5)
         elif scheduler == "ideogram4turbo":
-            sigmas = ideogram4_sigmas(steps, width * 16, height * 16, 0.5, 1.75)
+            sigmas = ideogram4_sigmas(steps, width * 16, height * 16, 0.5, 1.75, alpha=0.5)
         elif sigma_min >= 0 and sigma_max >= 0 and scheduler in ["karras", "exponential"]:
             if sampler_name in ['dpm_2', 'dpm_2_ancestral']:
                 sigmas = calculate_sigmas_scheduler(model, scheduler, steps + 1, sigma_min, sigma_max, rho)
