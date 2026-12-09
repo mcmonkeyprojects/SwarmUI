@@ -8,8 +8,8 @@ class MovableGenTab {
         this.title = this.navElem.innerText;
         this.defaultGroup = findParentOfClass(this.navElem, 'swarm-gen-tab-subnav');
         this.currentGroup = this.defaultGroup;
-        this.targetGroupId = getCookie(`tabloc_${this.id}`) || this.defaultGroup.id;
-        this.priority = parseFloat(getCookie(`tabpriority_${this.id}`)) || 0;
+        this.targetGroupId = localStorage.getItem(`tabloc_${this.id}`) || this.defaultGroup.id;
+        this.priority = parseFloat(localStorage.getItem(`tabpriority_${this.id}`)) || 0;
         this.visible = true;
         this.navElem.removeAttribute('data-bs-toggle');
         this.navElem.addEventListener('click', this.clickOn.bind(this));
@@ -65,16 +65,16 @@ class MovableGenTab {
             }
         }
         if (this.targetGroupId != this.defaultGroup.id) {
-            setCookie(`tabloc_${this.id}`, this.targetGroupId, 365);
+            localStorage.setItem(`tabloc_${this.id}`, this.targetGroupId);
         }
         else {
-            deleteCookie(`tabloc_${this.id}`);
+            localStorage.removeItem(`tabloc_${this.id}`);
         }
         if (this.priority != 0) {
-            setCookie(`tabpriority_${this.id}`, this.priority, 365);
+            localStorage.setItem(`tabpriority_${this.id}`, this.priority);
         }
         else {
-            deleteCookie(`tabpriority_${this.id}`);
+            localStorage.removeItem(`tabpriority_${this.id}`);
         }
         if (!this.visible && this.navElem.classList.contains('active')) {
             this.clickOther();
@@ -110,7 +110,7 @@ class GenTabLayout {
     bottomSectionBarPos = parseInt(getCookie('barspot_pageBarMidPx') || '-1');
 
     /** Tabs to hide. */
-    hideTabs = (getCookie('layout_hidetabs') || '').split(',');
+    hideTabs = (localStorage.getItem('layout_hidetabs') || '').split(',');
 
     /** Layout to use as mobile/desktop/auto. */
     mobileDesktopLayout = localStorage.getItem('layout_mobileDesktop') || 'auto';
@@ -1245,8 +1245,8 @@ class GenTabLayout {
         this.buildConfigArea();
     }
 
-    rebuildVisibleCookie() {
-        setCookie('layout_hidetabs', this.managedTabs.filter(t => !t.visible).map(t => t.id).join(','), 365);
+    saveHiddenTabs() {
+        localStorage.setItem('layout_hidetabs', this.managedTabs.filter(t => !t.visible).map(t => t.id).join(','));
     }
 
     updateConfigFor(id) {
@@ -1288,7 +1288,7 @@ class GenTabLayout {
             getRequiredElementById(`tabconfig_${tab.id}_group`).addEventListener('change', () => this.updateConfigFor(tab.id));
             getRequiredElementById(`tabconfig_${tab.id}_priority`).addEventListener('change', () => this.updateConfigFor(tab.id));
         }
-        this.rebuildVisibleCookie();
+        this.saveHiddenTabs();
     }
 
     resetSubTabs() {
