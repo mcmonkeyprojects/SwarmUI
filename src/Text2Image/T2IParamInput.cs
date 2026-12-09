@@ -707,7 +707,7 @@ public class T2IParamInput
     public void Set(T2IParamType param, string val, int sectionId = 0)
     {
         GetSectionParamOverrides(sectionId).Set(param, val);
-        if (param.FeatureFlag is not null)
+        if (!string.IsNullOrWhiteSpace(param.FeatureFlag))
         {
             RequiredFlags.UnionWith(param.FeatureFlag.SplitFast(','));
         }
@@ -717,7 +717,7 @@ public class T2IParamInput
     public void Set<T>(T2IRegisteredParam<T> param, T val, int sectionId = 0)
     {
         GetSectionParamOverrides(sectionId).Set(param, val);
-        if (param.Type.FeatureFlag is not null)
+        if (!string.IsNullOrWhiteSpace(param.Type.FeatureFlag))
         {
             RequiredFlags.UnionWith(param.Type.FeatureFlag.SplitFast(','));
         }
