@@ -834,7 +834,7 @@ public partial class WorkflowGenerator
     public (JArray, JArray, JArray, JArray) BuildInputImageHandling(List<JArray> images, JArray pos, JArray neg, JArray latent)
     {
         JArray imgNeg = null;
-        if (IsKontext() || IsOmniGen() || IsQwenImage() || IsQwenImage21() || IsAnyFlux2() || IsFlux3Image() || IsBoogu() || IsFibo2() || IsMageFlow() || IsMingImage() || (IsKrea2() && UserInput.Get(ComfyUIBackendExtension.EnableReferenceLatents, "none") != "none"))
+        if (IsKontext() || IsOmniGen() || IsQwenImage() || IsQwenImage21() || IsAnyFlux2() || IsFlux3Image() || IsBoogu() || IsFibo2() || IsMageFlow() || IsMingImage() || IsIdeogram4() || (IsKrea2() && UserInput.Get(ComfyUIBackendExtension.EnableReferenceLatents, "none") != "none"))
         {
             if (IsOmniGen() || IsQwenImageEditPlus() || IsQwenImage21() || IsFlux3Image() || IsBoogu() || IsFibo2() || IsMageFlow())
             {
@@ -2719,7 +2719,7 @@ public partial class WorkflowGenerator
                 ["target_height"] = height,
                 ["guidance"] = UserInput.Get(T2IParamTypes.FluxGuidanceScale, defaultGuidance),
                 ["images"] = imageNode,
-                ["llama_template"] = IsBoogu() || IsFibo2() ? null : "krea2" // TODO: Ideogram preferred template?
+                ["llama_template"] = IsBoogu() || IsFibo2() || IsIdeogram4() ? null : "krea2"
             }, id);
         }
         else if (IsQwenImageEdit() && (isPositive || IsQwenImageEditPlus()) && (qwenImage = GetPromptImage(true, true)) is not null)
