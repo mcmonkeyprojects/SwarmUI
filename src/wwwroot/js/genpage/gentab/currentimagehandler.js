@@ -1315,7 +1315,7 @@ function setCurrentImage(src, metadata = '', batchId = '', previewGrow = false, 
             if (source?.seed != null && !('seedvrmodel' in source)) {
                 overrides.seed = source.seed;
             }
-            let retained = new Set([...Object.keys(overrides), 'seed', 'videoformat', 'colordepth', 'preferreddtype', 'modelattentionbackend', 'vaetilesize', 'vaetileoverlap', 'vaetemporaltilesize', 'vaetemporaltileoverlap']);
+            let retained = new Set([...Object.keys(overrides), 'prompt', 'negativeprompt', 'seed', 'videoformat', 'colordepth', 'preferreddtype', 'modelattentionbackend', 'vaetilesize', 'vaetileoverlap', 'vaetemporaltilesize', 'vaetemporaltileoverlap']);
             for (let param of gen_param_types) {
                 if (param.always_retain) {
                     retained.add(param.id);

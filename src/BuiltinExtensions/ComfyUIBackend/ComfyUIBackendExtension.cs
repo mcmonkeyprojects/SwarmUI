@@ -205,12 +205,13 @@ public class ComfyUIBackendExtension : Extension
             {
                 return;
             }
-            input.OutputPrompts = ((parameters["prompt"] as JValue)?.Value as string ?? "", (parameters["negativeprompt"] as JValue)?.Value as string ?? "");
             input.MetadataModifier = restored =>
             {
-                JObject result = new(source.Properties().Where(p => p.Name is not ("sui_image_params" or "sui_models" or "is_starred")));
-                result["sui_image_params"] = new JObject(parameters.Properties().Where(p => !isSeedVRParam(p.Name)).Concat(((JObject)restored["sui_image_params"]).Properties().Where(p => isSeedVRParam(p.Name))));
-                JObject extra = result["sui_extra_data"] as JObject ?? new();
+                JObject result = new(source.Properties().Where(p => p.Name is not ("sui_image_params" or "sui_models" or "is_starred")))
+                {
+                    ["sui_image_params"] = new JObject(parameters.Properties().Where(p => !isSeedVRParam(p.Name)).Concat(((JObject)restored["sui_image_params"]).Properties().Where(p => isSeedVRParam(p.Name))))
+                };
+                JObject extra = result["sui_extra_data"] as JObject ?? [];
                 extra["seedvr_pass"] = pass;
                 result["sui_extra_data"] = extra;
                 JArray models = new((source["sui_models"] as JArray ?? []).Where(m => !isSeedVRParam((m as JObject)?["param"]?.ToString())).Concat((restored["sui_models"] as JArray ?? []).Where(m => isSeedVRParam((string)m["param"]))));
