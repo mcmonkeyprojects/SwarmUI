@@ -11,14 +11,8 @@
 
 Support for image models and technical formats is documented in [the Model Support doc](/docs/Model%20Support.md), as well as explanation of the table columns above
 
-Old or bad options also tracked listed:
-
-| Model | Year | Author | Scale | Type | Censored? | Quality/Status |
-| ----  | ---- | ---- | ---- | ---- | ---- | ---- |
-[Stable Video Diffusion](/docs/Obscure%20Model%20Support.md#stable-video-diffusion) | 2023 | Stability AI | 1B Unet | Image2Video | Yes | Outdated |
-[Genmo Mochi 1](/docs/Obscure%20Model%20Support.md#genmo-mochi-1-text2video) | 2024 | Genmo | 10B DiT | Text2Video | ? | Outdated |
-[Nvidia Cosmos](/docs/Obscure%20Model%20Support.md#nvidia-cosmos) | 2025 | NVIDIA | Various | Text/Image/Video 2Video | ? | Modern, very slow, poor quality |
-[Kandinsky 5](/docs/Obscure%20Model%20Support.md#kandinsky-5) | 2025 | Kandinsky Lab | 2B, 19B | Text/Image 2Video | No | Modern, Decent Quality |
+- Old or bad options also tracked listed via [Obscure Model Support](/docs/Obscure%20Model%20Support.md):
+    - [Stable Video Diffusion](/docs/Obscure%20Model%20Support.md#stable-video-diffusion), [Genmo Mochi 1](/docs/Obscure%20Model%20Support.md#genmo-mochi-1-text2video), [Nvidia Cosmos](/docs/Obscure%20Model%20Support.md#nvidia-cosmos), [Kandinsky 5](/docs/Obscure%20Model%20Support.md#kandinsky-5).
 
 ## Current Recommendations
 

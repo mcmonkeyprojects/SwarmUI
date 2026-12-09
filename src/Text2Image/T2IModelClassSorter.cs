@@ -8,6 +8,21 @@ namespace SwarmUI.Text2Image;
 /// <summary>Helper to determine what classification a model should receive.</summary>
 public class T2IModelClassSorter
 {
+    /// <summary>URL to the image model support documentation.</summary>
+    public const string ModelDocsUrl = $"{Utilities.RepoDocsRoot}Model%20Support.md";
+
+    /// <summary>URL to the video model support documentation.</summary>
+    public const string VideoModelDocsUrl = $"{Utilities.RepoDocsRoot}Video%20Model%20Support.md";
+
+    /// <summary>URL to the audio model support documentation.</summary>
+    public const string AudioModelDocsUrl = $"{Utilities.RepoDocsRoot}Audio%20Model%20Support.md";
+
+    /// <summary>URL to the obscure model support documentation.</summary>
+    public const string ObscureModelDocsUrl = $"{Utilities.RepoDocsRoot}Obscure%20Model%20Support.md";
+
+    /// <summary>URL to the upscaling documentation.</summary>
+    public const string UpscalingDocsUrl = $"{Utilities.RepoDocsRoot}Features/Upscaling.md";
+
     /// <summary>All known model classes.</summary>
     public static Dictionary<string, T2IModelClass> ModelClasses = [];
 
@@ -55,80 +70,80 @@ public class T2IModelClassSorter
     /// <summary>Core Compatibility classes.</summary>
     public static T2IModelCompatClass
         // The OG Stability SD models
-        CompatSdv1 = RegisterCompat(new() { ID = "stable-diffusion-v1", ShortCode = "SDv1", SupportLegacyPromptParser = true }),
-        CompatSdv2 = RegisterCompat(new() { ID = "stable-diffusion-v2", ShortCode = "SDv2", SupportLegacyPromptParser = true }),
-        CompatSdv2Turbo = RegisterCompat(new() { ID = "stable-diffusion-v2-turbo", ShortCode = "SDv2", SupportLegacyPromptParser = true }),
-        CompatSdxl = RegisterCompat(new() { ID = "stable-diffusion-xl-v1", ShortCode = "SDXL", VaeFamily = VaeSdxl, SupportLegacyPromptParser = true }),
-        CompatSdxlRefiner = RegisterCompat(new() { ID = "stable-diffusion-xl-v1-refiner", ShortCode = "SDXL", VaeFamily = VaeSdxl, SupportLegacyPromptParser = true }),
-        CompatSvd = RegisterCompat(new() { ID = "stable-video-diffusion-img2vid-v1", ShortCode = "SVD", IsImage2Video = true }),
-        CompatCascade = RegisterCompat(new() { ID = "stable-cascade-v1", ShortCode = "Casc" }),
-        CompatSd3Medium = RegisterCompat(new() { ID = "stable-diffusion-v3-medium", ShortCode = "SD3m", VaeFamily = VaeSd3, SupportLegacyPromptParser = true }),
-        CompatSd35Large = RegisterCompat(new() { ID = "stable-diffusion-v3.5-large", ShortCode = "SD35L", VaeFamily = VaeSd3, SupportLegacyPromptParser = true }),
-        CompatSd35Medium = RegisterCompat(new() { ID = "stable-diffusion-v3.5-medium", ShortCode = "SD35m", VaeFamily = VaeSd3, SupportLegacyPromptParser = true }),
-        CompatSd3 = RegisterCompat(new() { ID = "stable-diffusion-v3", ShortCode = "SD3", VaeFamily = VaeSd3, SupportLegacyPromptParser = true }),
+        CompatSdv1 = RegisterCompat(new() { ID = "stable-diffusion-v1", ShortCode = "SDv1", DocsUrl = $"{ObscureModelDocsUrl}#stable-diffusion-v1-and-v2", SupportLegacyPromptParser = true }),
+        CompatSdv2 = RegisterCompat(new() { ID = "stable-diffusion-v2", ShortCode = "SDv2", DocsUrl = $"{ObscureModelDocsUrl}#stable-diffusion-v1-and-v2", SupportLegacyPromptParser = true }),
+        CompatSdv2Turbo = RegisterCompat(new() { ID = "stable-diffusion-v2-turbo", ShortCode = "SDv2", DocsUrl = $"{ModelDocsUrl}#sd1-and-sdxl-turbo-variants", SupportLegacyPromptParser = true }),
+        CompatSdxl = RegisterCompat(new() { ID = "stable-diffusion-xl-v1", ShortCode = "SDXL", DocsUrl = $"{ModelDocsUrl}#stable-diffusion-xl", VaeFamily = VaeSdxl, SupportLegacyPromptParser = true }),
+        CompatSdxlRefiner = RegisterCompat(new() { ID = "stable-diffusion-xl-v1-refiner", ShortCode = "SDXL", DocsUrl = $"{ModelDocsUrl}#stable-diffusion-xl", VaeFamily = VaeSdxl, SupportLegacyPromptParser = true }),
+        CompatSvd = RegisterCompat(new() { ID = "stable-video-diffusion-img2vid-v1", ShortCode = "SVD", DocsUrl = $"{ObscureModelDocsUrl}#stable-video-diffusion", IsImage2Video = true }),
+        CompatCascade = RegisterCompat(new() { ID = "stable-cascade-v1", ShortCode = "Casc", DocsUrl = $"{ObscureModelDocsUrl}#stable-cascade" }),
+        CompatSd3Medium = RegisterCompat(new() { ID = "stable-diffusion-v3-medium", ShortCode = "SD3m", DocsUrl = $"{ModelDocsUrl}#stable-diffusion-3", VaeFamily = VaeSd3, SupportLegacyPromptParser = true }),
+        CompatSd35Large = RegisterCompat(new() { ID = "stable-diffusion-v3.5-large", ShortCode = "SD35L", DocsUrl = $"{ModelDocsUrl}#stable-diffusion-35-large", VaeFamily = VaeSd3, SupportLegacyPromptParser = true }),
+        CompatSd35Medium = RegisterCompat(new() { ID = "stable-diffusion-v3.5-medium", ShortCode = "SD35m", DocsUrl = $"{ModelDocsUrl}#stable-diffusion-35-medium", VaeFamily = VaeSd3, SupportLegacyPromptParser = true }),
+        CompatSd3 = RegisterCompat(new() { ID = "stable-diffusion-v3", ShortCode = "SD3", DocsUrl = $"{ModelDocsUrl}#stable-diffusion-3", VaeFamily = VaeSd3, SupportLegacyPromptParser = true }),
         // 2024-2025 era models
-        CompatFlux = RegisterCompat(new() { ID = "flux-1", ShortCode = "Flux", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
-        CompatWan21 = RegisterCompat(new() { ID = "wan-21", ShortCode = "Wan14B", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
-        CompatWan21_1_3b = RegisterCompat(new() { ID = "wan-21-1_3b", ShortCode = "Wan1B", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
-        CompatWan21_14b = RegisterCompat(new() { ID = "wan-21-14b", ShortCode = "Wan14B", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
-        CompatWan22_5b = RegisterCompat(new() { ID = "wan-22-5b", ShortCode = "Wan5B", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
-        CompatHunyuanVideo = RegisterCompat(new() { ID = "hunyuan-video", ShortCode = "HyVid", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
-        CompatChroma = RegisterCompat(new() { ID = "chroma", ShortCode = "Chroma", VaeFamily = VaeFlux1 }),
-        CompatChromaRadiance = RegisterCompat(new() { ID = "chroma-radiance", ShortCode = "ChrRad" }),
-        CompatLtxv = RegisterCompat(new() { ID = "lightricks-ltx-video", ShortCode = "LTXV", IsText2Video = true, IsImage2Video = true }),
-        CompatLumina2 = RegisterCompat(new() { ID = "lumina-2", ShortCode = "Lumi2", VaeFamily = VaeFlux1 }),
-        CompatQwenImage21 = RegisterCompat(new() { ID = "qwen-image-2.1", ShortCode = "Qwen21", LorasTargetTextEnc = false, VaeFamily = VaeQwenImage21, ResolutionPrecision = 32, SupportsAlpha = true }),
-        CompatQwenImage = RegisterCompat(new() { ID = "qwen-image", ShortCode = "Qwen", LorasTargetTextEnc = false, VaeFamily = VaeQwenImage }),
-        CompatMingImage = RegisterCompat(new() { ID = "ming-image", ShortCode = "Ming", LorasTargetTextEnc = false, VaeFamily = VaeMingImage, SupportsAlpha = true, BoundingBoxFormat = T2IBoundingBoxFormat.MingImage }),
-        CompatHunyuanImage2_1 = RegisterCompat(new() { ID = "hunyuan-image-2_1", ShortCode = "HyImg", LorasTargetTextEnc = false }),
-        CompatHunyuanImage2_1Refiner = RegisterCompat(new() { ID = "hunyuan-image-2_1-refiner", ShortCode = "HyImg", LorasTargetTextEnc = false }),
-        CompatHunyuanVideo1_5 = RegisterCompat(new() { ID = "hunyuan-video-1_5", ShortCode = "HyVid", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
+        CompatFlux = RegisterCompat(new() { ID = "flux-1", ShortCode = "Flux", DocsUrl = $"{ModelDocsUrl}#black-forest-labs-flux1-models", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
+        CompatWan21 = RegisterCompat(new() { ID = "wan-21", ShortCode = "Wan14B", DocsUrl = $"{VideoModelDocsUrl}#wan-21", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
+        CompatWan21_1_3b = RegisterCompat(new() { ID = "wan-21-1_3b", ShortCode = "Wan1B", DocsUrl = $"{VideoModelDocsUrl}#wan-21", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
+        CompatWan21_14b = RegisterCompat(new() { ID = "wan-21-14b", ShortCode = "Wan14B", DocsUrl = $"{VideoModelDocsUrl}#wan-21", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
+        CompatWan22_5b = RegisterCompat(new() { ID = "wan-22-5b", ShortCode = "Wan5B", DocsUrl = $"{VideoModelDocsUrl}#wan-22", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
+        CompatHunyuanVideo = RegisterCompat(new() { ID = "hunyuan-video", ShortCode = "HyVid", DocsUrl = $"{VideoModelDocsUrl}#hunyuan-video", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
+        CompatChroma = RegisterCompat(new() { ID = "chroma", ShortCode = "Chroma", DocsUrl = $"{ModelDocsUrl}#chroma", VaeFamily = VaeFlux1 }),
+        CompatChromaRadiance = RegisterCompat(new() { ID = "chroma-radiance", ShortCode = "ChrRad", DocsUrl = $"{ObscureModelDocsUrl}#chroma-radiance" }),
+        CompatLtxv = RegisterCompat(new() { ID = "lightricks-ltx-video", ShortCode = "LTXV", DocsUrl = $"{VideoModelDocsUrl}#lightricks-ltx-video", IsText2Video = true, IsImage2Video = true }),
+        CompatLumina2 = RegisterCompat(new() { ID = "lumina-2", ShortCode = "Lumi2", DocsUrl = $"{ObscureModelDocsUrl}#lumina-2", VaeFamily = VaeFlux1 }),
+        CompatQwenImage21 = RegisterCompat(new() { ID = "qwen-image-2.1", ShortCode = "Qwen21", DocsUrl = $"{ModelDocsUrl}#qwen-image-21", LorasTargetTextEnc = false, VaeFamily = VaeQwenImage21, ResolutionPrecision = 32, SupportsAlpha = true }),
+        CompatQwenImage = RegisterCompat(new() { ID = "qwen-image", ShortCode = "Qwen", DocsUrl = $"{ModelDocsUrl}#qwen-image", LorasTargetTextEnc = false, VaeFamily = VaeQwenImage }),
+        CompatMingImage = RegisterCompat(new() { ID = "ming-image", ShortCode = "Ming", DocsUrl = $"{ModelDocsUrl}#ming-image", LorasTargetTextEnc = false, VaeFamily = VaeMingImage, SupportsAlpha = true, BoundingBoxFormat = T2IBoundingBoxFormat.MingImage }),
+        CompatHunyuanImage2_1 = RegisterCompat(new() { ID = "hunyuan-image-2_1", ShortCode = "HyImg", DocsUrl = $"{ModelDocsUrl}#hunyuan-image-21", LorasTargetTextEnc = false }),
+        CompatHunyuanImage2_1Refiner = RegisterCompat(new() { ID = "hunyuan-image-2_1-refiner", ShortCode = "HyImg", DocsUrl = $"{ModelDocsUrl}#hunyuan-image-21", LorasTargetTextEnc = false }),
+        CompatHunyuanVideo1_5 = RegisterCompat(new() { ID = "hunyuan-video-1_5", ShortCode = "HyVid", DocsUrl = $"{VideoModelDocsUrl}#hunyuan-video-15", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
         // 2025-2026 era models
-        CompatFlux2 = RegisterCompat(new() { ID = "flux-2", ShortCode = "Flux2", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
-        CompatFlux2Klein4B = RegisterCompat(new() { ID = "flux-2-klein-4b", ShortCode = "Fl2K4", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
-        CompatFlux2Klein9B = RegisterCompat(new() { ID = "flux-2-klein-9b", ShortCode = "Fl2K9", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
-        CompatFlux3ImageKlein = RegisterCompat(new() { ID = "flux-3-image-klein", ShortCode = "Fl3K", LorasTargetTextEnc = false, VaeFamily = VaeFlux2, BoundingBoxFormat = T2IBoundingBoxFormat.Flux3 }),
-        CompatMossImage = RegisterCompat(new() { ID = "moss-image", ShortCode = "MOSS", LorasTargetTextEnc = false, VaeFamily = VaeFlux2, BoundingBoxFormat = T2IBoundingBoxFormat.MossImage }),
-        CompatErnieImage = RegisterCompat(new() { ID = "ernie-image", ShortCode = "Ernie", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
-        CompatLtxv2 = RegisterCompat(new() { ID = "lightricks-ltx-video-2", ShortCode = "LTXV2", IsText2Video = true, IsImage2Video = true, HasJointAVLatents = true }),
-        CompatZImage = RegisterCompat(new() { ID = "z-image", ShortCode = "ZImg", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
-        CompatZetaChroma = RegisterCompat(new() { ID = "zeta-chroma", ShortCode = "ZChr", LorasTargetTextEnc = false }),
-        CompatAnima = RegisterCompat(new() { ID = "anima", ShortCode = "Anima", VaeFamily = VaeQwenImage, SupportLegacyPromptParser = true }),
-        CompatHiDreamO1 = RegisterCompat(new() { ID = "hidream-o1", ShortCode = "HiDrO1", LorasTargetTextEnc = false }),
-        CompatSenseNovaU15 = RegisterCompat(new() { ID = "sensenova-u1.5", ShortCode = "SNU15", LorasTargetTextEnc = false }),
-        CompatLens = RegisterCompat(new() { ID = "lens", ShortCode = "Lens", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
-        CompatPiD = RegisterCompat(new() { ID = "pid", ShortCode = "PiD", LorasTargetTextEnc = false }),
-        CompatPixelDiT = RegisterCompat(new() { ID = "pixeldit", ShortCode = "PixDiT", LorasTargetTextEnc = false }),
-        CompatSeedVR2 = RegisterCompat(new() { ID = "seedvr2", ShortCode = "SeedVR2", LorasTargetTextEnc = false }),
-        CompatIdeogram4 = RegisterCompat(new() { ID = "ideogram-4", ShortCode = "Ideo4", LorasTargetTextEnc = false, VaeFamily = VaeFlux2, BoundingBoxFormat = T2IBoundingBoxFormat.Ideogram4 }),
-        CompatKrea2 = RegisterCompat(new() { ID = "krea-2", ShortCode = "Krea2", VaeFamily = VaeQwenImage }),
-        CompatBoogu = RegisterCompat(new() { ID = "boogu", ShortCode = "Boogu", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
-        CompatFibo2 = RegisterCompat(new() { ID = "fibo-2", ShortCode = "Fibo2", LorasTargetTextEnc = false, VaeFamily = VaeFlux2, BoundingBoxFormat = T2IBoundingBoxFormat.Fibo2 }),
-        CompatMageFlow = RegisterCompat(new() { ID = "mage-flow", ShortCode = "Mage", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
-        CompatMiniMaxH3 = RegisterCompat(new() { ID = "minimax-h3", ShortCode = "MMH3", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true, HasJointAVLatents = true, ResolutionPrecision = 32 }),
-        CompatMiniMaxH3Image = RegisterCompat(new() { ID = "minimax-h3-image", ShortCode = "MMH3I", LorasTargetTextEnc = false, ResolutionPrecision = 32 }),
+        CompatFlux2 = RegisterCompat(new() { ID = "flux-2", ShortCode = "Flux2", DocsUrl = $"{ModelDocsUrl}#flux-2", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
+        CompatFlux2Klein4B = RegisterCompat(new() { ID = "flux-2-klein-4b", ShortCode = "Fl2K4", DocsUrl = $"{ModelDocsUrl}#flux2-klein", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
+        CompatFlux2Klein9B = RegisterCompat(new() { ID = "flux-2-klein-9b", ShortCode = "Fl2K9", DocsUrl = $"{ModelDocsUrl}#flux2-klein", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
+        CompatFlux3ImageKlein = RegisterCompat(new() { ID = "flux-3-image-klein", ShortCode = "Fl3K", DocsUrl = $"{ModelDocsUrl}#flux-3-image", LorasTargetTextEnc = false, VaeFamily = VaeFlux2, BoundingBoxFormat = T2IBoundingBoxFormat.Flux3 }),
+        CompatMossImage = RegisterCompat(new() { ID = "moss-image", ShortCode = "MOSS", DocsUrl = $"{ModelDocsUrl}#moss-image", LorasTargetTextEnc = false, VaeFamily = VaeFlux2, BoundingBoxFormat = T2IBoundingBoxFormat.MossImage }),
+        CompatErnieImage = RegisterCompat(new() { ID = "ernie-image", ShortCode = "Ernie", DocsUrl = $"{ObscureModelDocsUrl}#ernie", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
+        CompatLtxv2 = RegisterCompat(new() { ID = "lightricks-ltx-video-2", ShortCode = "LTXV2", DocsUrl = $"{VideoModelDocsUrl}#lightricks-ltx-video-2", IsText2Video = true, IsImage2Video = true, HasJointAVLatents = true }),
+        CompatZImage = RegisterCompat(new() { ID = "z-image", ShortCode = "ZImg", DocsUrl = $"{ModelDocsUrl}#z-image", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
+        CompatZetaChroma = RegisterCompat(new() { ID = "zeta-chroma", ShortCode = "ZChr", DocsUrl = $"{ObscureModelDocsUrl}#zeta-chroma", LorasTargetTextEnc = false }),
+        CompatAnima = RegisterCompat(new() { ID = "anima", ShortCode = "Anima", DocsUrl = $"{ModelDocsUrl}#anima", VaeFamily = VaeQwenImage, SupportLegacyPromptParser = true }),
+        CompatHiDreamO1 = RegisterCompat(new() { ID = "hidream-o1", ShortCode = "HiDrO1", DocsUrl = $"{ModelDocsUrl}#hidream-o1", LorasTargetTextEnc = false }),
+        CompatSenseNovaU15 = RegisterCompat(new() { ID = "sensenova-u1.5", ShortCode = "SNU15", DocsUrl = $"{ObscureModelDocsUrl}#sensenova", LorasTargetTextEnc = false }),
+        CompatLens = RegisterCompat(new() { ID = "lens", ShortCode = "Lens", DocsUrl = $"{ObscureModelDocsUrl}#lens", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
+        CompatPiD = RegisterCompat(new() { ID = "pid", ShortCode = "PiD", DocsUrl = $"{UpscalingDocsUrl}#pixel-decoder-pid", LorasTargetTextEnc = false }),
+        CompatPixelDiT = RegisterCompat(new() { ID = "pixeldit", ShortCode = "PixDiT", DocsUrl = $"{ObscureModelDocsUrl}#pixeldit", LorasTargetTextEnc = false }),
+        CompatSeedVR2 = RegisterCompat(new() { ID = "seedvr2", ShortCode = "SeedVR2", DocsUrl = $"{UpscalingDocsUrl}#seedvr2", LorasTargetTextEnc = false }),
+        CompatIdeogram4 = RegisterCompat(new() { ID = "ideogram-4", ShortCode = "Ideo4", DocsUrl = $"{ModelDocsUrl}#ideogram-4", LorasTargetTextEnc = false, VaeFamily = VaeFlux2, BoundingBoxFormat = T2IBoundingBoxFormat.Ideogram4 }),
+        CompatKrea2 = RegisterCompat(new() { ID = "krea-2", ShortCode = "Krea2", DocsUrl = $"{ModelDocsUrl}#krea-2", VaeFamily = VaeQwenImage }),
+        CompatBoogu = RegisterCompat(new() { ID = "boogu", ShortCode = "Boogu", DocsUrl = $"{ObscureModelDocsUrl}#boogu", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
+        CompatFibo2 = RegisterCompat(new() { ID = "fibo-2", ShortCode = "Fibo2", DocsUrl = $"{ObscureModelDocsUrl}#bria-fibo-2", LorasTargetTextEnc = false, VaeFamily = VaeFlux2, BoundingBoxFormat = T2IBoundingBoxFormat.Fibo2 }),
+        CompatMageFlow = RegisterCompat(new() { ID = "mage-flow", ShortCode = "Mage", DocsUrl = $"{ObscureModelDocsUrl}#mageflow", LorasTargetTextEnc = false, VaeFamily = VaeFlux2 }),
+        CompatMiniMaxH3 = RegisterCompat(new() { ID = "minimax-h3", ShortCode = "MMH3", DocsUrl = $"{VideoModelDocsUrl}#minimax-h3", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true, HasJointAVLatents = true, ResolutionPrecision = 32 }),
+        CompatMiniMaxH3Image = RegisterCompat(new() { ID = "minimax-h3-image", ShortCode = "MMH3I", DocsUrl = $"{ModelDocsUrl}#minimax-h3-image", LorasTargetTextEnc = false, ResolutionPrecision = 32 }),
         CompatSam3 = RegisterCompat(new() { ID = "sam3", ShortCode = "SAM3", LorasTargetTextEnc = false }),
         // Audio models
-        CompatAceStep15 = RegisterCompat(new() { ID = "ace-step-1_5", ShortCode = "Ace15", IsAudioModel = true }),
-        CompatMiniMaxMusic3 = RegisterCompat(new() { ID = "minimax-music-3", ShortCode = "MMM3", IsAudioModel = true }),
-        CompatYue2 = RegisterCompat(new() { ID = "yue-2", ShortCode = "YuE2", IsAudioModel = true }),
+        CompatAceStep15 = RegisterCompat(new() { ID = "ace-step-1_5", ShortCode = "Ace15", DocsUrl = $"{AudioModelDocsUrl}#ace-step-15", IsAudioModel = true }),
+        CompatMiniMaxMusic3 = RegisterCompat(new() { ID = "minimax-music-3", ShortCode = "MMM3", DocsUrl = $"{AudioModelDocsUrl}#minimax-music-3", IsAudioModel = true }),
+        CompatYue2 = RegisterCompat(new() { ID = "yue-2", ShortCode = "YuE2", DocsUrl = $"{AudioModelDocsUrl}#yue2", IsAudioModel = true }),
         // Obscure old random ones
-        CompatAuraFlow = RegisterCompat(new() { ID = "auraflow-v1", ShortCode = "Aura", VaeFamily = VaeSdxl }),
-        CompatHiDreamI1 = RegisterCompat(new() { ID = "hidream-i1", ShortCode = "HiDrm", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
-        CompatOmniGen2 = RegisterCompat(new() { ID = "omnigen-2", ShortCode = "Omni2", VaeFamily = VaeFlux1 }),
-        CompatSegmindStableDiffusion1b = RegisterCompat(new() { ID = "segmind-stable-diffusion-1b", ShortCode = "SSD1B", VaeFamily = VaeSdxl }),
-        CompatCosmos = RegisterCompat(new() { ID = "nvidia-cosmos-1", ShortCode = "Cosmos", IsText2Video = true, IsImage2Video = true }),
-        CompatCosmosPredict2_2b = RegisterCompat(new() { ID = "nvidia-cosmos-predict2-t2i-2b", ShortCode = "Pred2", IsText2Video = true }),
-        CompatCosmosPredict2_14b = RegisterCompat(new() { ID = "nvidia-cosmos-predict2-t2i-14b", ShortCode = "Pred2", IsText2Video = true }),
+        CompatAuraFlow = RegisterCompat(new() { ID = "auraflow-v1", ShortCode = "Aura", DocsUrl = $"{ObscureModelDocsUrl}#auraflow", VaeFamily = VaeSdxl }),
+        CompatHiDreamI1 = RegisterCompat(new() { ID = "hidream-i1", ShortCode = "HiDrm", DocsUrl = $"{ObscureModelDocsUrl}#hidream-i1", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
+        CompatOmniGen2 = RegisterCompat(new() { ID = "omnigen-2", ShortCode = "Omni2", DocsUrl = $"{ObscureModelDocsUrl}#omnigen-2", VaeFamily = VaeFlux1 }),
+        CompatSegmindStableDiffusion1b = RegisterCompat(new() { ID = "segmind-stable-diffusion-1b", ShortCode = "SSD1B", DocsUrl = $"{ObscureModelDocsUrl}#segmind-ssd-1b", VaeFamily = VaeSdxl }),
+        CompatCosmos = RegisterCompat(new() { ID = "nvidia-cosmos-1", ShortCode = "Cosmos", DocsUrl = $"{ObscureModelDocsUrl}#nvidia-cosmos", IsText2Video = true, IsImage2Video = true }),
+        CompatCosmosPredict2_2b = RegisterCompat(new() { ID = "nvidia-cosmos-predict2-t2i-2b", ShortCode = "Pred2", DocsUrl = $"{ObscureModelDocsUrl}#cosmos-predict2", IsText2Video = true }),
+        CompatCosmosPredict2_14b = RegisterCompat(new() { ID = "nvidia-cosmos-predict2-t2i-14b", ShortCode = "Pred2", DocsUrl = $"{ObscureModelDocsUrl}#cosmos-predict2", IsText2Video = true }),
         CompatAltDiffusion = RegisterCompat(new() { ID = "alt_diffusion_v1", ShortCode = "AltD" }),
-        CompatSana = RegisterCompat(new() { ID = "nvidia-sana-1600", ShortCode = "Sana" }),
-        CompatPixartMsSigmaXl2 = RegisterCompat(new() { ID = "pixart-ms-sigma-xl-2", ShortCode = "Pix", VaeFamily = VaeSdxl }),
-        CompatOvis = RegisterCompat(new() { ID = "ovis", ShortCode = "Ovis", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
-        CompatLongcatImage = RegisterCompat(new() { ID = "longcat-image", ShortCode = "LCat", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
-        CompatGenmoMochi = RegisterCompat(new() { ID = "genmo-mochi-1", IsText2Video = true, ShortCode = "Mochi" }),
-        CompatKandinsky5ImgLite = RegisterCompat(new() { ID = "kandinsky5-imglite", ShortCode = "Kan5IL", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
-        CompatKandinsky5VidLite = RegisterCompat(new() { ID = "kandinsky5-vidlite", ShortCode = "Kan5VL", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
-        CompatKandinsky5VidPro = RegisterCompat(new() { ID = "kandinsky5-vidpro", ShortCode = "Kan5VP", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true });
+        CompatSana = RegisterCompat(new() { ID = "nvidia-sana-1600", ShortCode = "Sana", DocsUrl = $"{ObscureModelDocsUrl}#nvidia-sana" }),
+        CompatPixartMsSigmaXl2 = RegisterCompat(new() { ID = "pixart-ms-sigma-xl-2", ShortCode = "Pix", DocsUrl = $"{ObscureModelDocsUrl}#pixart-sigma", VaeFamily = VaeSdxl }),
+        CompatOvis = RegisterCompat(new() { ID = "ovis", ShortCode = "Ovis", DocsUrl = $"{ObscureModelDocsUrl}#ovis", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
+        CompatLongcatImage = RegisterCompat(new() { ID = "longcat-image", ShortCode = "LCat", DocsUrl = $"{ObscureModelDocsUrl}#longcat-image", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
+        CompatGenmoMochi = RegisterCompat(new() { ID = "genmo-mochi-1", IsText2Video = true, ShortCode = "Mochi", DocsUrl = $"{ObscureModelDocsUrl}#genmo-mochi-1-text2video" }),
+        CompatKandinsky5ImgLite = RegisterCompat(new() { ID = "kandinsky5-imglite", ShortCode = "Kan5IL", DocsUrl = $"{ObscureModelDocsUrl}#kandinsky-5-image", LorasTargetTextEnc = false, VaeFamily = VaeFlux1 }),
+        CompatKandinsky5VidLite = RegisterCompat(new() { ID = "kandinsky5-vidlite", ShortCode = "Kan5VL", DocsUrl = $"{ObscureModelDocsUrl}#kandinsky-5", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true }),
+        CompatKandinsky5VidPro = RegisterCompat(new() { ID = "kandinsky5-vidpro", ShortCode = "Kan5VP", DocsUrl = $"{ObscureModelDocsUrl}#kandinsky-5", LorasTargetTextEnc = false, IsText2Video = true, IsImage2Video = true });
 
     /// <summary>Initialize the class sorter.</summary>
     public static void Init()
@@ -314,7 +329,7 @@ public class T2IModelClassSorter
         {
             return isV1(h) && !IsAlt(h) && !isV2(h) && !isXL09Base(h) && !isSD3Med(h) && !isSD3Large(h) && !isV1CNet(h);
         }});
-        Register(new() { ID = "stable-diffusion-v1-inpainting", CompatClass = CompatSdv1, Name = "Stable Diffusion v1 (Inpainting)", StandardWidth = 512, StandardHeight = 512, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "stable-diffusion-v1-inpainting", CompatClass = CompatSdv1, DocsUrl = $"{ObscureModelDocsUrl}#stable-diffusion-v1-inpainting-models", Name = "Stable Diffusion v1 (Inpainting)", StandardWidth = 512, StandardHeight = 512, IsThisModelOfClass = (m, h) =>
         {
             return false; // TODO: How to detect accurately?
         }});
@@ -404,7 +419,7 @@ public class T2IModelClassSorter
         {
             return isXLLora(h);
         }});
-        Register(new() { ID = "stable-diffusion-xl-v1-base/controlnet", CompatClass = CompatSdxl, Name = "Stable Diffusion XL 1.0-Base ControlNet", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "stable-diffusion-xl-v1-base/controlnet", CompatClass = CompatSdxl, DocsUrl = $"{ModelDocsUrl}#sdxl-controlnets", Name = "Stable Diffusion XL 1.0-Base ControlNet", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
         {
             return isXLControlnet(h) && !isDitControlnet(h);
         }});
@@ -499,27 +514,27 @@ public class T2IModelClassSorter
         {
             return isFluxLora(h) && !isHyVid15Lora(h) && !isFlux2KleinLora(h);
         }});
-        Register(new() { ID = "Flux.1-dev/depth", CompatClass = CompatFlux, Name = "Flux.1 Depth", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "Flux.1-dev/depth", CompatClass = CompatFlux, DocsUrl = $"{ModelDocsUrl}#flux1-tools", Name = "Flux.1 Depth", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
         {
             return false;
         }});
-        Register(new() { ID = "Flux.1-dev/canny", CompatClass = CompatFlux, Name = "Flux.1 Canny", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "Flux.1-dev/canny", CompatClass = CompatFlux, DocsUrl = $"{ModelDocsUrl}#flux1-tools", Name = "Flux.1 Canny", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
         {
             return false;
         }});
-        Register(new() { ID = "Flux.1-dev/inpaint", CompatClass = CompatFlux, Name = "Flux.1 Fill/Inpaint", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "Flux.1-dev/inpaint", CompatClass = CompatFlux, DocsUrl = $"{ModelDocsUrl}#flux1-tools", Name = "Flux.1 Fill/Inpaint", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
         {
             return false;
         }});
-        Register(new() { ID = "Flux.1-dev/kontext", CompatClass = CompatFlux, Name = "Flux.1 Kontext Dev", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "Flux.1-dev/kontext", CompatClass = CompatFlux, DocsUrl = $"{ModelDocsUrl}#flux1-tools", Name = "Flux.1 Kontext Dev", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
         {
             return false; // ???
         }});
-        Register(new() { ID = "Flux.1-dev/lora-depth", CompatClass = CompatFlux, Name = "Flux.1 Depth LoRA", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "Flux.1-dev/lora-depth", CompatClass = CompatFlux, DocsUrl = $"{ModelDocsUrl}#flux1-tools", Name = "Flux.1 Depth LoRA", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
         {
             return false;
         }});
-        Register(new() { ID = "Flux.1-dev/lora-canny", CompatClass = CompatFlux, Name = "Flux.1 Canny LoRA", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "Flux.1-dev/lora-canny", CompatClass = CompatFlux, DocsUrl = $"{ModelDocsUrl}#flux1-tools", Name = "Flux.1 Canny LoRA", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
         {
             return false;
         }});
@@ -591,11 +606,11 @@ public class T2IModelClassSorter
         {
             return isWan21_14b(h) && isWanI2v(h) && isWanflf2v(h) && !isWanVace(h);
         }});
-        Register(new() { ID = "wan-2_1-vace-14b", CompatClass = CompatWan21_14b, Name = "Wan 2.1 Vace 14B", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "wan-2_1-vace-14b", CompatClass = CompatWan21_14b, DocsUrl = $"{VideoModelDocsUrl}#wan-vace", Name = "Wan 2.1 Vace 14B", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
         {
             return isWan21_14b(h) && !isWanflf2v(h) && isWanVace(h);
         }});
-        Register(new() { ID = "wan-2_1-vace-1_3b", CompatClass = CompatWan21_1_3b, Name = "Wan 2.1 Vace 1.3B", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "wan-2_1-vace-1_3b", CompatClass = CompatWan21_1_3b, DocsUrl = $"{VideoModelDocsUrl}#wan-vace", Name = "Wan 2.1 Vace 1.3B", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
         {
             return isWan21_1_3b(h) && !isWanflf2v(h) && isWanVace(h);
         }});
@@ -607,7 +622,7 @@ public class T2IModelClassSorter
         {
             return false; // TODO
         }});
-        Register(new() { ID = "wan-2_2-image2video-14b", CompatClass = CompatWan21_14b, Name = "Wan 2.2 Image2Video 14B", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "wan-2_2-image2video-14b", CompatClass = CompatWan21_14b, DocsUrl = $"{VideoModelDocsUrl}#wan-22", Name = "Wan 2.2 Image2Video 14B", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
         {
             return isWan21_14b(h) && hasWani2vpatch(h) && !isWanI2v(h) && !isWan21i2v(h);
         }});
@@ -616,19 +631,19 @@ public class T2IModelClassSorter
         {
             return isHunyuanVideo(h) && !isHunyuanVideoNativeImage2V(h) && !isHyImg(h) && !isHyImgRefiner(h) && !isHunyuanVideoSkyreelsImage2V(h);
         }});
-        Register(new() { ID = "hunyuan-video-skyreels", CompatClass = CompatHunyuanVideo, Name = "Hunyuan Video - SkyReels Text2Video", StandardWidth = 720, StandardHeight = 720, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "hunyuan-video-skyreels", CompatClass = CompatHunyuanVideo, DocsUrl = $"{VideoModelDocsUrl}#skyreels-text2video", Name = "Hunyuan Video - SkyReels Text2Video", StandardWidth = 720, StandardHeight = 720, IsThisModelOfClass = (m, h) =>
         {
             return false;
         }});
-        Register(new() { ID = "hunyuan-video-skyreels-i2v", CompatClass = CompatHunyuanVideo, Name = "Hunyuan Video - SkyReels Image2Video", StandardWidth = 720, StandardHeight = 720, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "hunyuan-video-skyreels-i2v", CompatClass = CompatHunyuanVideo, DocsUrl = $"{VideoModelDocsUrl}#skyreels-image2video", Name = "Hunyuan Video - SkyReels Image2Video", StandardWidth = 720, StandardHeight = 720, IsThisModelOfClass = (m, h) =>
         {
             return isHunyuanVideo(h) && isHunyuanVideoSkyreelsImage2V(h) && !isHyImg(h) && !isHyImgRefiner(h);
         }});
-        Register(new() { ID = "hunyuan-video-i2v", CompatClass = CompatHunyuanVideo, Name = "Hunyuan Video - Image2Video", StandardWidth = 720, StandardHeight = 720, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "hunyuan-video-i2v", CompatClass = CompatHunyuanVideo, DocsUrl = $"{VideoModelDocsUrl}#hunyuan-image2video", Name = "Hunyuan Video - Image2Video", StandardWidth = 720, StandardHeight = 720, IsThisModelOfClass = (m, h) =>
         {
             return isHunyuanVideo(h) && isHunyuanVideoNativeImage2V(h) && !isHyImg(h) && !isHyImgRefiner(h);
         }});
-        Register(new() { ID = "hunyuan-video-i2v-v2", CompatClass = CompatHunyuanVideo, Name = "Hunyuan Video - Image2Video v2 ('Fixed')", StandardWidth = 720, StandardHeight = 720, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "hunyuan-video-i2v-v2", CompatClass = CompatHunyuanVideo, DocsUrl = $"{VideoModelDocsUrl}#hunyuan-image2video", Name = "Hunyuan Video - Image2Video v2 ('Fixed')", StandardWidth = 720, StandardHeight = 720, IsThisModelOfClass = (m, h) =>
         {
             return false;
         }});
@@ -679,7 +694,7 @@ public class T2IModelClassSorter
         {
             return isZImageLora(h);
         }});
-        Register(new() { ID = "z-image/control-diffpatch", CompatClass = CompatZImage, Name = "Z-Image ControlNet (DiffPatch)", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "z-image/control-diffpatch", CompatClass = CompatZImage, DocsUrl = $"{ModelDocsUrl}#z-image-controlnets", Name = "Z-Image ControlNet (DiffPatch)", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
         {
             return isZImageControlNetDiffPatch(h);
         }});
@@ -701,19 +716,19 @@ public class T2IModelClassSorter
         {
             return isQwenImage(h) && !isControlnetX(h) && !isSD3Controlnet(h) && !isQwenImageEdit2511(h) && !isMageFlow(h);
         }});
-        Register(new() { ID = "qwen-image-edit", CompatClass = CompatQwenImage, Name = "Qwen Image Edit", StandardWidth = 1328, StandardHeight = 1328, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "qwen-image-edit", CompatClass = CompatQwenImage, DocsUrl = $"{ModelDocsUrl}#qwen-image-edit", Name = "Qwen Image Edit", StandardWidth = 1328, StandardHeight = 1328, IsThisModelOfClass = (m, h) =>
         {
             return false;
         }});
-        Register(new() { ID = "qwen-image-edit-plus", CompatClass = CompatQwenImage, Name = "Qwen Image Edit Plus", StandardWidth = 1328, StandardHeight = 1328, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "qwen-image-edit-plus", CompatClass = CompatQwenImage, DocsUrl = $"{ModelDocsUrl}#qwen-image-edit", Name = "Qwen Image Edit Plus", StandardWidth = 1328, StandardHeight = 1328, IsThisModelOfClass = (m, h) =>
         {
             return isQwenImage(h) && !isControlnetX(h) && !isSD3Controlnet(h) && isQwenImageEdit2511(h);
         }});
-        Register(new() { ID = "qwen-image/controlnet", CompatClass = CompatQwenImage, Name = "Qwen Image ControlNet", StandardWidth = 1328, StandardHeight = 1328, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "qwen-image/controlnet", CompatClass = CompatQwenImage, DocsUrl = $"{ModelDocsUrl}#controlnets", Name = "Qwen Image ControlNet", StandardWidth = 1328, StandardHeight = 1328, IsThisModelOfClass = (m, h) =>
         {
             return isQwenImage(h) && isControlnetX(h) &&!isFluxControlnet(h);
         }});
-        Register(new() { ID = "qwen-image/control-diffpatch", CompatClass = CompatQwenImage, Name = "Qwen Image ControlNet (DiffPatch)", StandardWidth = 1328, StandardHeight = 1328, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "qwen-image/control-diffpatch", CompatClass = CompatQwenImage, DocsUrl = $"{ModelDocsUrl}#controlnets", Name = "Qwen Image ControlNet (DiffPatch)", StandardWidth = 1328, StandardHeight = 1328, IsThisModelOfClass = (m, h) =>
         {
             return isQwenImageControlnet(h);
         }});
@@ -767,19 +782,19 @@ public class T2IModelClassSorter
         {
             return isLtxv2Lora(h);
         }});
-        Register(new() { ID = "lightricks-ltx-video-2-3", CompatClass = CompatLtxv2, Name = "Lightricks LTX Video 2.3", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "lightricks-ltx-video-2-3", CompatClass = CompatLtxv2, DocsUrl = $"{VideoModelDocsUrl}#ltx-23", Name = "Lightricks LTX Video 2.3", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
         {
             return isLtxv2(h) && isLtxv23(h) && !isLtxv25(h);
         }});
-        Register(new() { ID = "lightricks-ltx-video-2-3/vae", CompatClass = CompatLtxv2, Name = "Lightricks LTX Video 2.3 VAE", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "lightricks-ltx-video-2-3/vae", CompatClass = CompatLtxv2, DocsUrl = $"{VideoModelDocsUrl}#ltx-23", Name = "Lightricks LTX Video 2.3 VAE", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
         {
             return isLtxv23Vae(h);
         }});
-        Register(new() { ID = "lightricks-ltx-video-2-5", CompatClass = CompatLtxv2, Name = "Lightricks LTX Video 2.5", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "lightricks-ltx-video-2-5", CompatClass = CompatLtxv2, DocsUrl = $"{VideoModelDocsUrl}#ltx-25", Name = "Lightricks LTX Video 2.5", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
         {
             return isLtxv2(h) && isLtxv25(h);
         }});
-        Register(new() { ID = "lightricks-ltx-video-2-5/vae", CompatClass = CompatLtxv2, Name = "Lightricks LTX Video 2.5 VAE", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "lightricks-ltx-video-2-5/vae", CompatClass = CompatLtxv2, DocsUrl = $"{VideoModelDocsUrl}#ltx-25", Name = "Lightricks LTX Video 2.5 VAE", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
         {
             return isLtxv25VideoVae(h);
         }});
@@ -863,7 +878,7 @@ public class T2IModelClassSorter
         {
             return isHyVid15Lora(h);
         }});
-        Register(new() { ID = "hunyuan-video-1_5-sr", CompatClass = CompatHunyuanVideo1_5, Name = "Hunyuan Video 1.5 SuperResolution", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "hunyuan-video-1_5-sr", CompatClass = CompatHunyuanVideo1_5, DocsUrl = $"{VideoModelDocsUrl}#hunyuan-video-15-superresolution-model", Name = "Hunyuan Video 1.5 SuperResolution", StandardWidth = 960, StandardHeight = 960, IsThisModelOfClass = (m, h) =>
         {
             return false; // TODO: Possible to detect?
         }});
@@ -1015,9 +1030,13 @@ public class T2IModelClassSorter
         {
             return isFibo2(h);
         }});
-        Register(new() { ID = "ming-image", CompatClass = CompatMingImage, Name = "Ming Image", StandardWidth = 2048, StandardHeight = 2048, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "ming-image", CompatClass = CompatMingImage, Name = "Ming Image 0.1", StandardWidth = 2048, StandardHeight = 2048, IsThisModelOfClass = (m, h) =>
         {
             return isMingImage(h);
+        }});
+        Register(new() { ID = "ming-image-0.2", CompatClass = CompatMingImage, Name = "Ming Image 0.2", StandardWidth = 2048, StandardHeight = 2048, IsThisModelOfClass = (m, h) =>
+        {
+            return false;
         }});
         Register(new() { ID = "ming-image/vae", CompatClass = CompatMingImage, Name = "Ming Image VAE", StandardWidth = 2048, StandardHeight = 2048, IsThisModelOfClass = (m, h) =>
         {
@@ -1038,13 +1057,13 @@ public class T2IModelClassSorter
         // ====================== Everything below this point does not autodetect, it must match through ModelSpec or be manually set ======================
         // General Stable Diffusion variants
         Register(new() { ID = "stable-diffusion-v1/vae", CompatClass = CompatSdv1, Name = "Stable Diffusion v1 VAE", StandardWidth = 512, StandardHeight = 512, IsThisModelOfClass = (m, h) => { return false; } });
-        Register(new() { ID = "stable-diffusion-v1/inpaint", CompatClass = CompatSdv1, Name = "Stable Diffusion v1 (Inpainting)", StandardWidth = 512, StandardHeight = 512, IsThisModelOfClass = (m, h) => { return false; } });
+        Register(new() { ID = "stable-diffusion-v1/inpaint", CompatClass = CompatSdv1, DocsUrl = $"{ObscureModelDocsUrl}#stable-diffusion-v1-inpainting-models", Name = "Stable Diffusion v1 (Inpainting)", StandardWidth = 512, StandardHeight = 512, IsThisModelOfClass = (m, h) => { return false; } });
         Register(new() { ID = "stable-diffusion-v2-768-v/lora", CompatClass = CompatSdv2, Name = "Stable Diffusion v2 LoRA", StandardWidth = 768, StandardHeight = 768, IsThisModelOfClass = (m, h) => { return false; } });
-        Register(new() { ID = "stable-diffusion-xl-turbo-v1", CompatClass = CompatSdxl, Name = "Stable Diffusion XL Turbo", StandardWidth = 512, StandardHeight = 512, IsThisModelOfClass = (m, h) => { return false; } });
+        Register(new() { ID = "stable-diffusion-xl-turbo-v1", CompatClass = CompatSdxl, DocsUrl = $"{ModelDocsUrl}#sd1-and-sdxl-turbo-variants", Name = "Stable Diffusion XL Turbo", StandardWidth = 512, StandardHeight = 512, IsThisModelOfClass = (m, h) => { return false; } });
         Register(new() { ID = "stable-diffusion-xl-v1-refiner", CompatClass = CompatSdxlRefiner, Name = "Stable Diffusion XL 1.0-Refiner", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) => { return false; } });
         Register(new() { ID = "stable-diffusion-xl-v1-base/vae", CompatClass = CompatSdxl, Name = "Stable Diffusion XL 1.0-Base VAE", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) => { return false; } });
         Register(new() { ID = "stable-diffusion-xl-v1-edit", CompatClass = CompatSdxl, Name = "Stable Diffusion XL 1.0 Edit", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) => { return false; } });
-        Register(new() { ID = "stable-diffusion-xl-v1-base/control-lora", CompatClass = CompatSdxl, Name = "Stable Diffusion XL 1.0-Base Control-LoRA", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
+        Register(new() { ID = "stable-diffusion-xl-v1-base/control-lora", CompatClass = CompatSdxl, DocsUrl = $"{ModelDocsUrl}#sdxl-controlnets", Name = "Stable Diffusion XL 1.0-Base Control-LoRA", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) =>
         {
             return isControlLora(h);
         }});
@@ -1056,7 +1075,7 @@ public class T2IModelClassSorter
         Register(new() { ID = "stable-diffusion-xl-v0_9-base/tensorrt", CompatClass = CompatSdxl, Name = "Stable Diffusion XL 0.9-Base (TensorRT Engine)", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) => { return false; } });
         Register(new() { ID = "stable-diffusion-xl-v1-base/tensorrt", CompatClass = CompatSdxl, Name = "Stable Diffusion XL 1.0-Base (TensorRT Engine)", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) => { return false; } });
         Register(new() { ID = "stable-diffusion-v3-medium/tensorrt", CompatClass = CompatSd3Medium, Name = "Stable Diffusion 3 Medium (TensorRT Engine)", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) => { return false; } });
-        Register(new() { ID = "stable-diffusion-xl-turbo-v1/tensorrt", CompatClass = CompatSdxl, Name = "Stable Diffusion XL Turbo (TensorRT Engine)", StandardWidth = 512, StandardHeight = 512, IsThisModelOfClass = (m, h) => { return false; } });
+        Register(new() { ID = "stable-diffusion-xl-turbo-v1/tensorrt", CompatClass = CompatSdxl, DocsUrl = $"{ModelDocsUrl}#sd1-and-sdxl-turbo-variants", Name = "Stable Diffusion XL Turbo (TensorRT Engine)", StandardWidth = 512, StandardHeight = 512, IsThisModelOfClass = (m, h) => { return false; } });
         Register(new() { ID = "stable-diffusion-xl-v1-refiner/tensorrt", CompatClass = CompatSdxlRefiner, Name = "Stable Diffusion XL 1.0-Refiner (TensorRT Engine)", StandardWidth = 1024, StandardHeight = 1024, IsThisModelOfClass = (m, h) => { return false; } });
         Register(new() { ID = "stable-video-diffusion-img2vid-v1/tensorrt", CompatClass = CompatSvd, Name = "Stable Video Diffusion Img2Vid v1 (TensorRT Engine)", StandardWidth = 1024, StandardHeight = 576, IsThisModelOfClass = (m, h) => { return false; } });
         // Other model classes
@@ -1103,7 +1122,6 @@ public class T2IModelClassSorter
         Remaps["hidream_o1_image"] = "hidream-o1";
         // ====================== kohya ss_network_module remaps ======================
         Remaps["networks.lora_minimax_h3"] = "minimax-h3/lora";
-        Remaps["MiniMax-H3-Image/lora"] = "minimax-h3-image/lora";
         Remaps["minimaxh3image"] = "minimax-h3-image/lora";
     }
 

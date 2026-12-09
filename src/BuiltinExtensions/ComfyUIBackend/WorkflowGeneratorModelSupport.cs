@@ -142,6 +142,9 @@ public partial class WorkflowGenerator
     /// <summary>Returns true if the current model is a Ming Image model.</summary>
     public bool IsMingImage() => IsModelCompatClass(T2IModelClassSorter.CompatMingImage);
 
+    /// <summary>Returns true if the current model is Ming Image 0.2.</summary>
+    public bool IsMingImage02() => CurrentModelClass()?.ID == "ming-image-0.2";
+
     /// <summary>Returns true if the current model is a Zeta Chroma model.</summary>
     public bool IsZetaChroma() => IsModelCompatClass(T2IModelClassSorter.CompatZetaChroma);
 
@@ -735,7 +738,12 @@ public partial class WorkflowGenerator
 
         public string GetMingImageTextEncoder()
         {
-            return RequireClipModel("ming_image_0.1_ling_mini_2.0_int8_convrot.safetensors", "https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/text_encoders/ming_image_0.1_ling_mini_2.0_int8_convrot.safetensors", "9d9f31cfce37c24ae1589287f5c33bd9dda80e14ddf773b5e17a0bb69c8cc4b1", null);
+            return RequireClipModel("ming_image_0.1_ling_mini_2.0_int8_convrot.safetensors", "https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/text_encoders/ming_image_0.1_ling_mini_2.0_int8_convrot.safetensors", "9d9f31cfce37c24ae1589287f5c33bd9dda80e14ddf773b5e17a0bb69c8cc4b1", T2IParamTypes.LingModel);
+        }
+
+        public string GetMingImage02TextEncoder()
+        {
+            return RequireClipModel("ming_image_0.2_ling_mini_2.0_int8_convrot.safetensors", "https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/text_encoders/ming_image_0.2_ling_mini_2.0_int8_convrot.safetensors", "ea4403f8b20a46585273e277ea3ce505e0b96469e0b6ff3e9884654691fd9310", T2IParamTypes.LingModel);
         }
 
         public string GetQwenImage25_7b_tenc()
@@ -1461,7 +1469,7 @@ public partial class WorkflowGenerator
         }
         else if (IsMingImage())
         {
-            helpers.LoadClip("qwen_image", helpers.GetMingImageTextEncoder());
+            helpers.LoadClip("qwen_image", IsMingImage02() ? helpers.GetMingImage02TextEncoder() : helpers.GetMingImageTextEncoder());
             helpers.DoVaeLoader(null, T2IModelClassSorter.CompatMingImage, "ming-image-vae");
         }
         else if (IsHunyuanImage())
@@ -1519,7 +1527,7 @@ public partial class WorkflowGenerator
         else if (IsMiniMaxH3())
         {
             helpers.LoadClip("minimax", helpers.GetQwen3vl_32bMiniMaxModel());
-            helpers.DoVaeLoader(UserInput.SourceSession?.User?.Settings?.VAEs?.DefaultMiniMaxH3VAE, T2IModelClassSorter.CompatMiniMaxH3, "minimax-h3-video-int8-vae");
+            helpers.DoVaeLoader(UserInput.SourceSession?.User?.Settings?.VAEs?.DefaultMiniMaxH3VAE, (string)null/*T2IModelClassSorter.CompatMiniMaxH3*/, "minimax-h3-video-int8-vae");
             helpers.StandardAudioVaeLoad("minimax-h3-audio-vae");
             string shiftNode = CreateNode("MiniMaxH3SigmaShift", new JObject()
             {

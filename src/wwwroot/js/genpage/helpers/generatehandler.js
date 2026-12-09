@@ -302,6 +302,7 @@ class GenerateHandler {
 
     doGenerate(input_overrides = {}, input_preoverrides = {}, postCollectRun = null) {
         if (session_id == null) {
+            postCollectRun?.({});
             if (Date.now() - time_started > 1000 * 60) {
                 this.hadError("Cannot generate, session not started. Did the server crash?");
             }
@@ -323,7 +324,13 @@ class GenerateHandler {
             let batch_id = this.getBatchId();
             let discardable = {};
             let timeLastGenHit = [Date.now()];
-            let actualInput = this.getGenInput(input_overrides, input_preoverrides);
+            let actualInput = {};
+            try {
+                actualInput = this.getGenInput(input_overrides, input_preoverrides);
+            }
+            finally {
+                postCollectRun?.(actualInput);
+            }
             let socket = null;
             let handleError = (e, data = null) => {
                 console.log(`Error in GenerateText2ImageWS:`, e, this.interrupted, batch_id);
@@ -349,9 +356,6 @@ class GenerateHandler {
                 }
                 this.hadError(e);
             };
-            if (postCollectRun) {
-                postCollectRun(actualInput);
-            }
             if (this.sockets[socketId] && this.sockets[socketId].readyState == WebSocket.OPEN) {
                 this.sockets[socketId].send(JSON.stringify(actualInput));
             }
@@ -362,11 +366,13 @@ class GenerateHandler {
         };
         if (this.validateModel) {
             if (getRequiredElementById('current_model').value == '') {
+                postCollectRun?.({});
                 this.hadError("Cannot generate, no model selected.");
                 return;
             }
             currentModelHelper.ensureCurrentModel(() => {
                 if (currentModelHelper.doModelInstallRequiredCheck()) {
+                    postCollectRun?.({});
                     return;
                 }
                 run();

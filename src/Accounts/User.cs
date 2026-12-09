@@ -41,6 +41,9 @@ public class User
 
         /// <summary>OAuth email associated with this account, if any.</summary>
         public string OAuthEmail { get; set; } = "";
+
+        /// <summary>Total seconds spent with a backend reserved for generation.</summary>
+        public double TotalGenTimeSeconds { get; set; } = 0;
     }
 
     public void BuildRoles()
@@ -102,6 +105,16 @@ public class User
                 return;
             }
             SessionHandlerSource.UserDatabase.Upsert(Data);
+        }
+    }
+
+    /// <summary>Reports time this user has spent generating, and saves the update.</summary>
+    public void AddGenTime(double seconds)
+    {
+        lock (SessionHandlerSource.DBLock)
+        {
+            Data.TotalGenTimeSeconds += seconds;
+            Save();
         }
     }
 

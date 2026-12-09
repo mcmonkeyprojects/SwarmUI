@@ -117,6 +117,7 @@ class GenTabLayout {
         this.topSection = getRequiredElementById('t2i_top_bar');
         this.bottomInfoBar = getRequiredElementById('bottom_info_bar');
         this.bottomBar = getRequiredElementById('t2i_bottom_bar');
+        this.bottomBarContent = getRequiredElementById('t2i_bottom_bar_content');
         this.inputSidebar = getRequiredElementById('input_sidebar');
         this.mainImageArea = getRequiredElementById('main_image_area');
         this.currentImage = getRequiredElementById('current_image');
@@ -1036,12 +1037,7 @@ class GenTabLayout {
             this.mobileTopbarCanDrag = false;
             this.mobileTopbarDragging = false;
             document.body.classList.remove('mobile-panel-dragging');
-            if (this.isSmallWindow && document.body.classList.contains('modal-open')) {
-                this.swipeStartX = -1;
-                this.swipeStartY = -1;
-                return;
-            }
-            if (this.isSmallWindow && this.isMobileSplitterTouchTarget(e.target)) {
+            if (this.isSmallWindow && (document.body.classList.contains('modal-open') || this.isMobileSplitterTouchTarget(e.target) || (this.isMobileBottomOpen() && this.bottomBarContent.contains(e.target)))) {
                 this.swipeStartX = -1;
                 this.swipeStartY = -1;
                 return;

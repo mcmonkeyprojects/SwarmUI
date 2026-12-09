@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using FreneticUtilities.FreneticExtensions;
 using Newtonsoft.Json.Linq;
 using SwarmUI.Core;
@@ -1790,6 +1791,21 @@ public class WorkflowGeneratorSteps
                         }, "26");
                         g.CurrentMedia = g.CurrentMedia.WithPath(["26", 0], WGNodeData.DT_LATENT_VIDEO);
                     }
+                    else if (g.IsMiniMaxH3Image())
+                    {
+                        int precision = T2IModelClassSorter.CompatMiniMaxH3Image.ResolutionPrecision;
+                        width = Math.Max(precision, width / precision * precision);
+                        height = Math.Max(precision, height / precision * precision);
+                        g.CurrentMedia = g.CurrentMedia.AsLatentImage(g.CurrentVae);
+                        g.CreateNode("MiniMaxH3LatentUpscaleWithModel", new JObject()
+                        {
+                            ["model"] = NodePath("27", 0),
+                            ["samples"] = g.CurrentMedia.Path,
+                            ["width"] = width,
+                            ["height"] = height
+                        }, "26");
+                        g.CurrentMedia = g.CurrentMedia.WithPath(["26", 0]);
+                    }
                     else
                     {
                         throw new SwarmUserErrorException($"Cannot latent-upscale with a model for {g.CurrentCompatClass()}, check your Refiner Upscale Method parameter");
@@ -1903,7 +1919,7 @@ public class WorkflowGeneratorSteps
                             newSegmentNode = g.CreateNode("SwarmYoloDetection", new JObject()
                             {
                                 ["image"] = g.CurrentMedia.Path,
-                                ["model_name"] = fullname,
+                                ["model_name"] = fullname.Replace('\\', '/').Replace("/", g.ModelFolderFormat ?? $"{Path.DirectorySeparatorChar}"),
                                 ["index"] = index,
                                 ["class_filter"] = classFilter,
                                 ["sort_order"] = g.UserInput.Get(T2IParamTypes.SegmentSortOrder, "left-right"),

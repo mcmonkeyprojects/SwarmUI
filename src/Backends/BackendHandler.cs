@@ -1019,7 +1019,7 @@ public class BackendHandler
             if (Model is null && firstAvail is not null)
             {
                 Logs.Debug($"[BackendHandler] Backend request #{ID} will claim #{firstAvail.ID}");
-                Result = new T2IBackendAccess(firstAvail);
+                Result = new T2IBackendAccess(firstAvail, Session?.User);
                 return;
             }
             if (Model is not null)
@@ -1029,7 +1029,7 @@ public class BackendHandler
                 {
                     T2IBackendData backend = correctModel.FirstOrDefault();
                     Logs.Debug($"[BackendHandler] Backend request #{ID} found correct model on #{backend.ID}");
-                    Result = new T2IBackendAccess(backend);
+                    Result = new T2IBackendAccess(backend, Session?.User);
                     return;
                 }
             }
@@ -1441,10 +1441,18 @@ public class T2IBackendAccess : IDisposable
     /// <summary>The data for the backend that's claimed.</summary>
     public BackendHandler.T2IBackendData Data;
 
-    public T2IBackendAccess(BackendHandler.T2IBackendData _data)
+    /// <summary>The user holding this claim, if any.</summary>
+    public User User;
+
+    /// <summary><see cref="Environment.TickCount64"/> value when the backend was claimed, after model loading.</summary>
+    public long TimeClaimed;
+
+    public T2IBackendAccess(BackendHandler.T2IBackendData _data, User user = null)
     {
         Data = _data;
+        User = user;
         Data.Claim();
+        TimeClaimed = Environment.TickCount64;
     }
 
     /// <summary>The backend that's claimed.</summary>
@@ -1457,10 +1465,12 @@ public class T2IBackendAccess : IDisposable
         if (!IsDisposed)
         {
             IsDisposed = true;
+            double genTimeSeconds = (Environment.TickCount64 - TimeClaimed) / 1000.0;
             Data.UpdateLastReleaseTime();
             Interlocked.Decrement(ref Data.Usages);
             Backend.Handler.CheckBackendsSignal.Set();
             GC.SuppressFinalize(this);
+            User?.AddGenTime(genTimeSeconds);
         }
     }
 }

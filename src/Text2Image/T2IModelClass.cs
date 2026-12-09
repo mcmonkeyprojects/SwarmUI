@@ -14,6 +14,9 @@ public record class T2IModelClass
     /// <summary>A clean name for this model class.</summary>
     public string Name;
 
+    /// <summary>URL to documentation for this model class, or null to use the compatibility class documentation.</summary>
+    public string DocsUrl;
+
     /// <summary>An identifier for a compatibility-class this class falls within (eg all SDv1 classes have the same compat class).</summary>
     public T2IModelCompatClass CompatClass;
 
@@ -30,6 +33,7 @@ public record class T2IModelClass
         {
             ["id"] = ID,
             ["name"] = Name,
+            ["docs_url"] = DocsUrl ?? CompatClass?.DocsUrl,
             ["compat_class"] = CompatClass?.ID,
             ["standard_width"] = StandardWidth,
             ["standard_height"] = StandardHeight,
@@ -44,6 +48,9 @@ public record class T2IModelCompatClass
 
     /// <summary>A short label for this compat class, usually 4 letters long (but not always), used for quick previewing model types in UI.</summary>
     public string ShortCode;
+
+    /// <summary>URL to documentation shared by models in this compatibility class, or null if unavailable.</summary>
+    public string DocsUrl;
 
     /// <summary>If true, loras may target the text encoder. If false, they never do.</summary>
     public bool LorasTargetTextEnc = true;

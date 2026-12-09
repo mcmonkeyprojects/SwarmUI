@@ -82,6 +82,7 @@ public class WildcardsHelper
     /// <summary>Gets the wildcard data for the specified exact wildcard name.</summary>
     public static Wildcard GetWildcard(string name)
     {
+        using ManyReadOneWriteLock.ReadClaim claim = Program.RefreshLock.LockRead();
         if (!WildcardFiles.TryGetValue(name.ToLowerFast(), out Wildcard wildcard))
         {
             return null;

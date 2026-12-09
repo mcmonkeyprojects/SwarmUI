@@ -477,6 +477,16 @@ public class ComfyUISelfStartBackend : ComfyUIAPIAbstractBackend
             AddLoadStatus($"All tasks done.");
         }
         await DoLibFixes(doFixFrontend, doLatestFrontend);
+        try
+        {
+            string showOutput = await Utilities.RunGitProcess("show --no-patch --format=%h^%s HEAD", ComfyPathBase);
+            string[] parts = showOutput.SplitFast('^', 1);
+            Logs.Init($"ComfyUI-{BackendData.ID} current git commit ({parts[0]}): {parts[1]}");
+        }
+        catch (Exception ex)
+        {
+            Logs.Debug($"Failed to read ComfyUI-{BackendData.ID} git commit: {ex.ReadableString()}");
+        }
         AddLoadStatus("Starting self-start ComfyUI process...");
         await NetworkBackendUtils.DoSelfStart(Settings.StartScript, this, $"ComfyUI-{BackendData.ID}", $"backend-{BackendData.ID}", Settings.GPU_ID, Settings.ExtraArgs.Trim() + " --port {PORT}" + addedArgs, InitInternal, (p, r) => { Port = p; RunningProcess = r; }, Settings.AutoRestart);
     }
