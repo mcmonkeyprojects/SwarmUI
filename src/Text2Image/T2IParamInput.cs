@@ -289,11 +289,11 @@ public class T2IParamInput
     {
         if (val is MediaFile file)
         {
-            return file.AsBase64;
+            return file.AsDataString();
         }
         else if (val is IEnumerable<MediaFile> mediaList)
         {
-            return mediaList.Select(media => media.AsBase64).JoinString("|");
+            return mediaList.Select(media => media.AsDataString()).JoinString("|");
         }
         else if (val is List<string> strList)
         {
