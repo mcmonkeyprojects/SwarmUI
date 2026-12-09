@@ -479,3 +479,13 @@ H3SeamMatch:
     - nodes
     # Vibecoded, questionable implementation
     - low quality
+
+FlyPatch:
+    author: Berni
+    description: Add or edit ComfyUI nodes in the workflows of Swarm's Generate tab with a few lines of patch code, straight from the UI. Add support for any custom ComfyUI node yourself.
+    url: https://github.com/Berni-k/SwarmUI-FlyPatch
+    license: MIT
+    tags:
+    - parameters
+    - ui
+    # Vibecoded
