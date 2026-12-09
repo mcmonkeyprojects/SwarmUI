@@ -1312,6 +1312,8 @@ function setCurrentImage(src, metadata = '', batchId = '', previewGrow = false, 
         toDataURL(src, url => {
             let overrides = { model, seedvronly: true, noloadmodels: true, images: 1, width, height, initimage: url };
             let source = metaParsed?.sui_image_params;
+            overrides.prompt = source?.prompt ?? '';
+            overrides.negativeprompt = source?.negativeprompt ?? '';
             if (source?.seed != null && !('seedvrmodel' in source)) {
                 overrides.seed = source.seed;
             }

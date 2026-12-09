@@ -128,8 +128,8 @@ public class T2IParamInput
     /// <summary>Extra data to store in metadata.</summary>
     public Dictionary<string, object> ExtraMeta = [];
 
-    /// <summary>Optional transformation applied to the generated output metadata.</summary>
-    public Func<JObject, JObject> MetadataModifier;
+    /// <summary>Optional transformations applied to the generated output metadata.</summary>
+    public List<Action<JObject>> MetadataModifiers = [];
 
     /// <summary>Indices in the LoRA parameter lists that are dynamically applied by prompt conditioning hooks.</summary>
     public List<int> DynamicLoraIndices = [];
@@ -488,7 +488,11 @@ public class T2IParamInput
                 final["sui_models"] = models;
             }
         }
-        return MetadataModifier?.Invoke(final) ?? final;
+        foreach (Action<JObject> modifier in MetadataModifiers)
+        {
+            modifier(final);
+        }
+        return final;
     }
 
     /// <summary>Generates a metadata JSON object for this input and creates a proper string form of it, fit for inclusion in an image.</summary>

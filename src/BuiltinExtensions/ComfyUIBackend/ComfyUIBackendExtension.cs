@@ -178,7 +178,7 @@ public class ComfyUIBackendExtension : Extension
             return;
         }
         T2IModel model = input.Get(T2IParamTypes.Model);
-        if (model?.ModelClass?.CompatClass != T2IModelClassSorter.CompatSeedVR2 || !input.TryGet(T2IParamTypes.InitImage, out Image media) || (media.Type.MetaType != MediaMetaType.Video && !media.Type.MimeType.StartsWith("image/", StringComparison.Ordinal)))
+        if (model?.ModelClass?.CompatClass != T2IModelClassSorter.CompatSeedVR2 || !input.TryGet(T2IParamTypes.InitImage, out Image media) || (media.Type.MetaType != MediaMetaType.Video && !media.Type.MimeType.StartsWith("image/")))
         {
             throw new SwarmUserErrorException("Run SeedVR requires a SeedVR model and a source image or video.");
         }
@@ -205,28 +205,15 @@ public class ComfyUIBackendExtension : Extension
             {
                 return;
             }
-            input.MetadataModifier = restored =>
+            input.MetadataModifiers.Add(metadata =>
             {
-                JObject result = new(source.Properties().Where(p => p.Name is not ("sui_image_params" or "sui_models" or "is_starred")))
-                {
-                    ["sui_image_params"] = new JObject(parameters.Properties().Where(p => !isSeedVRParam(p.Name)).Concat(((JObject)restored["sui_image_params"]).Properties().Where(p => isSeedVRParam(p.Name))))
-                };
-                JObject extra = result["sui_extra_data"] as JObject ?? [];
-                extra["seedvr_pass"] = pass;
-                result["sui_extra_data"] = extra;
-                JArray models = new((source["sui_models"] as JArray ?? []).Where(m => !isSeedVRParam((m as JObject)?["param"]?.ToString())).Concat((restored["sui_models"] as JArray ?? []).Where(m => isSeedVRParam((string)m["param"]))));
-                if (models.Count > 0)
-                {
-                    result["sui_models"] = models;
-                }
-                return result;
-            };
+                metadata["sui_image_params"] = new JObject(parameters.Properties().Where(p => !isSeedVRParam(p.Name)).Concat(((JObject)metadata["sui_image_params"]).Properties().Where(p => isSeedVRParam(p.Name))));
+            });
         }
-        catch (JsonException ex)
+        catch (Exception ex)
         {
-            Logs.Warning($"Could not read SeedVR source metadata: {ex.Message}");
+            Logs.Warning($"Could not process SeedVR metadata: {ex.ReadableString()}");
         }
-
         bool isSeedVRParam(string key)
         {
             if (key is not null && T2IParamTypes.TryGetType(key, out T2IParamType type, input))
@@ -952,8 +939,8 @@ public class ComfyUIBackendExtension : Extension
             ));
         // ================================================ SeedVR ================================================
         GroupSeedVR = new T2IParamGroup("SeedVR", Toggles: true, Open: false, OrderPriority: -2.5, Description: "SeedVR2 is a one-step restoration model, run over the result of the normal generation.");
-        SeedVROnly = T2IParamTypes.Register<bool>(new("SeedVR Only", "",
-            "false", IgnoreIf: "false", FeatureFlag: "comfyui", Group: T2IParamTypes.GroupSwarmInternal, VisibleNormally: false, ExtraHidden: true, HideFromMetadata: true
+        SeedVROnly = T2IParamTypes.Register<bool>(new("SeedVR Only", "If true, explicitly only run SeedVR and nothing else.",
+            "false", IgnoreIf: "false", FeatureFlag: "comfyui", Group: T2IParamTypes.GroupSwarmInternal, VisibleNormally: false, ExtraHidden: true, HideFromMetadata: true, AlwaysRetain: true
             ));
         T2IParamInput.LateSpecialParameterHandlers.Add(PrepareSeedVRInput);
         SeedVRModel = T2IParamTypes.Register<T2IModel>(new("SeedVR Model", "Which SeedVR2 model to restore with.",
