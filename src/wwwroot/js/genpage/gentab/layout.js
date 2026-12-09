@@ -9,6 +9,7 @@ class MovableGenTab {
         this.defaultGroup = findParentOfClass(this.navElem, 'swarm-gen-tab-subnav');
         this.currentGroup = this.defaultGroup;
         this.targetGroupId = getCookie(`tabloc_${this.id}`) || this.defaultGroup.id;
+        this.priority = parseFloat(getCookie(`tabpriority_${this.id}`)) || 0;
         this.visible = true;
         this.navElem.removeAttribute('data-bs-toggle');
         this.navElem.addEventListener('click', this.clickOn.bind(this));
@@ -68,6 +69,12 @@ class MovableGenTab {
         }
         else {
             deleteCookie(`tabloc_${this.id}`);
+        }
+        if (this.priority != 0) {
+            setCookie(`tabpriority_${this.id}`, this.priority, 365);
+        }
+        else {
+            deleteCookie(`tabpriority_${this.id}`);
         }
         if (!this.visible && this.navElem.classList.contains('active')) {
             this.clickOther();
@@ -1247,19 +1254,30 @@ class GenTabLayout {
         if (tab) {
             tab.visible = getRequiredElementById(`tabconfig_${id}_visible`).checked;
             tab.targetGroupId = getRequiredElementById(`tabconfig_${id}_group`).value;
+            let priority = getRequiredElementById(`tabconfig_${id}_priority`).valueAsNumber;
+            if (Number.isFinite(priority)) {
+                tab.priority = priority;
+            }
             tab.update();
             this.buildConfigArea();
         }
     }
 
     buildConfigArea() {
-        let html = '<table class="simple-table">\n<tr><th>Tab</th><th>Group</th><th>Visible</th></tr>\n';
+        for (let collection of this.tabCollections) {
+            let tabs = [...collection.querySelectorAll('.nav-link')].map(e => this.managedTabs.find(t => t.navElem == e));
+            for (let tab of tabs.sort((a, b) => a.priority - b.priority)) {
+                collection.appendChild(tab.navElem.parentElement);
+            }
+        }
+        let html = '<table class="simple-table">\n<tr><th>Tab</th><th>Group</th><th>Visible</th><th>Priority</th></tr>\n';
         let selectOptions = filterDistinctBy(this.managedTabs.map(t => t.defaultGroup), g => g.id).map(e => `<option value="${e.id}">${escapeHtml(e.dataset.title)}</option>`).join('\n');
         for (let tab of this.managedTabs) {
             html += `<tr>
                     <td><b>${escapeHtml(tab.title)}</b></td>
                     <td><select id="tabconfig_${tab.id}_group">${selectOptions}</select></td>
                     <td><input type="checkbox" id="tabconfig_${tab.id}_visible" ${tab.visible ? 'checked' : ''}></td>
+                    <td><input class="auto-number-small" type="number" id="tabconfig_${tab.id}_priority" value="${tab.priority}"></td>
                 </tr>`;
         }
         html += '</table>';
@@ -1268,6 +1286,7 @@ class GenTabLayout {
             getRequiredElementById(`tabconfig_${tab.id}_group`).value = tab.targetGroupId;
             getRequiredElementById(`tabconfig_${tab.id}_visible`).addEventListener('change', () => this.updateConfigFor(tab.id));
             getRequiredElementById(`tabconfig_${tab.id}_group`).addEventListener('change', () => this.updateConfigFor(tab.id));
+            getRequiredElementById(`tabconfig_${tab.id}_priority`).addEventListener('change', () => this.updateConfigFor(tab.id));
         }
         this.rebuildVisibleCookie();
     }
@@ -1277,7 +1296,9 @@ class GenTabLayout {
             for (let tab of this.managedTabs) {
                 tab.targetGroupId = tab.defaultGroup.id;
                 tab.visible = true;
+                tab.priority = 0;
                 tab.update();
+                tab.defaultGroup.appendChild(tab.navElem.parentElement);
             }
             this.reapplyPositions();
             this.buildConfigArea();
