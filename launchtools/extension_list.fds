@@ -482,10 +482,11 @@ H3SeamMatch:
 
 FlyPatch:
     author: Berni
-    description: Add or edit ComfyUI nodes in the workflows of Swarm's Generate tab with a few lines of patch code, straight from the UI. Add support for any custom ComfyUI node yourself.
+    description: Custom syntax engine for adding new parameters for comfy workflow nodes without defining an extension.
     url: https://github.com/Berni-k/SwarmUI-FlyPatch
     license: MIT
     tags:
     - parameters
     - ui
-    # Vibecoded
+    # Vibecoded, seems to make things more complex rather than less?
+    - low quality
