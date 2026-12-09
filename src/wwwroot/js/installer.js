@@ -21,7 +21,9 @@ class InstallerClass {
         for (let elem of getRequiredElementById('theme_selection_field').getElementsByClassName('form-check')) {
             let radio = elem.getElementsByTagName('input')[0];
             elem.addEventListener('click', () => {
-                radio.click();
+                if (!radio.checked) {
+                    radio.click();
+                }
             });
             radio.addEventListener('change', this.themeChanged.bind(this));
         }
