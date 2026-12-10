@@ -1531,6 +1531,21 @@ public class WorkflowGeneratorSteps
                     g.CurrentMedia = g.CurrentMedia.WithPath([fromBatch, 0], WGNodeData.DT_LATENT_IMAGE);
                     g.CurrentMedia.Frames = null;
                 }
+                if (g.IsIdeogram4() && g.UserInput.Get(T2IParamTypes.ModelSpecificEnhancements, true) && g.GetPromptImage(false) is JArray reference)
+                {
+                    WGNodeData decoded = g.CurrentMedia.DecodeLatents(g.CurrentVae, false);
+                    string snapback = g.CreateNode("Ideogram46Snapback", new JObject()
+                    {
+                        ["image"] = doMaskShrinkApply(g, decoded.Path),
+                        ["reference"] = reference,
+                        ["change_threshold"] = 15.0,
+                        ["blur"] = 8.0,
+                        ["feather"] = 60.0,
+                        ["shade_match"] = true
+                    });
+                    g.CurrentMedia = decoded.WithPath([snapback, 0]);
+                    g.CurrentMedia.Width = g.CurrentMedia.Height = null;
+                }
             }
             if (g.FinalTrimLatent is not null)
             {
