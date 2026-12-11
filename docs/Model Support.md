@@ -562,6 +562,7 @@ For upscaling with SD3, the `Refiner Do Tiling` parameter is highly recommended 
         - The idea is you use a separate model for the negative half of CFG from the positive half - this is not required, but it improves quality
         - Select it under Advanced Model Addons -> Negative Model
 - It has built-in-to-the-model censorship, the model itself will try to reject inappropriate prompts.
+    - This was removed from v4.6
 - **Parameters:**
     - **Prompt:** They have an official prompting guide here [Ideogram-OSS: Docs/Prompting](<https://github.com/ideogram-oss/ideogram4/blob/main/docs/prompting.md>)
         - They suggest long form JSON prompts, and have trained the model to understand features within such as bounding box coordinates as part of the structure
@@ -573,6 +574,19 @@ For upscaling with SD3, the `Refiner Do Tiling` parameter is highly recommended 
     - **Scheduler:** Default is `Ideogram4 Default`, an official custom/unique scheduler. There is also a `Turbo` variant which may work better for low step count gens. Some users have been using other schedulers (eg `Normal`, `Flux.2`, etc.) with better results than the official scheduler.
     - **Resolution:** Side length `1024` is the default.
     - **Sigma Shift:** Default is `5`, but `1` is the legacy default. Sigma shift does nothing on the Ideogram official scheduler but does do things on normal schedulers.
+
+### Ideogram 4.6
+
+- 4.6 is a major update to Ideogram 4 that removes the extreme censorship and improves general capabilities
+    - Download here: [Ideogram-AI/Ideogram-4.6-dev-Comfy](<https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/blob/main/diffusion_models/ideogram_4.6_int8_convrot.safetensors>) (you will need to accept the [model gate here](<https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy>))
+    - It doesn't use the funny unconditional model either
+    - It is better at image editing
+- **Parameters:**
+    - **Prompt:** They have an official [prompting guide here](<https://huggingface.co/ideogram-ai/Ideogram-4.6-dev#prompting-guide>)
+    - **Prompt Images:** Add reference images to the prompt, it can do editing and referencing
+    - **Steps:** Use `12`
+    - **CFG Scale:** Use `1`
+    - **Resolution:** Side length `1024` is the default, was trained all the way from `256` to `4096`.
 
 # Krea 2
 
