@@ -210,7 +210,9 @@ class GenTabLayout {
         let inset = this.getKeyboardInset();
         let vvShrank = window.visualViewport
             && (window.innerHeight - window.visualViewport.height) > 100;
-        let hidePeek = this.isSmallWindow && (this.mobilePromptFocused || vvShrank);
+        // Never hide the bar while one of its own fields has focus, as hiding it would blur that field and close the keyboard.
+        let focusInBottomBar = this.bottomBar.contains(document.activeElement);
+        let hidePeek = this.isSmallWindow && (this.mobilePromptFocused || (vvShrank && !focusInBottomBar));
         document.documentElement.style.setProperty('--mobile-keyboard-inset', `${inset}px`);
         document.body.classList.toggle('mobile-keyboard-open', hidePeek);
         document.body.classList.toggle('mobile-keyboard-pin', inset > 0);
