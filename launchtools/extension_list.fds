@@ -490,3 +490,12 @@ FlyPatch:
     - ui
     # Vibecoded, seems to make things more complex rather than less?
     - low quality
+
+FastImageHistory:
+    author: CaptainVarghoss
+    description: Alternate Image History tab with faster loading, robust searching, and data caching.
+    url: https://github.com/CaptainVarghoss/FastImageHistory
+    license: MIT
+    tags:
+    - tabs
+    - ui
