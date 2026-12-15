@@ -491,6 +491,17 @@ FlyPatch:
     # Vibecoded, seems to make things more complex rather than less?
     - low quality
 
+FastImageHistory:
+    author: CaptainVarghoss
+    description: Alternate Image History tab with has a separate cache and engine from the core history handler.
+    url: https://github.com/CaptainVarghoss/FastImageHistory
+    license: MIT
+    tags:
+    - tabs
+    - ui
+    # Questionable claims mismatched from valid comparison to swarm core?
+    - low quality
+
 SideBySide:
     author: rtcja
     description: Saves generated images as a side-by-side with the original (Init Image, or first Prompt Image) on the left.
