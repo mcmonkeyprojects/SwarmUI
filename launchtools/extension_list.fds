@@ -499,3 +499,11 @@ FastImageHistory:
     tags:
     - tabs
     - ui
+
+SideBySide:
+    author: rtcja
+    description: Saves generated images as a side-by-side with the original (Init Image, or first Prompt Image) on the left.
+    url: https://github.com/richardtallent/SwarmUI-SideBySide
+    license: MIT
+    tags:
+    - parameters
