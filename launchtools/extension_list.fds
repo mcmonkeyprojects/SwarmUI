@@ -493,12 +493,14 @@ FlyPatch:
 
 FastImageHistory:
     author: CaptainVarghoss
-    description: Alternate Image History tab with faster loading, robust searching, and data caching.
+    description: Alternate Image History tab with has a separate cache and engine from the core history handler.
     url: https://github.com/CaptainVarghoss/FastImageHistory
     license: MIT
     tags:
     - tabs
     - ui
+    # Questionable claims mismatched from valid comparison to swarm core?
+    - low quality
 
 SideBySide:
     author: rtcja
