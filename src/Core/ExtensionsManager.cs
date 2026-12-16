@@ -25,8 +25,11 @@ public class ExtensionsManager
         public bool IsDangerTags => Tags.Contains("lowquality") || Tags.Contains("conflicts") || Tags.Contains("beta") || Tags.Contains("hidden");
     }
 
-    private class SwarmExtensionLoadContext(ExtensionsManager manager, string name, string extensionDir) : AssemblyLoadContext(name, isCollectible: false)
+    private class SwarmExtensionLoadContext(ExtensionsManager manager, string name, string extensionDir, string gitCommit) : AssemblyLoadContext(name, isCollectible: false)
     {
+        /// <summary>Git commit used to build this extension assembly.</summary>
+        public readonly string GitCommit = gitCommit;
+
         /// <summary>Host wins, then we probe the extension's folder for private deps.</summary>
         protected override Assembly Load(AssemblyName name)
         {
@@ -77,9 +80,9 @@ public class ExtensionsManager
     /// <summary>List of known online available extensions.</summary>
     public List<ExtensionInfo> KnownExtensions = [];
 
-    private Assembly LoadInExtensionContext(string dllName, string targetPath)
+    private Assembly LoadInExtensionContext(string dllName, string targetPath, string gitCommit)
     {
-        return new SwarmExtensionLoadContext(this, dllName, Path.GetDirectoryName(targetPath)).LoadFromAssemblyPath(targetPath);
+        return new SwarmExtensionLoadContext(this, dllName, Path.GetDirectoryName(targetPath), gitCommit).LoadFromAssemblyPath(targetPath);
     }
 
     public static string ReferenceCsproj =
@@ -223,7 +226,7 @@ public class ExtensionsManager
         if (File.Exists(target) && !Program.IsDevMode)
         {
             Logs.Debug($"Don't need to rebuild extension {projFile}, already built.");
-            return LoadInExtensionContext(dllName, Path.GetFullPath(target));
+            return LoadInExtensionContext(dllName, Path.GetFullPath(target), hash);
         }
         Logs.Debug($"Building extension project: {projFile}...");
         string buildParam = $"-p:BaseIntermediateOutputPath={Path.GetFullPath($"./src/obj/extensions/{dllName}/")};TargetName={dllName}-{hash}";
@@ -237,7 +240,7 @@ public class ExtensionsManager
         {
             Logs.Debug($"Successful build output for extension project {projFile}:\n{output}");
         }
-        return LoadInExtensionContext(dllName, Path.GetFullPath(target));
+        return LoadInExtensionContext(dllName, Path.GetFullPath(target), hash);
     }
 
     public void PrepExtension(Type extType, bool isCore, string[] possible)
@@ -255,6 +258,10 @@ public class ExtensionsManager
                 extension.Description = "(Core component of SwarmUI)";
                 extension.Version = Utilities.Version;
                 extension.ReadmeURL = Utilities.RepoRoot;
+            }
+            else
+            {
+                extension.GitCommit = ((SwarmExtensionLoadContext)AssemblyLoadContext.GetLoadContext(extType.Assembly)).GitCommit;
             }
             foreach (string path in possible)
             {

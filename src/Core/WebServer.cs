@@ -104,7 +104,14 @@ public class WebServer
     /// <summary>Register a theme from an extension.</summary>
     public void RegisterTheme(string id, string name, string extFile, Extension extension, bool isDark)
     {
-        RegisterTheme(new(id, name, [$"ExtensionFile/{extension.ExtensionName}/{extFile}"], isDark));
+        RegisterTheme(new(id, name, [FormatExtensionFileURL(extension, extFile)], isDark));
+    }
+
+    /// <summary>Formats an extension file URL with no leading slash and appropriate vary IDs.</summary>
+    public static string FormatExtensionFileURL(Extension extension, string file)
+    {
+        string extVary = extension.IsCore || string.IsNullOrWhiteSpace(extension.GitCommit) ? "" : $"&extvary={extension.GitCommit}";
+        return $"ExtensionFile/{extension.ExtensionName}/{file}?vary={Utilities.VaryID}{extVary}";
     }
 
     /// <summary>Initial prep, called by <see cref="Program"/>, generally should not be touched externally.</summary>
@@ -328,13 +335,13 @@ public class WebServer
             {
                 string fname = $"ExtensionFile/{e.ExtensionName}/{script}";
                 ExtensionSharedFiles.Add(fname, new(() => File.ReadAllText($"{e.FilePath}{script}")));
-                scripts.Append($"<script src=\"{fname}?vary={Utilities.VaryID}\"></script>\n");
+                scripts.Append($"<script src=\"{FormatExtensionFileURL(e, script)}\"></script>\n");
             }
             foreach (string css in e.StyleSheetFiles)
             {
                 string fname = $"ExtensionFile/{e.ExtensionName}/{css}";
                 ExtensionSharedFiles.Add(fname, new(() => File.ReadAllText($"{e.FilePath}{css}")));
-                stylesheets.Append($"<link rel=\"stylesheet\" href=\"{fname}?vary={Utilities.VaryID}\" />");
+                stylesheets.Append($"<link rel=\"stylesheet\" href=\"{FormatExtensionFileURL(e, css)}\" />");
             }
             foreach (string file in e.OtherAssets)
             {

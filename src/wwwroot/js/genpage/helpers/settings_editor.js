@@ -166,13 +166,15 @@ function applyThemeSetting(theme_info) {
             setCookie('sui_theme_id', theme_id, 365);
             let themeCss = document.head.querySelectorAll('.theme_sheet_header');
             let oldPaths = Array.from(themeCss).map(x => x.href.split('?')[0]);
-            if (theme.css_paths.every(x => oldPaths.some(o => o.endsWith(x)))) {
+            if (theme.css_paths.map(p => p.split('?')[0]).every(x => oldPaths.some(o => o.endsWith(x)))) {
                 return;
             }
             let siteHeader = getRequiredElementById('sitecssheader');
+            let varyInfo = siteHeader.href.split('?')[1];
             getRequiredElementById('bs_theme_header').href = theme.is_dark ? '/css/bootstrap.min.css' : '/css/bootstrap_light.min.css';
             themeCss.forEach(x => x.remove());
-            let newTheme = theme.css_paths.map(path => `<link class="theme_sheet_header" rel="stylesheet" href="${path}?${siteHeader.href.split('?')[1]}" />`).join('\n');
+            let newTheme = theme.css_paths.map(p => p.includes('?') ? p : `${p}?${varyInfo}`).map(path => `<link class="theme_sheet_header" rel="stylesheet" href="${path}" />`).join('\n');
+            let newTheme = cssPaths.map(path => `<link class="theme_sheet_header" rel="stylesheet" href="${path}" />`).join('\n');
             document.head.insertAdjacentHTML('beforeend', newTheme);
         }
         themeSelectorElement.addEventListener('change', setTheme);

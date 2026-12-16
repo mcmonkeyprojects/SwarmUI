@@ -25,7 +25,7 @@
         @WebServer.PageHeaderExtra
         foreach (string path in theme.CSSPaths)
         {
-            string themeUrl = $"{path}?vary={Utilities.VaryID}";
+            string themeUrl = path.Contains('?') ? path : $"{path}?vary={Utilities.VaryID}";
             <link class="theme_sheet_header" rel="stylesheet" href="@themeUrl" />
         }
     }
