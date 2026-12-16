@@ -174,7 +174,6 @@ function applyThemeSetting(theme_info) {
             getRequiredElementById('bs_theme_header').href = theme.is_dark ? '/css/bootstrap.min.css' : '/css/bootstrap_light.min.css';
             themeCss.forEach(x => x.remove());
             let newTheme = theme.css_paths.map(p => p.includes('?') ? p : `${p}?${varyInfo}`).map(path => `<link class="theme_sheet_header" rel="stylesheet" href="${path}" />`).join('\n');
-            let newTheme = cssPaths.map(path => `<link class="theme_sheet_header" rel="stylesheet" href="${path}" />`).join('\n');
             document.head.insertAdjacentHTML('beforeend', newTheme);
         }
         themeSelectorElement.addEventListener('change', setTheme);
