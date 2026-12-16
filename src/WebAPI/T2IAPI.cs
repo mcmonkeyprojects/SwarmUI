@@ -838,12 +838,10 @@ public static class T2IAPI
             {
                 dirs.Reverse();
             }
-            IEnumerable<string> scanDirs = dirs.Append("");
+            string[] scanDirs = [.. dirs, ""];
             if (sortBy == ImageHistorySortMode.Random)
             {
-                List<string> shuffledDirs = [.. scanDirs];
-                Random.Shared.Shuffle(CollectionsMarshal.AsSpan(shuffledDirs));
-                scanDirs = shuffledDirs;
+                Random.Shared.Shuffle(scanDirs);
             }
             ConcurrentDictionary<int, List<ImageHistoryHelper>> filesConc = [];
             bool starNoFolders = session.User.Settings.StarNoFolders;
