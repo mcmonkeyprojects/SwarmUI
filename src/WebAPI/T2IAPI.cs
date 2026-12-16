@@ -754,7 +754,7 @@ public static class T2IAPI
         "mp3", "aac", "wav", "flac" // audio
     ];
 
-    public enum ImageHistorySortMode { Name, Date }
+    public enum ImageHistorySortMode { Name, Date, Random }
 
     private static JObject GetListAPIInternal(Session session, string rawPath, string root, HashSet<string> extensions, Func<string, bool> isAllowed, int depth, ImageHistorySortMode sortBy, bool sortReverse, string filter = null)
     {
@@ -838,6 +838,11 @@ public static class T2IAPI
             {
                 dirs.Reverse();
             }
+            string[] scanDirs = [.. dirs, ""];
+            if (sortBy == ImageHistorySortMode.Random)
+            {
+                Random.Shared.Shuffle(scanDirs);
+            }
             ConcurrentDictionary<int, List<ImageHistoryHelper>> filesConc = [];
             bool starNoFolders = session.User.Settings.StarNoFolders;
             int id = 0;
@@ -852,12 +857,17 @@ public static class T2IAPI
                 {
                     list.Sort((a, b) => b.Metadata.FileTime.CompareTo(a.Metadata.FileTime));
                 }
+                else if (sortBy == ImageHistorySortMode.Random)
+                {
+                    Random.Shared.Shuffle(CollectionsMarshal.AsSpan(list));
+                    return;
+                }
                 if (sortReverse)
                 {
                     list.Reverse();
                 }
             }
-            Parallel.ForEach(dirs.Append(""), new ParallelOptions() { MaxDegreeOfParallelism = 5, CancellationToken = Program.GlobalProgramCancel }, folder =>
+            Parallel.ForEach(scanDirs, new ParallelOptions() { MaxDegreeOfParallelism = 5, CancellationToken = Program.GlobalProgramCancel }, folder =>
             {
                 int localId = Interlocked.Increment(ref id);
                 int localLimit = Interlocked.CompareExchange(ref remaining, 0, 0);
@@ -997,7 +1007,7 @@ public static class T2IAPI
     public static async Task<JObject> ListImages(Session session,
         [API.APIParameter("The folder path to start the listing in. Use an empty string for root.")] string path,
         [API.APIParameter("Maximum depth (number of recursive folders) to search.")] int depth,
-        [API.APIParameter("What to sort the list by - `Name` or `Date`.")] string sortBy = "Name",
+        [API.APIParameter("What to sort the list by - `Name`, `Date`, or `Random`.")] string sortBy = "Name",
         [API.APIParameter("If true, the sorting should be done in reverse.")] bool sortReverse = false,
         [API.APIParameter("Optional case-insensitive text filter. When set, scans up to MaxImagesScannedInHistory and returns matching files.")] string filter = null)
     {
