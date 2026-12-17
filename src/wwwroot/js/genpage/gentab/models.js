@@ -1180,7 +1180,7 @@ class CurrentModelHelper {
     }
 
     updateDesiredModel(callback) {
-        if (!this.desiredModel || this.desiredModel == this.curModel) {
+        if (!this.desiredModel || (this.curModel && cleanModelName(this.desiredModel) == cleanModelName(this.curModel))) {
             callback?.();
             return;
         }

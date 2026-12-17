@@ -1291,6 +1291,9 @@ function setDirectParamValue(param, value, paramElem = null, forceDropdowns = fa
         return;
     }
     else if (paramElem.tagName == "SELECT") {
+        if (paramElem.id == 'input_model' && paramElem.value == value && currentModelHelper.modelSelector.value == value) {
+            return;
+        }
         if (![...paramElem.querySelectorAll('option')].map(o => o.value).includes(value)) {
             if (!forceDropdowns) {
                 paramElem.dataset.wantsValue = value;
