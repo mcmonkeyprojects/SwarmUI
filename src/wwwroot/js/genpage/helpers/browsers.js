@@ -4,13 +4,13 @@ class BrowserUtil {
     /**
      * Make any visible images within a container actually load now.
      */
-    makeVisible(elem) {
-        let elementsToLoad = Array.from(elem.querySelectorAll('.lazyload')).filter(e => {
-            let top = e.getBoundingClientRect().top;
-            return top != 0 && top < window.innerHeight + 512; // Note top=0 means not visible
-        });
-        for (let subElem of elementsToLoad) {
-            subElem.classList.remove('lazyload');
+    makeVisible(entries, observer) {
+        for (let entry of entries) {
+            let subElem = entry.target;
+            if (!entry.isIntersecting || !subElem.isConnected) {
+                continue;
+            }
+            observer.unobserve(subElem);
             if (subElem.tagName == 'IMG') {
                 if (!subElem.dataset.src) {
                     continue;
@@ -421,11 +421,12 @@ class GenPageBrowserClass {
                 while (remainingFiles.length > 0) {
                     let chunkSize = Math.min(this.maxPreBuild / 2, remainingFiles.length, 100);
                     let chunk = remainingFiles.splice(0, chunkSize);
-                    let sectionDiv = createDiv(null, 'lazyload browser-section-loader');
+                    let sectionDiv = createDiv(null, 'browser-section-loader');
                     sectionDiv.onclick = () => {
                         this.buildContentList(container, chunk, sectionDiv, id);
                     };
                     container.appendChild(sectionDiv);
+                    this.lazyLoadObserver.observe(sectionDiv);
                 }
                 break;
             }
@@ -559,8 +560,8 @@ class GenPageBrowserClass {
             }
             div.dataset.name = file.name;
             div.dataset.src = file.data.src;
-            img.classList.add('lazyload');
             img.dataset.src = desc.image;
+            this.lazyLoadObserver.observe(img);
             if (desc.dragimage) {
                 img.addEventListener('dragstart', (e) => {
                     chromeIsDumbFileHack(e.dataTransfer.files[0], desc.dragimage);
@@ -579,9 +580,6 @@ class GenPageBrowserClass {
                 container.appendChild(div);
             }
         }
-        setTimeout(() => {
-            browserUtil.makeVisible(container);
-        }, 100);
     }
 
     /**
@@ -764,9 +762,7 @@ class GenPageBrowserClass {
             }
             this.fullContentDiv.appendChild(this.headerBar);
             this.contentDiv = createDiv(`${this.id}-content`, 'browser-content-container');
-            this.contentDiv.addEventListener('scroll', () => {
-                browserUtil.makeVisible(this.contentDiv);
-            });
+            this.lazyLoadObserver = new IntersectionObserver(browserUtil.makeVisible, { root: this.contentDiv, rootMargin: '512px 0px' });
             this.fullContentDiv.appendChild(this.contentDiv);
             this.barSpot = 0;
             let setBar = () => {
@@ -826,6 +822,7 @@ class GenPageBrowserClass {
                 }
             }
             this.folderTreeDiv.innerHTML = '';
+            this.lazyLoadObserver.disconnect();
             this.contentDiv.innerHTML = '';
             this.headerPath.remove();
             this.headerCount.remove();
@@ -848,7 +845,6 @@ class GenPageBrowserClass {
             }
             this.preservedMultiSelect = null;
             this.syncMultiSelectHeader();
-            browserUtil.makeVisible(this.contentDiv);
             if (scrollOffset) {
                 this.contentDiv.scrollTop = scrollOffset;
             }

@@ -718,7 +718,6 @@ class GenTabLayout {
             let offset = container.getBoundingClientRect().top - parent.getBoundingClientRect().top;
             container.style.height = `calc(100% - ${offset}px)`;
         }
-        browserUtil.makeVisible(document);
     }
 
     /** Mobile overlay positioning path (small-window only). */
@@ -840,9 +839,6 @@ class GenTabLayout {
                 tab.visible = false;
             }
             tab.update();
-            tab.navElem.addEventListener('click', () => {
-                browserUtil.makeVisible(tab.contentElem);
-            });
         }
         this.reapplyPositions();
         this.leftSplitBar.addEventListener('mousedown', (e) => {
