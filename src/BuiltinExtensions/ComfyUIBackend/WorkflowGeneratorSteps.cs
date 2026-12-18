@@ -518,6 +518,15 @@ public class WorkflowGeneratorSteps
                     g.FinalMask = [maskImageNode, 0];
                 }
                 g.BasicInputImage = g.LoadImage(img, "${initimage}", true, "15");
+                if ((g.CurrentCompat()?.SupportsAlpha ?? false) && img.Type.MetaType == MediaMetaType.Image && img.ToMagick.HasAlpha)
+                {
+                    string joined = g.CreateNode("JoinImageWithAlpha", new JObject()
+                    {
+                        ["image"] = g.BasicInputImage.Path,
+                        ["alpha"] = NodePath("15", 1)
+                    });
+                    g.BasicInputImage = g.BasicInputImage.WithPath([joined, 0], mayHaveAlpha: true);
+                }
                 g.CurrentMedia = g.BasicInputImage;
                 JArray currentMask = g.FinalMask;
                 if (g.UserInput.TryGet(T2IParamTypes.InitImageNoise, out double initNoise))
