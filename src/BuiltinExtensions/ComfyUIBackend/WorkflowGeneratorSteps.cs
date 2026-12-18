@@ -2114,6 +2114,8 @@ public class WorkflowGeneratorSteps
         }, 7);
         #endregion
         #region Save Image Before Video
+        // TODO: This is a weird hack.
+        static bool hasFollowupVideo(WorkflowGenerator g) => g.UserInput.TryGet(T2IParamTypes.VideoModel, out _) || g.UserInput.Get(T2IParamTypes.Prompt, "").Contains("<extend:");
         AddStep(g =>
         {
             // TODO: Arguably this whole block could just be a SaveOptionalIntermediate before the Video Model run?
@@ -2126,12 +2128,10 @@ public class WorkflowGeneratorSteps
             {
                 return;
             }
-            // TODO: This is a weird hack.
-            bool willHaveFollowupVideo = g.UserInput.TryGet(T2IParamTypes.VideoModel, out _) || g.UserInput.Get(T2IParamTypes.Prompt, "").Contains("<extend:");
             // Heuristic check for if this is an Init Image with no further processing, ie the initial image save is redundant because we're just wanting to extend a presaved image to a video
             bool formedFromSingleImage = g.UserInput.Get(T2IParamTypes.InitImageCreativity, -1) == 0 && !g.UserInput.Get(T2IParamTypes.OutputIntermediateImages, false) && !g.UserInput.TryGet(T2IParamTypes.RefinerMethod, out _);
             string nodeId = "9";
-            if (willHaveFollowupVideo)
+            if (hasFollowupVideo(g))
             {
                 nodeId = "30";
                 if (formedFromSingleImage)
@@ -2499,7 +2499,7 @@ public class WorkflowGeneratorSteps
         #region Final Cleanups
         AddStep(g =>
         {
-            if (g.IsVideoModel())
+            if (g.IsVideoModel() && !hasFollowupVideo(g))
             {
                 if (g.UserInput.TryGet(T2IParamTypes.TrimVideoStartFrames, out _) || g.UserInput.TryGet(T2IParamTypes.TrimVideoEndFrames, out _))
                 {
