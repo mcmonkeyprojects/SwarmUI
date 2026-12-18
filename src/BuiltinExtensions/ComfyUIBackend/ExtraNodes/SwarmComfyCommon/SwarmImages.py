@@ -219,7 +219,11 @@ class SwarmImageCompositeMaskedColorCorrecting:
     DESCRIPTION = "Works like ImageCompositeMasked, but does color correction for inpainted images (ie outside-the-mask areas are expected to be identical)"
 
     def composite(self, destination, source, x, y, mask, correction_method):
-        destination = destination.clone().movedim(-1, 1)
+        if destination.shape[-1] == 3 and source.shape[-1] == 4:
+            destination = torch.nn.functional.pad(destination, (0, 1), value=1.0)
+        else:
+            destination = destination.clone()
+        destination = destination.movedim(-1, 1)
         source = source.clone().movedim(-1, 1).to(destination.device)
         source = comfy.utils.repeat_to_batch_size(source, destination.shape[0])
 
@@ -236,12 +240,9 @@ class SwarmImageCompositeMaskedColorCorrecting:
         visible_width, visible_height = (destination.shape[3] - left + min(0, x), destination.shape[2] - top + min(0, y),)
 
         mask = mask[:, :, :visible_height, :visible_width]
-        if source.shape[1] == 4:
-            mask = mask * source[:, 3:4, :visible_height, :visible_width]
-            source = source[:, :3]
         inverse_mask = torch.ones_like(mask) - mask
 
-        source_section = source[:, :, :visible_height, :visible_width]
+        source_section = source[:, :3, :visible_height, :visible_width]
         dest_section = destination[:, :, top:bottom, left:right]
         dest_color_section = dest_section[:, :3]
 
@@ -253,7 +254,8 @@ class SwarmImageCompositeMaskedColorCorrecting:
         elif correction_method == "Linear2":
             source_section = color_correct_linear2(source_section, dest_color_section, inverse_mask)
         if dest_section.shape[1] == 4:
-            source_section = torch.cat((source_section, torch.ones_like(source_section[:, :1])), dim=1)
+            source_alpha = source[:, 3:4, :visible_height, :visible_width] if source.shape[1] == 4 else torch.ones_like(source_section[:, :1])
+            source_section = torch.cat((source_section, source_alpha), dim=1)
 
         source_portion = mask * source_section
         destination_portion = inverse_mask * dest_section
