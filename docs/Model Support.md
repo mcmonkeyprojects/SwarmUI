@@ -47,12 +47,13 @@
 
 # Current Recommendations
 
-Image model(s) most worth using, as of September 2026:
+Image model(s) most worth using, as of December 2026:
 
 - Krea 2 is the champion of image generation.
-- Flux.2 Klein is pretty great too, particularly for editing.
-- Qwen Image 2.1 is probably better for edit than Klein.
-- Ideogram or Ming Image may be worth experimenting with if you like getting advanced, as they allow JSON inputs with structured bounding boxes.
+- MOSS Image is an image generation competitor that may be better if you're willing to be more careful with your prompts.
+- Qwen Image 2.1 is probably the champion for editing, and supports image alpha.
+- Flux.2 Klein may be good for image gen or editing as well, though it lost its crown.
+- Ideogram 4.6 is worth experimenting with if you like getting advanced, as it allows JSON inputs with structured bounding boxes.
 
 # General Info
 
