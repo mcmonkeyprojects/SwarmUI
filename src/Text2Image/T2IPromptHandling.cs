@@ -862,7 +862,16 @@ public class T2IPromptHandling
                 Logs.Verbose($"[Prompt Parsing] Found tag {val}, will fill... prefix = '{prefix}', data = '{data}', predata = '{preData}', section = '{sectionId}', setID = '{setId}'");
                 if (set.TryGetValue(prefix, out Func<string, PromptTagContext, string> proc))
                 {
-                    string result = proc(data, context);
+                    string result = data;
+                    try
+                    {
+                        result = proc(data, context);
+                    }
+                    catch (Exception ex)
+                    {
+                        Logs.Error($"[Prompt Parsing] Failed to process prompt syntax tag <{tag}> from user '{context.Input?.SourceSession?.User?.UserID}': {ex.ReadableString()}");
+                        throw new SwarmUserErrorException($"Failed to process prompt tag <{tag}>: {(ex is SwarmReadableErrorException ? ex.ReadableString() : "Internal error, see Logs for details")}");
+                    }
                     if (sectionId != context.SectionID)
                     {
                         Logs.Verbose($"[Prompt Parsing] Section ID changed from {sectionId} to {context.SectionID}");

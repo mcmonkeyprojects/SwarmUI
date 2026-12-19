@@ -281,6 +281,12 @@ namespace SwarmUI.Text2Image
                 setError("Timeout! All backends are occupied with other tasks.");
                 return;
             }
+            catch (Exception ex)
+            {
+                Logs.Error($"Internal error preparing T2I request: {ex.ReadableString()}");
+                setError("Internal error while preparing request, see Logs for details.");
+                return;
+            }
             finally
             {
                 claim.Complete(backendWaits: 1);
