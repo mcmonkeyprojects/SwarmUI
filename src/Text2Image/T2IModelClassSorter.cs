@@ -125,6 +125,7 @@ public class T2IModelClassSorter
         CompatSam3 = RegisterCompat(new() { ID = "sam3", ShortCode = "SAM3", LorasTargetTextEnc = false }),
         // Audio models
         CompatAceStep15 = RegisterCompat(new() { ID = "ace-step-1_5", ShortCode = "Ace15", DocsUrl = $"{AudioModelDocsUrl}#ace-step-15", IsAudioModel = true }),
+        CompatAceMusicFlash = RegisterCompat(new() { ID = "ace-music-v1-flash", ShortCode = "AceFlash", IsAudioModel = true }),
         CompatMiniMaxMusic3 = RegisterCompat(new() { ID = "minimax-music-3", ShortCode = "MMM3", DocsUrl = $"{AudioModelDocsUrl}#minimax-music-3", IsAudioModel = true }),
         CompatYue2 = RegisterCompat(new() { ID = "yue-2", ShortCode = "YuE2", DocsUrl = $"{AudioModelDocsUrl}#yue2", IsAudioModel = true }),
         // Obscure old random ones
@@ -322,6 +323,7 @@ public class T2IModelClassSorter
         bool isSam3(JObject h) => hasKey(h, "detector.backbone.vision_backbone.trunk.blocks.0.attn.qkv.weight") && hasKey(h, "detector.transformer.decoder.query_embed.weight");
         // Audio models
         bool isAceStep15(JObject h) => hasKey(h, "encoder.lyric_encoder.layers.0.post_attention_layernorm.weight");
+        bool isAceMusicFlash(JObject h) => hasKey(h, "embeddings.hk_music_token_pair_proj.weight") && hasKey(h, "layers.23.refiner_key");
         bool isMiniMaxMusic3(JObject h) => hasKey(h, "cond_layer_logits") && hasKey(h, "latent_conditioners.0.weight") && hasKey(h, "diffusion_transformer.transformer.layers.0.self_attn.to_qkv.weight");
         bool isYue2(JObject h) => hasKey(h, "vae2llm.weight") && hasKey(h, "llm2vae.weight") && hasKey(h, "latent_pos_embed.pe") && hasKey(h, "model.layers.0.self_attn.qkv_proj.weight") && hasKey(h, "time_embedder.mlp.0.weight");
         // ====================== Stable Diffusion v1 ======================
@@ -909,6 +911,10 @@ public class T2IModelClassSorter
         Register(new() { ID = "ace-step-1_5", CompatClass = CompatAceStep15, Name = "Ace Step 1.5", IsThisModelOfClass = (m, h) =>
         {
             return isAceStep15(h);
+        }});
+        Register(new() { ID = "ace-music-v1-flash", CompatClass = CompatAceMusicFlash, Name = "ACE Music v1 Flash", IsThisModelOfClass = (m, h) =>
+        {
+            return isAceMusicFlash(h);
         }});
         Register(new() { ID = "minimax-music-3", CompatClass = CompatMiniMaxMusic3, Name = "MiniMax Music 3", IsThisModelOfClass = (m, h) =>
         {

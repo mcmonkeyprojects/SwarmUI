@@ -1014,6 +1014,11 @@ public partial class WorkflowGenerator
             defsampler ??= "res_multistep";
             defscheduler ??= "simple";
         }
+        else if (IsAceMusicFlash())
+        {
+            defsampler ??= "ab3";
+            defscheduler ??= "simple";
+        }
         else if (IsYue2())
         {
             defsampler ??= "dpm_2";
@@ -2630,6 +2635,31 @@ public partial class WorkflowGenerator
                 ["min_p"] = 0
             }, id);
         }
+        else if (IsAceMusicFlash())
+        {
+            if (!isPositive)
+            {
+                return FinalPrompt;
+            }
+            JObject inputs = new()
+            {
+                ["clip"] = clip,
+                ["caption"] = UserInput.Get(T2IParamTypes.Text2AudioStyle, "pop"),
+                ["lyrics"] = prompt,
+                ["duration"] = Math.Clamp(UserInput.Get(T2IParamTypes.Text2AudioDuration, 120), 0.08, 600),
+                ["seed"] = UserInput.Get(T2IParamTypes.Seed, 0)
+            };
+            string abc = CreateNode("AceMusicFlashGenerateABC", new JObject(inputs)
+            {
+                ["plan_mode"] = "generate",
+                ["max_abc_tokens"] = 8192
+            });
+            inputs["use_abc"] = false;
+            inputs["abc"] = NodePath(abc, 0);
+            inputs["plan_mode"] = "use supplied plan";
+            inputs["plan_mode.plan"] = NodePath(abc, 1);
+            node = CreateNode("TextEncodeAceMusicFlash", inputs, id);
+        }
         else if (IsYue2())
         {
             if (!isPositive)
@@ -2978,7 +3008,7 @@ public partial class WorkflowGenerator
         }
         if (UserInput.Get(T2IParamTypes.ModelSpecificEnhancements, true))
         {
-            if (IsAceStep15() || IsMiniMaxMusic3())
+            if (IsAceStep15() || IsAceMusicFlash() || IsMiniMaxMusic3())
             {
                 return true;
             }
