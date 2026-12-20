@@ -509,3 +509,12 @@ SideBySide:
     license: MIT
     tags:
     - parameters
+
+KandinskyImageSR:
+    author: Smack-World
+    description: Adds Kandinsky ImageSR 2.0 (1-step prompt-free x1/x2/x4 super-resolution with creativity 0-8, apply-stage rules, and on-demand model download) to the sidebar.
+    url: https://github.com/Smack-World/SwarmUI-KandinskyImageSR
+    license: MIT
+    tags:
+    - parameters
+    - nodes
