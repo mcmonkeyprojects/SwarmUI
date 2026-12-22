@@ -760,14 +760,48 @@ function comfyBuildParams(requireSave, callback) {
                 }
                 return id;
             }
-            function addParam(inputId, inputIdDirect, inputLabel, val, groupId, groupLabel, forceUniqueId) {
-                let paramDataRaw;
-                if (node.class_type in comfyObjectData) {
-                    let possible = comfyObjectData[node.class_type].input;
-                    if ('required' in possible && inputId in possible.required) {
-                        paramDataRaw = possible.required[inputId];
+            function makeUniqueId(id, forceUniqueId) {
+                if (forceUniqueId) {
+                    let count = 0;
+                    while (idsUsed.includes(id)) {
+                        count++;
+                        id = `${id}${numberToLetters(count)}`;
                     }
                 }
+                return id;
+            }
+            function getParamDataRaw(id) {
+                if (node.class_type in comfyObjectData) {
+                    let possible = comfyObjectData[node.class_type].input;
+                    if (possible) {
+                        if ('required' in possible && possible.required && id in possible.required) {
+                            return possible.required[id];
+                        }
+                        if ('optional' in possible && possible.optional && id in possible.optional) {
+                            return possible.optional[id];
+                        }
+                    }
+                }
+                return null;
+            }
+            function getDropdownOptions(raw) {
+                if (!raw || raw.length == 0) {
+                    return null;
+                }
+                let opts = null;
+                if (Array.isArray(raw[0])) {
+                    opts = raw[0];
+                }
+                else if (raw.length > 1 && raw[0] == 'COMBO' && raw[1] && typeof raw[1] == 'object' && Array.isArray(raw[1].options)) {
+                    opts = raw[1].options;
+                }
+                if (opts && opts.length > 0) {
+                    return opts;
+                }
+                return null;
+            }
+            function addParam(inputId, inputIdDirect, inputLabel, val, groupId, groupLabel, forceUniqueId) {
+                let paramDataRaw = getParamDataRaw(inputId);
                 let revalueGetter = null;
                 let type, values = null, min = -9999999999, max = 9999999999, view_type = 'normal', step = 1;
                 if (typeof val == 'number') {
@@ -834,14 +868,7 @@ function comfyBuildParams(requireSave, callback) {
                             type = 'decimal';
                         }
                     }
-                    inputIdDirect = injectType(inputIdDirect, asSeed ? 'seed' : type);
-                    if (forceUniqueId) {
-                        let count = 0;
-                        while (idsUsed.includes(inputIdDirect)) {
-                            count++;
-                            inputIdDirect = `${inputIdDirect}${numberToLetters(count)}`;
-                        }
-                    }
+                    inputIdDirect = makeUniqueId(injectType(inputIdDirect, asSeed ? 'seed' : type), forceUniqueId);
                     node.inputs[inputId] = "%%_COMFYFIXME_${" + inputIdDirect + (asSeed ? "+seed" : "") + ":" + val + "}_ENDFIXME_%%";
                 }
                 else if (typeof val == 'string') {
@@ -871,7 +898,8 @@ function comfyBuildParams(requireSave, callback) {
                         type = 'image';
                     }
                     else {
-                        if (paramDataRaw && paramDataRaw.length == 1 && paramDataRaw[0].length > 1) {
+                        let comboOptions = getDropdownOptions(paramDataRaw);
+                        if (comboOptions) {
                             type = 'dropdown';
                             function fixArr(arr) {
                                 arr = JSON.parse(JSON.stringify(arr));
@@ -882,9 +910,10 @@ function comfyBuildParams(requireSave, callback) {
                                 }
                                 return arr;
                             }
-                            values = fixArr(paramDataRaw[0]);
+                            values = fixArr(comboOptions);
                             revalueGetter = () => {
-                                return fixArr(comfyObjectData[node.class_type].input.required[inputId][0]);
+                                let opts = getDropdownOptions(getParamDataRaw(inputId));
+                                return opts ? fixArr(opts) : values;
                             };
                         }
                         else {
@@ -892,15 +921,13 @@ function comfyBuildParams(requireSave, callback) {
                             type = 'text';
                         }
                     }
-                    inputIdDirect = injectType(inputIdDirect, type);
-                    if (forceUniqueId) {
-                        let count = 0;
-                        while (idsUsed.includes(inputIdDirect)) {
-                            count++;
-                            inputIdDirect = `${inputIdDirect}${numberToLetters(count)}`;
-                        }
-                    }
+                    inputIdDirect = makeUniqueId(injectType(inputIdDirect, type), forceUniqueId);
                     node.inputs[inputId] = "${" + inputIdDirect + ":" + val.replaceAll('${', '(').replaceAll('}', ')') + "}";
+                }
+                else if (typeof val == 'boolean') {
+                    type = 'boolean';
+                    inputIdDirect = makeUniqueId(injectType(inputIdDirect, type), forceUniqueId);
+                    node.inputs[inputId] = "%%_COMFYFIXME_${" + inputIdDirect + ":" + val + "}_ENDFIXME_%%";
                 }
                 else {
                     return inputIdDirect;
