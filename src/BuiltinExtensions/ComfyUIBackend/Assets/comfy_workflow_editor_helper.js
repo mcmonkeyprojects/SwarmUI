@@ -270,7 +270,7 @@ function comfyOnLoadCallback() {
         getRequiredElementById('comfy_workflow_frameholder').innerHTML = `<h2>${comfyFailedToLoad.get()} <button onclick="comfyTryToLoad()">${comfyTryAgain.get()}</button></h2>`;
     }
     else {
-        getJsonDirect('ComfyBackendDirect/object_info', (_, data) => {
+        getJsonDirect('ComfyBackendDirect/api/object_info', (_, data) => {
             comfyObjectData = data;
             for (let key of Object.keys(data)) {
                 if (data[key].output_node) {
@@ -370,7 +370,7 @@ function comfyReloadObjectInfo(needed = false) {
     }
     let resolve = undefined;
     let promise = new Promise(r => { resolve = r });
-    getJsonDirect('ComfyBackendDirect/object_info', (_, data) => {
+    getJsonDirect('ComfyBackendDirect/api/object_info', (_, data) => {
         comfyObjectData = data;
         if (typeof gen_param_types != 'undefined') {
             for (let param of gen_param_types) {

@@ -22,7 +22,7 @@ namespace SwarmUI.Builtin_ComfyUIBackend;
 public abstract class ComfyUIAPIAbstractBackend : AbstractT2IBackend
 {
     /// <summary>Get the network API address for the comfy instance.</summary>
-    public abstract string APIAddress { get; }
+    public string APIAddress => string.IsNullOrWhiteSpace(WebAddress) ? "" : $"{WebAddress}/api";
 
     /// <summary>Get the web frontend address for the comfy instance.</summary>
     public abstract string WebAddress { get; }

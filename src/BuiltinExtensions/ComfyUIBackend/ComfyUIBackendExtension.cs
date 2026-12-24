@@ -497,7 +497,7 @@ public class ComfyUIBackendExtension : Extension
         }
         Utilities.RunCheckedTask(async () =>
         {
-            HttpRequestMessage getReq = new(HttpMethod.Get, $"{backend.Address}/ComfyBackendDirect/object_info");
+            HttpRequestMessage getReq = new(HttpMethod.Get, $"{backend.Address}/ComfyBackendDirect/api/object_info");
             backend.RequestAdapter()?.Invoke(getReq);
             getReq.Headers.Add("X-Swarm-Backend-ID", $"{backend.LinkedRemoteBackendID}");
             HttpResponseMessage resp = await SwarmSwarmBackend.HttpClient.SendAsync(getReq, Program.GlobalProgramCancel);
@@ -1094,7 +1094,7 @@ public class ComfyUIBackendExtension : Extension
         foreach (SwarmSwarmBackend swarmBackend in Program.Backends.RunningBackendsOfType<SwarmSwarmBackend>().Where(b => b.LinkedRemoteBackendType is not null && b.LinkedRemoteBackendType.StartsWith("comfyui_")))
         {
             string addr = $"{swarmBackend.Address}/ComfyBackendDirect";
-            yield return new(SwarmSwarmBackend.HttpClient, addr, addr, swarmBackend);
+            yield return new(SwarmSwarmBackend.HttpClient, $"{addr}/api", addr, swarmBackend);
         }
     }
 }
