@@ -768,12 +768,12 @@ public class T2IPromptHandling
         PromptTagLengthEstimators["macro"] = estimateEmpty;
         PromptTagBasicProcessors["trigger"] = (data, context) =>
         {
-            List<string> phrases = [];
+            IEnumerable<string> phrases = [];
             void add(string str)
             {
                 if (!string.IsNullOrWhiteSpace(str))
                 {
-                    phrases.Add(str);
+                    phrases = phrases.Union(str.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries));
                 }
             }
             add(context.Input.Get(T2IParamTypes.Model)?.Metadata?.TriggerPhrase);
@@ -785,7 +785,7 @@ public class T2IPromptHandling
                     string matched = T2IParamTypes.GetBestModelInList(lora, context.Loras);
                     if (matched is not null)
                     {
-                        add(Program.T2IModelSets["LoRA"].GetModel(matched)?.Metadata?.TriggerPhrase.Replace(';', ','));
+                        add(Program.T2IModelSets["LoRA"].GetModel(matched)?.Metadata?.TriggerPhrase);
                     }
                 }
             }
