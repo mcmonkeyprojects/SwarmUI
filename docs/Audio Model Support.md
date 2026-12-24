@@ -4,6 +4,7 @@
 | Model | Year | Author | Scale | Type | Quality/Status |
 | ----  | ---- | ---- | ---- | ---- | ---- |
 [Ace Step 1.5](#ace-step-15) | 2026 | StepFun | 2B DiT | Music | Modern, Fast, Decent Quality |
+[ACE Music V1 Flash](#ace-music-flash) | 2026 | ACE Music | 2B Looped Transformer (Qwen) | Music | Modern, ? |
 [MiniMax Music 3](#minimax-music-3) | 2026 | Hailuo & MiniMax | 2B DiT | Music | Modern, fast-ish, Decent Quality |
 [YuE2](#yue2) | 2026 | Multimodal Art Projection | 3B DiT | Music | Modern, super fast, good |
 
@@ -25,11 +26,29 @@ Audio models vary in intention and purpose. Some examples include:
     - **Prompt:** Write the lyrics of the song, you can add section hint labels like `[Intro]` or `[Chorus - Pop Explosion]`
         - See [the official examples page](<https://ace-step.github.io/ace-step-v1.5.github.io/>) for examples of valid lyric and style inputs.
     - **Text2Audio Parameter Group** will appear on the sidebar after the model is selected:
-        - **Audio Duration:** defaults to 120 seconds (2 minutes), but designed to short any duration from a few seconds to up to 10 minutes
+        - **Audio Duration:** defaults to 120 seconds (2 minutes), but designed to support any duration from a few seconds to up to 10 minutes
         - **Audio Style:** write a short description of the music style.
     - **CFG Scale:** For the turbo, use `1`
     - **Steps:** For the turbo, use `8`
     - **Sigma Shift:** Defaults to `3`
+
+# ACE Music Flash
+
+- [ACE Music V1 Flash](<https://huggingface.co/ACE-Music/ACE-Music-V1-Flash>) is supported in SwarmUI!
+    - Download it from [Comfy-Org/ACE-Music-V1-Flash](<https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/blob/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors>)
+    - save in `Stable-Diffusion` model folder
+    - It is a combined checkpoint file with the text encoder and VAE included
+    - It is a decode-only VAE, it cannot encode input audio
+- Parameters:
+    - **Prompt:** Write the lyrics of the song, you can add section hint labels like `[Intro]` or `[Chorus - Pop Explosion]`
+        - See [the prompting guide](<https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/PROMPTING.md#lyrics>)
+    - **Text2Audio Parameter Group** will appear on the sidebar after the model is selected:
+        - **Audio Duration:** defaults to 120 seconds (2 minutes), but designed to support any duration from a few seconds to up to 10 minutes.
+            - This is officially a max, not a target, but the model will tend to aim to max out the duration.
+            - If your prompt is short and the duration is long, the model will tend to make up nonsense to fill the space.
+        - **Audio Style:** write a short description of the music style.
+    - **CFG Scale:** `1`
+    - **Steps:** `15` is the reference amount
 
 # MiniMax Music 3
 
