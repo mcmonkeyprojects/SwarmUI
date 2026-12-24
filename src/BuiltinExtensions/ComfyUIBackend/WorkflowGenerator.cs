@@ -2654,11 +2654,13 @@ public partial class WorkflowGenerator
                 ["plan_mode"] = "generate",
                 ["max_abc_tokens"] = 8192
             });
-            inputs["use_abc"] = false;
-            inputs["abc"] = NodePath(abc, 0);
-            inputs["plan_mode"] = "use supplied plan";
-            inputs["plan_mode.plan"] = NodePath(abc, 1);
-            node = CreateNode("TextEncodeAceMusicFlash", inputs, id);
+            node = CreateNode("TextEncodeAceMusicFlash", new JObject(inputs)
+            {
+                ["use_abc"] = false,
+                ["abc"] = NodePath(abc, 0),
+                ["plan_mode"] = "use supplied plan",
+                ["plan_mode.plan"] = NodePath(abc, 1)
+            }, id);
         }
         else if (IsYue2())
         {
