@@ -180,12 +180,13 @@ function comfyFixMenuLocation() {
         swarmComfyMenu.style.left = `${logo.offsetLeft + logo.offsetWidth}px`;
     }
     else if (tabsContainer) {
-        let child = tabsContainer.querySelector('.flex');
+        let child = tabsContainer.querySelector('[data-testid="topbar-comfy-menu-corner"]') ? tabsContainer : tabsContainer.querySelector('.flex');
         if (child && !child.querySelector('.swarm-injected-header-spacer')) {
             let space = document.createElement('span');
             space.className = 'swarm-injected-header-spacer';
             let offsetTarget = (swarmComfyMenu.offsetWidth < 5 ? 296 : swarmComfyMenu.offsetWidth);
             space.style.width = `${offsetTarget}px`;
+            space.style.flexShrink = '0';
             space.style.marginRight = '15px';
             space.dataset.offsetTarget = offsetTarget;
             child.prepend(space);
@@ -210,19 +211,22 @@ function comfyFixMenuLocation() {
             }
         }
     }
-    swarmComfySidePanel = frame.contentWindow.document.querySelector('.side-bar-panel');
-    if (swarmComfySidePanel) {
-        swarmComfySidePanel.style.paddingTop = '60px';
-    }
+    let updateSidePanel = () => {
+        swarmComfySidePanel = frame.contentWindow.document.querySelector('.side-bar-panel');
+        if (swarmComfySidePanel && !swarmComfyMenu.classList.contains('comfy_buttons_closeable_area_closed')) {
+            swarmComfySidePanel.style.paddingTop = '60px';
+        }
+    };
+    updateSidePanel();
     swarmComfySideToolbar = frame.contentWindow.document.querySelector('.side-toolbar-container')?.querySelector('.side-tool-bar-container');
     if (swarmComfySideToolbar) {
-        swarmComfySideToolbar.style.paddingTop = '60px';
+        swarmComfySideToolbar.style.paddingTop = '80px';
     }
     swarmComfyBreadcrumbs = frame.contentWindow.document.querySelector('.p-breadcrumb-list');
     if (swarmComfyBreadcrumbs) {
         swarmComfyBreadcrumbs.style.paddingLeft = '250px';
     }
-    swarmComfySubGraphBar = frame.contentWindow.document.querySelector('.subgraph-breadcrumb');
+    swarmComfySubGraphBar = frame.contentWindow.document.querySelector('.subgraph-breadcrumb, [data-testid="subgraph-breadcrumb"]');
     if (swarmComfySubGraphBar) {
         swarmComfySubGraphBar.style.paddingLeft = '250px';
     }
@@ -241,6 +245,7 @@ function comfyFixMenuLocation() {
         let pinia = comfyVuePinia();
         if (pinia) {
             let store = pinia._s.get('workspace');
+            store.sidebarTab.$subscribe(updateSidePanel, { flush: 'post' });
             store.$subscribe((mutation, state) => {
                 setTimeout(() => {
                     comfyFixMenuLocation();
@@ -1369,7 +1374,7 @@ function comfyToggleButtonsVisible() {
             swarmComfySidePanel.style.paddingTop = '60px';
         }
         if (swarmComfySideToolbar) {
-            swarmComfySideToolbar.style.paddingTop = '60px';
+            swarmComfySideToolbar.style.paddingTop = '80px';
         }
         if (swarmComfyBreadcrumbs) {
             swarmComfyBreadcrumbs.style.paddingLeft = '250px';
