@@ -279,7 +279,7 @@ class ImageFullViewHelper {
         if (newHeight > 100.1) {
             this.toggleMetadataVisibility(false);
         }
-        else if (newHeight < 100.1) {
+        else if (zoom < 1 && newHeight < 100.1) {
             this.toggleMetadataVisibility(true);
         }
         container.style.cursor = 'grab';
