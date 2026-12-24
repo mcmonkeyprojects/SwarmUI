@@ -1991,6 +1991,7 @@ public partial class WorkflowGenerator
                 }
                 if (VideoEndImage is not null)
                 {
+                    Frames = ((Frames + 1) / 4) * 4 + 1;
                     WGNodeData endFrame = g.LoadImage(VideoEndImage, "${videoendframe}", false);
                     string scaled = g.CreateNode("ImageScale", new JObject()
                     {
@@ -2082,6 +2083,7 @@ public partial class WorkflowGenerator
                 });
                 if (VideoEndImage is not null)
                 {
+                    Frames = ((Frames + 1) / 4) * 4 + 1;
                     WGNodeData endFrame = g.LoadImage(VideoEndImage, "${videoendframe}", false);
                     string scaled = g.CreateNode("ImageScale", new JObject()
                     {
