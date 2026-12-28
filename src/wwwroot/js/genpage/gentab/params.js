@@ -983,7 +983,7 @@ function genInputs(delay_final = false) {
         }
         let revisionGroup = document.getElementById('input_group_content_imageprompting');
         if (revisionGroup && !currentBackendFeatureSet.includes('ipadapter')) {
-            revisionGroup.append(createDiv(`revision_install_ipadapter`, null, `<button class="basic-button" onclick="installFeatureById('ipadapter', 'revision_install_ipadapter')">Install IP Adapter</button>`));
+            revisionGroup.append(createDiv(`revision_install_ipadapter`, 'wide_block', `<button class="basic-button" onclick="installFeatureById('ipadapter', 'revision_install_ipadapter')">Install IP Adapter</button>`));
         }
         let advancedVideoGroup = document.getElementById('input_group_content_advancedvideo');
         if (advancedVideoGroup && !currentBackendFeatureSet.includes('frameinterps')) {
@@ -1439,6 +1439,9 @@ function hideUnsupportableParams() {
     let ipadapterInstallButton = document.getElementById('revision_install_ipadapter');
     if (ipadapterInstallButton && currentBackendFeatureSet.includes('ipadapter')) {
         ipadapterInstallButton.remove();
+    }
+    else if (ipadapterInstallButton) {
+        ipadapterInstallButton.style.display = currentBackendFeatureSet.includes('model_has_ipadapter') ? '' : 'none';
     }
     let controlnetInstallButton = document.getElementById('controlnet_install_preprocessors');
     if (controlnetInstallButton && currentBackendFeatureSet.includes('controlnetpreprocessors')) {
