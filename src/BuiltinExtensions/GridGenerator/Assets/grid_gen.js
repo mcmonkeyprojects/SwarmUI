@@ -91,10 +91,10 @@ class GridGenClass {
             if (mode.type == 'image' || mode.type == 'image_list') {
                 return this.inputFilesCache.filter(f => !isAudioExt(f));
             }
-            if (mode.type == 'video') {
+            if (mode.type == 'video' || mode.type == 'video_list') {
                 return this.inputFilesCache.filter(f => isVideoExt(f));
             }
-            if (mode.type == 'audio') {
+            if (mode.type == 'audio' || mode.type == 'audio_list') {
                 return this.inputFilesCache.filter(f => isAudioExt(f));
             }
             if (mode.values) {
@@ -326,7 +326,7 @@ class GridGenClass {
                 fillButton.style.visibility = 'visible';
                 fillButton.title = 'Fill with "true" and "false"';
             }
-            else if (mode && ['image', 'video', 'audio'].includes(mode.type)) {
+            else if (mode && ['image', 'video', 'audio', 'image_list', 'video_list', 'audio_list'].includes(mode.type)) {
                 fillButton.innerText = 'Fill';
                 fillButton.style.visibility = 'visible';
                 fillButton.title = 'Fill with input files';
