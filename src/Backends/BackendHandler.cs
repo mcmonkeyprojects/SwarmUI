@@ -98,6 +98,19 @@ public class BackendHandler
         return false;
     }
 
+    /// <summary>Messages for all backend states.</summary>
+    public readonly Dictionary<string, string> StatusMessages = new()
+    {
+        ["empty"] = "No backends present. You must configure backends in the Backends section of the Server tab before you can continue.",
+        ["all_disabled"] = "All backends are disabled. You must enable backends in the Backends section of the Server tab before you can continue.",
+        ["errored"] = "Some backends have errored on the server. Check the server logs for details.",
+        ["some_loading"] = "Some backends are ready, but others are still loading...",
+        ["loading"] = "Backends are still loading on the server...",
+        ["disabled"] = "Some backends are disabled. Please enable or configure them to continue.",
+        ["idle"] = "All backends are idle. Cannot generate until at least one backend is running.",
+        ["unknown"] = "Something is wrong with your backends. Please check the Backends section of the Server tab, or the server logs."
+    };
+
     /// <summary>Getter for the current overall backend status report.</summary>
     public SingleValueExpiringCacheAsync<JObject> CurrentBackendStatus;
 
@@ -134,7 +147,7 @@ public class BackendHandler
                 {
                     ["status"] = "empty",
                     ["class"] = "error",
-                    ["message"] = "No backends present. You must configure backends in the Backends section of the Server tab before you can continue.",
+                    ["message"] = StatusMessages["empty"],
                     ["any_loading"] = false
                 };
             }
@@ -144,7 +157,7 @@ public class BackendHandler
                 {
                     ["status"] = "all_disabled",
                     ["class"] = "error",
-                    ["message"] = "All backends are disabled. You must enable backends in the Backends section of the Server tab before you can continue.",
+                    ["message"] = StatusMessages["all_disabled"],
                     ["any_loading"] = false
                 };
             }
@@ -156,7 +169,7 @@ public class BackendHandler
                 {
                     ["status"] = "errored",
                     ["class"] = "error",
-                    ["message"] = "Some backends have errored on the server. Check the server logs for details.",
+                    ["message"] = StatusMessages["errored"],
                     ["any_loading"] = loading > 0
                 };
             }
@@ -168,7 +181,7 @@ public class BackendHandler
                     {
                         ["status"] = "some_loading",
                         ["class"] = "warn",
-                        ["message"] = "Some backends are ready, but others are still loading...",
+                        ["message"] = StatusMessages["some_loading"],
                         ["any_loading"] = true
                     };
                 }
@@ -186,7 +199,7 @@ public class BackendHandler
                 {
                     ["status"] = "loading",
                     ["class"] = "soft",
-                    ["message"] = "Backends are still loading on the server...",
+                    ["message"] = StatusMessages["loading"],
                     ["any_loading"] = true
                 };
             }
@@ -196,7 +209,7 @@ public class BackendHandler
                 {
                     ["status"] = "disabled",
                     ["class"] = "warn",
-                    ["message"] = "Some backends are disabled. Please enable or configure them to continue.",
+                    ["message"] = StatusMessages["disabled"],
                     ["any_loading"] = false
                 };
             }
@@ -206,7 +219,7 @@ public class BackendHandler
                 {
                     ["status"] = "idle",
                     ["class"] = "warn",
-                    ["message"] = "All backends are idle. Cannot generate until at least one backend is running.",
+                    ["message"] = StatusMessages["idle"],
                     ["any_loading"] = false
                 };
             }
@@ -214,7 +227,7 @@ public class BackendHandler
             {
                 ["status"] = "unknown",
                 ["class"] = "error",
-                ["message"] = "Something is wrong with your backends. Please check the Backends section of the Server tab, or the server logs.",
+                ["message"] = StatusMessages["unknown"],
                 ["any_loading"] = false
             };
         }, TimeSpan.FromSeconds(1));

@@ -27,6 +27,10 @@
     window.instanceTitle = "@pageModel.InstanceTitle";
     window.comfy_features = {};
     window.checkForUpdatesAutomatically = @doCheckForUpdates;
+    @foreach (string message in Program.Backends.StatusMessages.Values)
+    {
+        <text>translatable("@(new HtmlString(Utilities.EscapeJsonString(message)))");</text>
+    }
     @foreach (InstallableFeatures.ComfyInstallableFeature feature in InstallableFeatures.ComfyFeatures.Values)
     {
         <text>

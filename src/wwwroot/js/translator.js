@@ -1,7 +1,7 @@
 language = getCookie("display_language");
 translate_keys = {};
 language_data = {};
-known_translatables = {};
+known_translatables = Object.create(null);
 
 class Translatable {
     constructor(key) {
@@ -11,6 +11,14 @@ class Translatable {
 
     get() {
         return translate(this.key);
+    }
+
+    /** Sets the same translatable hint on an input and its tooltip. */
+    setPlaceholderAndTitle(elem) {
+        elem.dataset.pretranslated_placeholder = this.key;
+        elem.dataset.pretranslated_title = this.key;
+        elem.placeholder = this.get();
+        elem.title = elem.placeholder;
     }
 }
 
@@ -57,11 +65,7 @@ function translateKey(text) {
 }
 
 function translatable(key) {
-    let val = translate_keys[key];
-    if (val && !key.includes('\n') && key == key.trim()) {
-        return val;
-    }
-    return new Translatable(key);
+    return known_translatables[key] ?? new Translatable(key);
 }
 
 function debugSubmitTranslatables() {

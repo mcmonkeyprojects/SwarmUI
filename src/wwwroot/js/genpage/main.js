@@ -136,7 +136,7 @@ function reviseStatusBar() {
         updateCurrentStatusDirect(data.status);
         let status;
         if (versionIsWrong) {
-            status = { 'class': 'error', 'message': 'The server has updated since you opened the page, please refresh.' };
+            status = { 'class': 'error', 'message': serverHasUpdated.key };
         }
         else {
             status = data.backend_status;
@@ -160,7 +160,7 @@ function reviseStatusBar() {
                 }
             }
         }
-        statusBarElem.innerText = translate(status.message);
+        statusBarElem.innerText = status.message ? translatable(status.message).get() : '';
         statusBarElem.className = `top-status-bar status-bar-${status.class}`;
     });
 }
@@ -314,19 +314,16 @@ notePadTool.addEventListener('tool-opened', () => {
     textBoxSizeAdjust(notePadToolElem);
 });
 
+let negativePromptUnavailable = translatable('Negative Prompt is not available when CFG Scale is 1');
+let negativePromptHint = translatable('Optionally, type a negative prompt here...');
+
 function tweakNegativePromptBox() {
     let altNegText = getRequiredElementById('alt_negativeprompt_textbox');
     let cfgScale = document.getElementById('input_cfgscale');
     let cfgScaleVal = cfgScale ? parseFloat(cfgScale.value) : 7;
-    if (cfgScaleVal == 1) {
-        altNegText.classList.add('alt-negativeprompt-textbox-invalid');
-        altNegText.placeholder = translate(`Negative Prompt is not available when CFG Scale is 1`);
-    }
-    else {
-        altNegText.classList.remove('alt-negativeprompt-textbox-invalid');
-        altNegText.placeholder = translate(`Optionally, type a negative prompt here...`);
-    }
-    altNegText.title = altNegText.placeholder;
+    let hint = cfgScaleVal == 1 ? negativePromptUnavailable : negativePromptHint;
+    altNegText.classList.toggle('alt-negativeprompt-textbox-invalid', cfgScaleVal == 1);
+    hint.setPlaceholderAndTitle(altNegText);
 }
 
 function loadUserData(callback) {

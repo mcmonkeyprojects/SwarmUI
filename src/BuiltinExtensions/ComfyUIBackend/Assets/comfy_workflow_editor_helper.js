@@ -262,6 +262,8 @@ let comfyEnableInterval = null;
 
 let comfyFailedToLoad = translatable(`Failed to load ComfyUI Workflow backend. The server may still be loading.`);
 let comfyTryAgain = translatable(`Try Again?`);
+let comfyHideWorkflows = translatable('Hide Workflows');
+let comfyBrowseWorkflows = translatable('Browse Workflows');
 
 /**
  * Callback triggered when the ComfyUI workflow frame loads.
@@ -1502,12 +1504,14 @@ function comfyBrowseWorkflowsNow() {
         else {
             comfyWorkflowBrowser.navigate('');
         }
-        button.innerText = translate('Hide Workflows');
+        button.dataset.pretranslated = comfyHideWorkflows.key;
+        button.innerText = comfyHideWorkflows.get();
         frameholder.style.height = 'calc(100% - 20rem)';
     }
     else {
         holder.style.display = 'none';
-        button.innerText = translate('Browse Workflows');
+        button.dataset.pretranslated = comfyBrowseWorkflows.key;
+        button.innerText = comfyBrowseWorkflows.get();
         frameholder.style.height = '100%';
     }
 }

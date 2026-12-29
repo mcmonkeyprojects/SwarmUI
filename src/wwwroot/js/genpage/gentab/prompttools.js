@@ -433,6 +433,8 @@ class PromptPlusButton {
         this.addButton.addEventListener('click', () => this.showMenu());
         this.popover = null;
         this.noOverlap = false;
+        this.segmentTextMatchHint = translatable("Text to match against in the image");
+        this.segmentTextMatchRequired = translatable("Text Match is required when using CLIP-Seg");
         this.segmentModalOther = getRequiredElementById('text_prompt_segment_other_inputs');
         this.segmentModalOther.innerHTML =
             makeGenericPopover('text_prompt_segment_model', 'Prompt Syntax: Segment Model', 'Model', "What model to find the segment with.\nBy default, CLIP-Seg is a special model that uses text prompt matching.\nYou may instead use a YOLOv8 model.", '')
@@ -614,9 +616,7 @@ class PromptPlusButton {
             findParentOfClass(this.segmentModalTextMatch, 'auto-input').style.display = '';
             findParentOfClass(this.segmentModalYoloId, 'auto-input').style.display = 'none';
             findParentOfClass(this.segmentModalClassIds, 'auto-input').style.display = 'none';
-            let text = translate("Text to match against in the image");
-            this.segmentModalTextMatch.placeholder = text;
-            this.segmentModalTextMatch.title = text;
+            this.segmentTextMatchHint.setPlaceholderAndTitle(this.segmentModalTextMatch);
         }
         else {
             findParentOfClass(this.segmentModalTextMatch, 'auto-input').style.display = 'none';
@@ -625,7 +625,7 @@ class PromptPlusButton {
         }
         if (isCliPSeg && !this.segmentModalTextMatch.value.trim()) {
             this.segmentModalAddButton.disabled = true;
-            this.segmentModalErrorBox.innerText = translate("Text Match is required when using CLIP-Seg");
+            this.segmentModalErrorBox.innerText = this.segmentTextMatchRequired.get();
         }
         else {
             this.segmentModalAddButton.disabled = false;

@@ -145,13 +145,20 @@ function editModelGetHashNow() {
     });
 }
 
+let modelCreatedText = translatable('Created');
+let modelModifiedText = translatable('Modified');
+let modelHashText = translatable('Hash');
+let modelHashUnavailableText = translatable('(Not available)');
+let modelLoadHashText = translatable('Load Hash');
+
 function editModelFillTechnicalInfo(model) {
-    let technical = `${translate('Created')}: ${escapeHtml(formatDateTime(new Date(model.time_created)))}\n<br>${translate('Modified')}: ${escapeHtml(formatDateTime(new Date(model.time_modified)))}`;
+    let technical = `${escapeHtml(modelCreatedText.get())}: ${escapeHtml(formatDateTime(new Date(model.time_created)))}\n<br>${escapeHtml(modelModifiedText.get())}: ${escapeHtml(formatDateTime(new Date(model.time_modified)))}`;
+    technical += `\n<br>${escapeHtml(modelHashText.get())}: `;
     if (model.hash) {
-        technical += `\n<br>${translate('Hash')}: ${escapeHtml(model.hash)}`;
+        technical += escapeHtml(model.hash);
     }
     else {
-        technical += `\n<br>${translate('Hash')}: ${translate('(Not available)')} <button class="btn btn-primary basic-button small-button translate" onclick="editModelGetHashNow()" title="Scan the file data and build a hash, then update its value into the model metadata">${translate('Load Hash')}</button>`;
+        technical += `${escapeHtml(modelHashUnavailableText.get())} <button class="btn btn-primary basic-button small-button translate" data-pretranslated="${modelLoadHashText.key}" onclick="editModelGetHashNow()" title="Scan the file data and build a hash, then update its value into the model metadata">${escapeHtml(modelLoadHashText.get())}</button>`;
     }
     getRequiredElementById('edit_model_technical_data').innerHTML = technical;
 }
@@ -482,6 +489,9 @@ function browseModelHistory(type, model) {
     getRequiredElementById('imagehistorytabclickable').click();
 }
 
+let automaticVaeDescription = translatable('Use the VAE specified in your User Settings, the system default VAE for the selected model class, or the VAE built-in to the selected model');
+let noneVaeDescription = translatable('Use the system default VAE for the selected model class, or the VAE built-in to the selected model');
+
 class ModelBrowserWrapper {
     constructor(subType, subIds, container, id, selectOne, extraHeader = '') {
         this.subType = subType;
@@ -585,7 +595,7 @@ class ModelBrowserWrapper {
                         'author': '(Internal)',
                         'architecture': 'VAE',
                         'class': 'VAE',
-                        'description': translate('Use the VAE specified in your User Settings, the system default VAE for the selected model class, or the VAE built-in to the selected model'),
+                        'description': automaticVaeDescription.get(),
                         'preview_image': '/imgs/automatic.jpg',
                         'is_supported_model_format': true,
                         'local': true,
@@ -601,7 +611,7 @@ class ModelBrowserWrapper {
                         'author': '(Internal)',
                         'architecture': 'VAE',
                         'class': 'VAE',
-                        'description': translate('Use the system default VAE for the selected model class, or the VAE built-in to the selected model'),
+                        'description': noneVaeDescription.get(),
                         'preview_image': '/imgs/none.jpg',
                         'is_supported_model_format': true,
                         'local': true,
