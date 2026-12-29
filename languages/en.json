@@ -1,6 +1,7 @@
 {
     "name_en": "English",
     "name_local": "English",
+    "authorship": "original source data",
     "keys": {
         "\"Base\" should be whatever the common base model is, eg SDXL-1.0-Base.": "",
         "\"Other\" should be the unique model with information to extract into the LoRA.": "",
