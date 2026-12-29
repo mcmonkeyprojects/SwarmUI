@@ -926,11 +926,12 @@ function comfyBuildParams(requireSave, callback) {
                 }
                 return inputIdDirect;
             }
+            let claimClass = node.class_type == 'SwarmKSampler' ? 'KSamplerAdvanced' : node.class_type;
             function claimOnce(classType, paramName, fieldName, numeric) {
                 if (claimedByPrimitives.includes(cleanParamName(paramName))) {
                     return false;
                 }
-                if (node.class_type != classType) {
+                if (claimClass != classType) {
                     return false;
                 }
                 let val = node.inputs[fieldName];
@@ -994,17 +995,12 @@ function comfyBuildParams(requireSave, callback) {
                 claimOnce('KSamplerAdvanced', 'cfg_scale', 'cfg', true);
                 claimOnce('SwarmLoadImageB64', 'init_image', 'image_base64', false);
                 claimOnce('LoadImage', 'initimage', 'image', false);
-                if (node.class_type == 'CLIPTextEncode' && groupLabel.startsWith("Positive Prompt") && !defaultParamsRetain.includes('prompt') && typeof node.inputs.text == 'string') {
-                    defaultParamsRetain.push('prompt');
-                    defaultParamValue['prompt'] = node.inputs.text;
-                    node.inputs.text = "${prompt}";
-                    continue;
-                }
-                else if (node.class_type == 'CLIPTextEncode' && groupLabel.startsWith("Negative Prompt") && !defaultParamsRetain.includes('negativeprompt') && typeof node.inputs.text == 'string') {
-                    defaultParamsRetain.push('negativeprompt');
-                    defaultParamValue['negativeprompt'] = node.inputs.text;
-                    node.inputs.text = "${negativeprompt}";
-                    continue;
+                let promptField = { CLIPTextEncode: 'text', SwarmClipTextEncodeAdvanced: 'prompt', SwarmTextEncodeAdvanced: 'prompt' }[node.class_type];
+                let promptParam = groupLabel.startsWith("Positive Prompt") ? 'prompt' : groupLabel.startsWith("Negative Prompt") ? 'negativeprompt' : null;
+                if (promptField && promptParam && !defaultParamsRetain.includes(promptParam) && typeof node.inputs[promptField] == 'string') {
+                    defaultParamsRetain.push(promptParam);
+                    defaultParamValue[promptParam] = node.inputs[promptField];
+                    node.inputs[promptField] = "${" + promptParam + "}";
                 }
             }
             for (let inputId of Object.keys(node.inputs)) {
@@ -1015,7 +1011,7 @@ function comfyBuildParams(requireSave, callback) {
                 if (`${val}`.startsWith('${') || `${val}`.startsWith('%%_COMFYFIXME_${')) {
                     continue;
                 }
-                if (['KSampler', 'KSamplerAdvanced'].includes(node.class_type) && inputId == 'control_after_generate') {
+                if (['KSampler', 'KSamplerAdvanced'].includes(claimClass) && inputId == 'control_after_generate') {
                     continue;
                 }
                 if (node.class_type.startsWith('SwarmInput')) {
