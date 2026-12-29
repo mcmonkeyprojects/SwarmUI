@@ -401,7 +401,7 @@ public class Settings : AutoConfiguration
         public class OutPath : AutoConfiguration
         {
             [ConfigComment("Builder for output file paths. Can use auto-filling placeholders like '[model]' for the model name, '[prompt]' for a snippet of prompt text, etc.\n"
-                + $"Full details in <a target=\"_blank\" href=\"{Utilities.RepoDocsRoot}User%20Settings.md#path-format\">the docs here</a>")]
+                + $"Full details in <a target=\"_blank\" href=\"{Utilities.RepoDocsRoot}User%20Settings.md#path-format\">the docs here</a>.")]
             public string Format = "raw/[year]-[month]-[day]/[hour][minute][request_time_inc]-[prompt]-[model]";
 
             [ConfigComment("How long any one part can be.\nDefault is 40 characters.")]
@@ -770,7 +770,7 @@ public class Settings : AutoConfiguration
         [ConfigComment("If you want to send additional data with the 'manual gen' webhook, you can specify it here.\nThis should be a JSON object, eg '{\"key\": \"value\"}'.\nIf left blank, an empty JSON post (ie '{}') will be used." + $"\nSee <a target=\"_blank\" href=\"{Utilities.RepoDocsRoot}Features/Webhooks.md\">docs Features/Webhooks</a> for info about special tags you can include in the JSON.")]
         public string ManualGenWebhookData = "";
 
-        [ConfigComment("Webhook to call (JSON POST) when the server is has started.\nLeave empty to disable any webhook.")]
+        [ConfigComment("Webhook to call (JSON POST) when the server has started.\nLeave empty to disable any webhook.")]
         public string ServerStartWebhook = "";
 
         [ConfigComment("If you want to send additional data with the 'server start' webhook, you can specify it here.\nThis should be a JSON object, eg '{\"key\": \"value\"}'.\nIf left blank, an empty JSON post (ie '{}') will be used.")]

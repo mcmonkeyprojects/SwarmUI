@@ -585,7 +585,7 @@ class ModelBrowserWrapper {
                         'author': '(Internal)',
                         'architecture': 'VAE',
                         'class': 'VAE',
-                        'description': translate('Use the VAE sepcified in your User Settings, the system default VAE for the selected model class, or the VAE built-in to the selected model'),
+                        'description': translate('Use the VAE specified in your User Settings, the system default VAE for the selected model class, or the VAE built-in to the selected model'),
                         'preview_image': '/imgs/automatic.jpg',
                         'is_supported_model_format': true,
                         'local': true,

@@ -385,7 +385,7 @@ public class T2IParamTypes
     public static void RegisterDefaults()
     {
         // ================================================ Root/Top/Special ================================================
-        Prompt = Register<string>(new("Prompt", "The input prompt text that describes the image you want to generate.\nTell the AI what you want to see.\nDifferent models have different preferences for how to prompt them, check the <a target=\"_blank\" href=\"{Utilities.RepoDocsRoot}/Model%20Support.md\">Model Support Doc</a> for detailed recommendations for your model.",
+        Prompt = Register<string>(new("Prompt", $"The input prompt text that describes the image you want to generate.\nTell the AI what you want to see.\nDifferent models have different preferences for how to prompt them, check the <a target=\"_blank\" href=\"{Utilities.RepoDocsRoot}/Model%20Support.md\">Model Support Doc</a> for detailed recommendations for your model.",
             "", Clean: ApplyStringEdit, Examples: ["a photo of a cat", "a cartoonish drawing of an astronaut"], OrderPriority: -100, VisibleNormally: false, ViewType: ParamViewType.PROMPT, ChangeWeight: -5
             ));
         PromptImages = Register<List<Image>>(new("Prompt Images", "Images to include with the prompt, for models that support direct image reference input.\nIf this parameter is visible, you've done something wrong - this parameter is tracked internally.",

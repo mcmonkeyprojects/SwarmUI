@@ -139,7 +139,7 @@
         <div>Architecture: <select id="edit_model_type" class="modal_text_extra" placeholder="Model Type">
             @foreach (T2IModelClass arch in T2IModelClassSorter.ModelClasses.Values.OrderBy(x => x.ID))
             {
-                <option value="@arch.ID" class="translate">@arch.Name</option>
+                <option value="@arch.ID">@arch.Name</option>
             }
         </select></div>
         <div>Prediction Type: <select id="edit_model_prediction_type" class="modal_text_extra translate" placeholder="Model Type">
