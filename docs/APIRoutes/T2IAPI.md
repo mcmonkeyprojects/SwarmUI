@@ -8,8 +8,7 @@ API routes for actual text-to-image processing and directly related features.
 
 - HTTP Route [AddImageToHistory](#http-route-apiaddimagetohistory)
 - HTTP Route [DeleteImage](#http-route-apideleteimage)
-- HTTP Route [EditVideo](#http-route-apieditvideo)
-- HTTP Route [ExtractVideoAudio](#http-route-apiextractvideoaudio)
+- HTTP Route [EditMedia](#http-route-apieditmedia)
 - HTTP Route [GenerateText2Image](#http-route-apigeneratetext2image)
 - WebSocket Route [GenerateText2ImageWS](#websocket-route-apigeneratetext2imagews)
 - HTTP Route [ListImages](#http-route-apilistimages)
@@ -71,11 +70,11 @@ Delete an image from history.
 "success": true
 ```
 
-## HTTP Route /API/EditVideo
+## HTTP Route /API/EditMedia
 
 #### Description
 
-Trims, optionally crops, optionally scales a video, saves it under inputs/edited_video, and returns the saved video.
+Applies complex edits to media files (video, audio).
 
 #### Permission Flag
 
@@ -85,45 +84,23 @@ Trims, optionally crops, optionally scales a video, saves it under inputs/edited
 
 | Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| video | String | Video data URL or reusable server media path. | **(REQUIRED)** |
-| filename | String | Original video filename, used to name the edited video. | (null) |
+| media | String | Video or audio data URL or reusable server media path. | **(REQUIRED)** |
+| raw | JObject | Raw request data.
+Optionally include timelineSections as an ordered JSON array of section objects with: startMilliseconds (int), endMilliseconds (int), excluded (bool), and volume (float [0..1]) | **(REQUIRED)** |
+| filename | String | Original media filename, used to name the edited media. | (null) |
 | startMilliseconds | Int32 | Trim start in milliseconds. | `0` |
-| endMilliseconds | Int32 | Trim end in milliseconds, or -1 for the end of the video. | `-1` |
-| cropX | Int32 | Crop left coordinate in pixels. | `0` |
-| cropY | Int32 | Crop top coordinate in pixels. | `0` |
-| cropWidth | Int32 | Crop width in pixels, or zero to retain the full frame. | `0` |
-| cropHeight | Int32 | Crop height in pixels, or zero to retain the full frame. | `0` |
-| scale | Double | Output scale factor. 1 leaves the cropped size unchanged. | `1` |
+| endMilliseconds | Int32 | Trim end in milliseconds, or -1 for the end of the media. | `-1` |
+| cropX | Int32 | Video crop left coordinate in pixels. | `0` |
+| cropY | Int32 | Video crop top coordinate in pixels. | `0` |
+| cropWidth | Int32 | Video crop width in pixels, or zero to retain the full frame. | `0` |
+| cropHeight | Int32 | Video crop height in pixels, or zero to retain the full frame. | `0` |
+| scale | Double | Video output scale factor. 1 leaves the cropped size unchanged. | `1` |
+| audioOnly | Boolean | If true, outputs only the audio track and ignores crop and scale options. | `False` |
 
 #### Return Format
 
 ```js
-    "result": "inputs/edited_video/video-edited-1.mp4"
-```
-
-## HTTP Route /API/ExtractVideoAudio
-
-#### Description
-
-Extracts the audio track from a video, saves it under inputs/extracted_audio, and returns the saved audio.
-
-#### Permission Flag
-
-`basic_image_generation` - `Basic Image Generation` in group `User`
-
-#### Parameters
-
-| Name | Type | Description | Default |
-| --- | --- | --- | --- |
-| video | String | Video data URL or reusable server media path. | **(REQUIRED)** |
-| filename | String | Original video filename, used to name the extracted audio. | (null) |
-| startMilliseconds | Int32 | Trim start in milliseconds. | `0` |
-| endMilliseconds | Int32 | Trim end in milliseconds, or -1 for the end of the video. | `-1` |
-
-#### Return Format
-
-```js
-    "result": "inputs/extracted_audio/video-audio-1.mp3"
+    "result": "inputs/edited_audio/audio-edited-1.mp3"
 ```
 
 ## HTTP Route /API/GenerateText2Image
@@ -228,9 +205,9 @@ Gets a list of images in a saved image history folder.
 | --- | --- | --- | --- |
 | path | String | The folder path to start the listing in. Use an empty string for root. | **(REQUIRED)** |
 | depth | Int32 | Maximum depth (number of recursive folders) to search. | **(REQUIRED)** |
-| sortBy | String | What to sort the list by - `Name` or `Date`. | `Name` |
+| sortBy | String | What to sort the list by - `Name`, `Date`, or `Random`. | `Name` |
 | sortReverse | Boolean | If true, the sorting should be done in reverse. | `False` |
-| filter | String | Optional case-insensitive text filter. When set, scans up to MaxImagesScannedInHistory and returns matching files. | (null) |
+| filter | String | Optional case-insensitive text filter. When set, scans up to UI.History.MaxImagesScanned and returns matching files. | (null) |
 
 #### Return Format
 

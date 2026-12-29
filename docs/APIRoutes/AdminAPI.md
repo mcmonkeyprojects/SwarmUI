@@ -200,6 +200,7 @@ Admin route to edit a permission role.
 | description | String | The description text for the role. | **(REQUIRED)** |
 | max_outpath_depth | Int32 | The maximum outpath depth allowed for the role. | **(REQUIRED)** |
 | max_t2i_simultaneous | Int32 | The maximum number of simultaneous T2I allowed for the role. | **(REQUIRED)** |
+| max_queued | Int32 | The maximum number of queued generations allowed for the role. | **(REQUIRED)** |
 | allow_unsafe_outpaths | Boolean | Whether to allow unsafe outpaths for the role. | **(REQUIRED)** |
 | model_whitelist | String | Comma-separated list of model names to whitelist for the role. | **(REQUIRED)** |
 | model_blacklist | String | Comma-separated list of model names to blacklist for the role. | **(REQUIRED)** |
@@ -239,6 +240,7 @@ Admin route to get info about a user.
     "password_set_by_admin": true, // false if set by user
     "settings": { ... }, // User settings, same format as GetUserSettings
     "oauth_email": "", // OAuth email associated with the user, if any
+    "total_gen_time_seconds": 0, // total backend generation time, excluding model loading
     "max_t2i": 32 // actual value of max t2i simultaneous, calculated from current roles and available backends
 ```
 
@@ -338,6 +340,7 @@ Admin route to get a list of all available roles.
             "model_blacklist": [],
             "permissions": ["first", "second"],
             "max_t2i_simultaneous": 32,
+            "max_queued": 100000,
             "allow_unsafe_outpaths": false
         }
     ]
