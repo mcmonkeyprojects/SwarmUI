@@ -775,9 +775,12 @@ function comfyBuildParams(requireSave, callback) {
                 }
                 let revalueGetter = null;
                 let type, values = null, min = -9999999999, max = 9999999999, view_type = 'normal', step = 1;
-                if (typeof val == 'number') {
+                if (typeof val == 'number' || typeof val == 'boolean') {
                     let asSeed = false;
-                    if (['seed', 'noise_seed'].includes(inputId)) {
+                    if (typeof val == 'boolean') {
+                        type = 'boolean';
+                    }
+                    else if (['seed', 'noise_seed'].includes(inputId)) {
                         type = 'integer';
                         view_type = 'seed';
                         asSeed = true;
@@ -876,7 +879,14 @@ function comfyBuildParams(requireSave, callback) {
                         type = 'image';
                     }
                     else {
-                        if (paramDataRaw && paramDataRaw.length == 1 && paramDataRaw[0].length > 1) {
+                        let getOptions = () => {
+                            let input = comfyObjectData[node.class_type]?.input;
+                            let data = input?.required?.[inputId] ?? input?.optional?.[inputId];
+                            let options = data?.[0] === 'COMBO' ? data[1]?.options : data?.[0];
+                            return Array.isArray(options) ? options : [];
+                        };
+                        let options = getOptions();
+                        if (options.length > 1) {
                             type = 'dropdown';
                             function fixArr(arr) {
                                 arr = JSON.parse(JSON.stringify(arr));
@@ -887,9 +897,9 @@ function comfyBuildParams(requireSave, callback) {
                                 }
                                 return arr;
                             }
-                            values = fixArr(paramDataRaw[0]);
+                            values = fixArr(options);
                             revalueGetter = () => {
-                                return fixArr(comfyObjectData[node.class_type].input.required[inputId][0]);
+                                return fixArr(getOptions());
                             };
                         }
                         else {
