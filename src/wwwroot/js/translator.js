@@ -157,7 +157,7 @@ function loadAndApplyTranslations() {
 function changeLanguage(code) {
     language = code;
     setCookie("display_language", code, 365);
-    let langSetting = document.getElementById('usersettings_language');
+    let langSetting = document.getElementById('usersettings_ui.language');
     if (langSetting) {
         langSetting.value = code;
         triggerChangeFor(langSetting);

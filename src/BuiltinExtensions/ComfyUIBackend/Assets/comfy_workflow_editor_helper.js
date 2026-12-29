@@ -827,7 +827,7 @@ function comfyBuildParams(requireSave, callback) {
                             min = paramDataRaw[1].min ?? min;
                             max = paramDataRaw[1].max ?? max;
                             step = paramDataRaw[1].step ?? 1;
-                            if (inputId == 'batch_size' && getUserSetting('resetbatchsizetoone') && !claimedByPrimitives.includes('batchsize')) {
+                            if (inputId == 'batch_size' && getUserSetting('ui.parameters.resetbatchsizetoone') && !claimedByPrimitives.includes('batchsize')) {
                                 val = 1;
                             }
                         }

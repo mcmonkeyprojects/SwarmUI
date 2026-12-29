@@ -445,6 +445,26 @@ public class Settings : AutoConfiguration
 
         public class UserUIData : AutoConfiguration
         {
+            public class LanguagesImpl : SettingsOptionsAttribute.AbstractImpl
+            {
+                public override string[] GetOptions => LanguagesHelper.SortedList;
+            }
+
+            [ConfigComment("What language to display the UI in.\nDefault is 'en' (English).")]
+            [SettingsOptions(Impl = typeof(LanguagesImpl))]
+            public string Language = "en";
+
+            public class ThemesImpl : SettingsOptionsAttribute.AbstractImpl
+            {
+                public override string[] GetOptions => [.. Program.Web.RegisteredThemes.Keys];
+
+                public override string[] Names => [.. Program.Web.RegisteredThemes.Values.Select(v => v.Name)];
+            }
+
+            [ConfigComment("What theme to use. Default is 'modern_dark'.")]
+            [SettingsOptions(Impl = typeof(ThemesImpl))]
+            public string Theme = "modern_dark";
+
             [ConfigComment("If enabled, you can hold ALT and press left/right arrows to move 'tags' in a prompt - that is, your currently selected comma-separated section will be moved left or right relative to other comma-separated sections.")]
             public bool TagMoveHotkeyEnabled = false;
 
@@ -471,12 +491,6 @@ public class Settings : AutoConfiguration
             [ManualSettingsOptions(Vals = ["true", "false", "only_arrows"], ManualNames = ["Enabled", "Disabled", "Only Arrow Keys"])]
             public string ImageShiftingCycles = "true";
 
-            [ConfigComment("If enabled, metadata will be hidden in the image Full View by default.\nIf disabled, metadata will be shown by default.\nYou zoom still zoom in or out to show or hide the metadata at any time as usual.")]
-            public bool DefaultHideMetadataInFullview = false;
-
-            [ConfigComment("If enabled, the Interpreted Prompt is shown above the Original Prompt in image metadata.\nIf disabled, Original Prompt is shown first.\nOnly does anything if the prompt was interpreted (eg a wildcard is used).")]
-            public bool InterpretedPromptOnTop = false;
-
             [ConfigComment("How much to increase or decrease prompt weight when you hold Control and press the up/down arrow keys on selected text in a prompt box.\nDefault is 0.1.")]
             public double WeightStep = 0.1;
 
@@ -486,6 +500,101 @@ public class Settings : AutoConfiguration
             [ConfigComment("What resolution to use for the image input under the 'Refine Image' button.\n'Image' uses the exact image size (rounded to fix the model).\n'User Size' uses your specified resolution exactly.\n'Image Aspect, User Size' retains the image's aspect ratio but adjusts to your set side length.")]
             [ManualSettingsOptions(Vals = ["Image Aspect, User Size", "Image", "User Size"])]
             public string RefineImageStartSize = "Image Aspect, User Size";
+
+            public class HistoryData : AutoConfiguration
+            {
+                [ConfigComment("How many images the history view should stop trying to load after.")]
+                public int MaxImages = 1000;
+
+                [ConfigComment("How many images the history view should scan server-side before deciding the list is sufficient for sorting or filtering.")]
+                public int MaxImagesScanned = 10000;
+
+                [ConfigComment("If true, Image History text filter will query the server (up to MaxImagesScanned) to find more results.\nIf false, only images already loaded in the browser are filtered.")]
+                public bool ServerFilter = true;
+
+                [ConfigComment("If true, the Image History view will cache small preview thumbnails of images.\nThis should make things run faster. You can turn it off if you don't want that.")]
+                public bool UsePreviews = true;
+            }
+
+            [ConfigComment("Settings related to image history.")]
+            public HistoryData History = new();
+
+            public class ParametersData : AutoConfiguration
+            {
+                [ConfigComment("If enabled, batch size will be reset to 1 when parameters are loaded.\nThis can prevent accidents that might thrash your GPU or cause compatibility issues, especially for example when importing a comfy workflow.\nYou can still set the batch size at will in the GUI.")]
+                public bool ResetBatchSizeToOne = false;
+
+                [ConfigComment("How long to remember your last parameters for, in hours, inside browser cookies.\nDefault is 6 hours (long enough that you can close+reopen and get same params, but short enough that if you close for the day and come back you get a fresh UI).")]
+                public double ParameterMemoryDurationHours = 6;
+
+                public enum HintFormatOptions
+                {
+                    BUTTON, HOVER, HOVER_DELAY, NONE
+                }
+
+                [ConfigComment("The format for parameter hints to display as.\nDefault is 'BUTTON'.")]
+                [SettingsOptions(Impl = typeof(SettingsOptionsAttribute.ForEnum<HintFormatOptions>))]
+                public string HintFormat = "BUTTON";
+
+                [ConfigComment("The delay, in seconds, for parameter hints when 'HOVER_DELAY' is selected.")]
+                public float HoverDelaySeconds = 0.5f;
+
+                [ConfigComment("How many lines of text to display in the standard prompt box before cutting off to a scroll bar.\nActual size in practice tends to be a few lines shorter due to browser and font variations.\nDefault is 10.")]
+                public int MaxPromptLines = 10;
+            }
+
+            [ConfigComment("Settings related to generation parameter inputs.")]
+            public ParametersData Parameters = new();
+
+            public class OutputViewData : AutoConfiguration
+            {
+                [ConfigComment("If true, images in the main center area will always grow to better fill the screen.")]
+                public bool CenterImageAlwaysGrow = false;
+
+                [ConfigComment("If true, when 'Auto Swap To Images' is enabled, and you have FullView open, the FullView will also be swapped.\nIf false, the FullView will not change.")]
+                public bool AutoSwapImagesIncludesFullView = false;
+
+                [ConfigComment("A list of what buttons to include directly under images in the main prompt area of the Generate tab.\nOther buttons will be moved into the 'More' dropdown.\nThis should be a comma separated list."
+                    + "\nThe following options are available: \"Use As Init\", \"Use As Image Prompt\", \"Edit Image\", \"Upscale 2x\", \"Star\", \"Reuse Parameters\", \"Open In Folder\", \"Delete\", \"Download\", \"View In History\", \"Refine Image\", \"Copy Path\", \"Copy Raw Metadata\""
+                    + "\nSome buttons like 'Edit Image' may only apply to images and will not show for audio or video files."
+                    + "\nExtensions can add their own button names here too."
+                    + "\nThe default is blank, which currently implies 'Use As Init,Edit Image,Star,Reuse Parameters'")]
+                public string ButtonsUnderMainImages = "";
+
+                [ConfigComment("Comma-separated list of parameters to exclude from 'Reuse Parameters'.\nFor example, set 'model' to not copy the model, or 'model,refinermodel,videomodel' to really never copy any models.")]
+                public string ReuseParamExcludeList = "wildcardseed";
+
+                [ConfigComment("How to format image metadata on the Generate tab when looking at an image.\n'below' means put the metadata below the image.\n'side' means put the image in a vertical column to the side.\n'auto' means switch to whichever fits better depending on the page width.\nDefault is 'auto'.")]
+                [ManualSettingsOptions(Vals = ["auto", "below", "side"])]
+                public string ImageMetadataFormat = "auto";
+
+                [ConfigComment("If enabled, the Interpreted Prompt is shown above the Original Prompt in image metadata.\nIf disabled, Original Prompt is shown first.\nOnly does anything if the prompt was interpreted (eg a wildcard is used).")]
+                public bool InterpretedPromptOnTop = false;
+
+                [ConfigComment("If enabled, metadata will be hidden in the image Full View by default.\nIf disabled, metadata will be shown by default.\nYou zoom still zoom in or out to show or hide the metadata at any time as usual.")]
+                public bool DefaultHideMetadataInFullview = false;
+            }
+
+            [ConfigComment("Settings related to viewing generated media.")]
+            public OutputViewData OutputView = new();
+
+            public class GenerateData : AutoConfiguration
+            {
+                [ConfigComment("When generating live previews (ie the turbo preview system, not normal generation previews after you've hit the Generate button),\nthis is how many simultaneous generation requests can be waiting at one time.")]
+                public int MaxSimulPreviews = 1;
+
+                [ConfigComment("If true, hitting enter while in the prompt box starts generation.\nIf false, hitting enter will insert a newline.")]
+                public bool EnterKeyGenerates = true;
+
+                [ConfigComment("Delay, in seconds, between Generate Forever updates.\nIf the delay hits and a generation is still waiting, it will be skipped.\nDefault is 0.1 seconds.")]
+                public double GenerateForeverDelay = 0.1;
+
+                [ConfigComment("Number of generations that Generate Forever should always keep queued up when enabled.\nUseful when using multiple backends to keep them all busy.")]
+                public int GenerateForeverQueueSize = 1;
+            }
+
+            [ConfigComment("Settings related to generation controls.")]
+            public GenerateData Generate = new();
         }
 
         [ConfigComment("Settings related to the user interface, entirely contained to the frontend.")]
@@ -512,52 +621,6 @@ public class Settings : AutoConfiguration
         [ConfigComment("List of role IDs applied to this user. Defaults to owner (for local/accountless usage).")]
         [ValueIsRestricted]
         public List<string> Roles = ["owner"];
-
-        public class ThemesImpl : SettingsOptionsAttribute.AbstractImpl
-        {
-            public override string[] GetOptions => [.. Program.Web.RegisteredThemes.Keys];
-
-            public override string[] Names => [.. Program.Web.RegisteredThemes.Values.Select(v => v.Name)];
-        }
-
-        [ConfigComment("What theme to use. Default is 'modern_dark'.")]
-        [SettingsOptions(Impl = typeof(ThemesImpl))]
-        public string Theme = "modern_dark"; // TODO: UserUI
-
-        [ConfigComment("If true, images in the main center area will always grow to better fill the screen.")]
-        public bool CenterImageAlwaysGrow = false; // TODO: UserUI
-
-        [ConfigComment("If true, when 'Auto Swap To Images' is enabled, and you have FullView open, the FullView will also be swapped.\nIf false, the FullView will not change.")]
-        public bool AutoSwapImagesIncludesFullView = false; // TODO: UserUI
-
-        [ConfigComment("A list of what buttons to include directly under images in the main prompt area of the Generate tab.\nOther buttons will be moved into the 'More' dropdown.\nThis should be a comma separated list."
-            + "\nThe following options are available: \"Use As Init\", \"Use As Image Prompt\", \"Edit Image\", \"Upscale 2x\", \"Star\", \"Reuse Parameters\", \"Open In Folder\", \"Delete\", \"Download\", \"View In History\", \"Refine Image\", \"Copy Path\", \"Copy Raw Metadata\""
-            + "\nSome buttons like 'Edit Image' may only apply to images and will not show for audio or video files."
-            + "\nExtensions can add their own button names here too."
-            + "\nThe default is blank, which currently implies 'Use As Init,Edit Image,Star,Reuse Parameters'")]
-        public string ButtonsUnderMainImages = ""; // TODO: UserUI
-
-        [ConfigComment("How to format image metadata on the Generate tab when looking at an image.\n'below' means put the metadata below the image.\n'side' means put the image in a vertical column to the side.\n'auto' means switch to whichever fits better depending on the page width.\nDefault is 'auto'.")]
-        [ManualSettingsOptions(Vals = ["auto", "below", "side"])]
-        public string ImageMetadataFormat = "auto";
-
-        [ConfigComment("If enabled, batch size will be reset to 1 when parameters are loaded.\nThis can prevent accidents that might thrash your GPU or cause compatibility issues, especially for example when importing a comfy workflow.\nYou can still set the batch size at will in the GUI.")]
-        public bool ResetBatchSizeToOne = false;
-
-        public enum HintFormatOptions
-        {
-            BUTTON, HOVER, HOVER_DELAY, NONE
-        }
-
-        [ConfigComment("The format for parameter hints to display as.\nDefault is 'BUTTON'.")]
-        [SettingsOptions(Impl = typeof(SettingsOptionsAttribute.ForEnum<HintFormatOptions>))]
-        public string HintFormat = "BUTTON"; // TODO: UserUI
-
-        [ConfigComment("The delay, in seconds, for parameter hints when 'HOVER_DELAY' is selected.")]
-        public float HoverDelaySeconds = 0.5f; // TODO: UserUI
-
-        [ConfigComment("How many lines of text to display in the standard prompt box before cutting off to a scroll bar.\nActual size in practice tends to be a few lines shorter due to browser and font variations.\nDefault is 10.")]
-        public int MaxPromptLines = 10; // TODO: UserUI
 
         public class VAEsData : AutoConfiguration
         {
@@ -607,45 +670,6 @@ public class Settings : AutoConfiguration
 
         [ConfigComment("Set to a number above 1 to allow generations of multiple images to automatically generate square mini-grids when they're done.")]
         public int MaxImagesInMiniGrid = 1;
-
-        [ConfigComment("How many images the history view should stop trying to load after.")]
-        public int MaxImagesInHistory = 1000;
-
-        [ConfigComment("How many images the history view should scan server-side before deciding the list is sufficient for sorting or filtering.")]
-        public int MaxImagesScannedInHistory = 10000;
-
-        [ConfigComment("If true, Image History text filter will query the server (up to MaxImagesScannedInHistory) to find more results.\nIf false, only images already loaded in the browser are filtered.")]
-        public bool ImageHistoryServerFilter = true;
-
-        [ConfigComment("If true, the Image History view will cache small preview thumbnails of images.\nThis should make things run faster. You can turn it off if you don't want that.")]
-        public bool ImageHistoryUsePreviews = true;
-
-        [ConfigComment("When generating live previews (ie the turbo preview system, not normal generation previews after you've hit the Generate button),\nthis is how many simultaneous generation requests can be waiting at one time.")]
-        public int MaxSimulPreviews = 1;
-
-        [ConfigComment("If true, hitting enter while in the prompt box starts generation.\nIf false, hitting enter will insert a newline.")]
-        public bool EnterKeyGenerates = true; // TODO: UserUI
-
-        [ConfigComment("Delay, in seconds, between Generate Forever updates.\nIf the delay hits and a generation is still waiting, it will be skipped.\nDefault is 0.1 seconds.")]
-        public double GenerateForeverDelay = 0.1;
-
-        [ConfigComment("Number of generations that Generate Forever should always keep queued up when enabled.\nUseful when using multiple backends to keep them all busy.")]
-        public int GenerateForeverQueueSize = 1;
-
-        [ConfigComment("How long to remember your last parameters for, in hours, inside browser cookies.\nDefault is 6 hours (long enough that you can close+reopen and get same params, but short enough that if you close for the day and come back you get a fresh UI).")]
-        public double ParameterMemoryDurationHours = 6; // TODO: UserUI
-
-        public class LanguagesImpl : SettingsOptionsAttribute.AbstractImpl
-        {
-            public override string[] GetOptions => LanguagesHelper.SortedList;
-        }
-
-        [ConfigComment("What language to display the UI in.\nDefault is 'en' (English).")]
-        [SettingsOptions(Impl = typeof(LanguagesImpl))]
-        public string Language = "en"; // TODO: UserUI
-
-        [ConfigComment("Comma-separated list of parameters to exclude from 'Reuse Parameters'.\nFor example, set 'model' to not copy the model, or 'model,refinermodel,videomodel' to really never copy any models.")]
-        public string ReuseParamExcludeList = "wildcardseed";
 
         /// <summary>Settings related to audio.</summary>
         public class AudioData : AutoConfiguration

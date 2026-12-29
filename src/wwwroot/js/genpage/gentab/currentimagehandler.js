@@ -318,7 +318,7 @@ class ImageFullViewHelper {
             return;
         }
         let img = this.getImg();
-        if (getUserSetting('ui.defaulthidemetadatainfullview')) {
+        if (getUserSetting('ui.outputview.defaulthidemetadatainfullview')) {
             let width = img.naturalWidth ?? img.videoWidth;
             let height = img.naturalHeight ?? img.videoHeight;
             let aspectRatio = width / height;
@@ -387,7 +387,7 @@ class ImageFullViewHelper {
                 quickAppendButton(subDiv, added.label, (e, button) => added.onclick(button), added.className || '', added.title);
             }
         }
-        if (getUserSetting('ui.defaulthidemetadatainfullview')) {
+        if (getUserSetting('ui.outputview.defaulthidemetadatainfullview')) {
             this.getImgOrContainer().style.height = '100.2%';
             this.toggleMetadataVisibility(false);
         }
@@ -689,7 +689,7 @@ function copy_current_image_params() {
     if (!('aspectratio' in metadata) && 'width' in metadata && 'height' in metadata) {
         metadata.aspectratio = 'Custom';
     }
-    let exclude = getUserSetting('reuseparamexcludelist').split(',').map(s => cleanParamName(s));
+    let exclude = getUserSetting('ui.outputview.reuseparamexcludelist').split(',').map(s => cleanParamName(s));
     let resetExclude = [...exclude, ...Object.keys(metadata), ...Object.keys(extra).map(e => e.endsWith('_filename') ? e.substring(0, e.length - '_filename'.length) : null).filter(e => e != null)];
     resetParamsToDefault(resetExclude, false);
     for (let param of gen_param_types) {
@@ -863,7 +863,7 @@ function alignImageDataFormat() {
         return;
     }
     let curImgContainer = currentImageHelper.getCurrentImageContainer();
-    let format = getUserSetting('ImageMetadataFormat', 'auto');
+    let format = getUserSetting('ui.outputview.imagemetadataformat', 'auto');
     let extrasWrapper = curImg.querySelector('.current-image-extras-wrapper');
     let scale = img.dataset.previewGrow == 'true' ? 8 : 1;
     let imgWidth = (img.naturalWidth ?? img.videoWidth) * scale;
@@ -1058,7 +1058,7 @@ function setCurrentImage(src, metadata = '', batchId = '', previewGrow = false, 
     }
     img.onload = () => {
         let [width, height] = naturalDim();
-        if (previewGrow || getUserSetting('centerimagealwaysgrow')) {
+        if (previewGrow || getUserSetting('ui.outputview.centerimagealwaysgrow')) {
             img.width = width * 8;
             img.height = height * 8;
             img.dataset.previewGrow = 'true';
@@ -1083,7 +1083,7 @@ function setCurrentImage(src, metadata = '', batchId = '', previewGrow = false, 
     extrasWrapper.innerHTML = '';
     let buttons = createDiv(null, 'current-image-buttons');
     let imagePathClean = getImageFullSrc(src);
-    let buttonsChoice = getUserSetting('ButtonsUnderMainImages', '');
+    let buttonsChoice = getUserSetting('ui.outputview.buttonsundermainimages', '');
     let isUsingDefaults = buttonsChoice == '';
     if (isUsingDefaults) {
         buttonsChoice = defaultButtonChoices;
@@ -1550,7 +1550,7 @@ function gotImageResult(image, metadata, batchId) {
     if (!currentImageHelper.getCurrentImage() || autoLoadImagesElem.checked) {
         setCurrentImage(src, metadata, batchId, false, true);
     }
-    if ((getUserSetting('AutoSwapImagesIncludesFullView') || imageFullView.currentBatchId == batchId) && imageFullView.isOpen()) {
+    if ((getUserSetting('ui.outputview.autoswapimagesincludesfullview') || imageFullView.currentBatchId == batchId) && imageFullView.isOpen()) {
         imageFullView.showImage(src, metadata, batchId);
     }
     return batch_div;

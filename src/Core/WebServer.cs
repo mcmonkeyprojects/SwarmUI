@@ -581,7 +581,7 @@ public class WebServer
         string contentType = Utilities.GuessContentType(path);
         try
         {
-            if (context.Request.Query.TryGetValue("preview", out StringValues previewToken) && $"{previewToken}" == "true" && user.Settings.ImageHistoryUsePreviews)
+            if (context.Request.Query.TryGetValue("preview", out StringValues previewToken) && $"{previewToken}" == "true" && user.Settings.UI.History.UsePreviews)
             {
                 OutputMetadataTracker.OutputPreviewEntry entry = OutputMetadataTracker.GetOrCreatePreviewFor(path);
                 if (entry is not null)

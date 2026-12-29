@@ -758,8 +758,8 @@ public static class T2IAPI
 
     private static JObject GetListAPIInternal(Session session, string rawPath, string root, HashSet<string> extensions, Func<string, bool> isAllowed, int depth, ImageHistorySortMode sortBy, bool sortReverse, string filter = null)
     {
-        int maxInHistory = session.User.Settings.MaxImagesInHistory;
-        int maxScanned = session.User.Settings.MaxImagesScannedInHistory;
+        int maxInHistory = session.User.Settings.UI.History.MaxImages;
+        int maxScanned = session.User.Settings.UI.History.MaxImagesScanned;
         bool hasFilter = !string.IsNullOrWhiteSpace(filter);
         Logs.Verbose($"User {session.User.UserID} wants to list images in '{rawPath}', maxDepth={depth}, sortBy={sortBy}, reverse={sortReverse}, maxInHistory={maxInHistory}, maxScanned={maxScanned}, filter={(hasFilter ? filter : "none")}");
         long timeStart = Environment.TickCount64;
@@ -1009,7 +1009,7 @@ public static class T2IAPI
         [API.APIParameter("Maximum depth (number of recursive folders) to search.")] int depth,
         [API.APIParameter("What to sort the list by - `Name`, `Date`, or `Random`.")] string sortBy = "Name",
         [API.APIParameter("If true, the sorting should be done in reverse.")] bool sortReverse = false,
-        [API.APIParameter("Optional case-insensitive text filter. When set, scans up to MaxImagesScannedInHistory and returns matching files.")] string filter = null)
+        [API.APIParameter("Optional case-insensitive text filter. When set, scans up to UI.History.MaxImagesScanned and returns matching files.")] string filter = null)
     {
         if (!Enum.TryParse(sortBy, true, out ImageHistorySortMode sortMode))
         {

@@ -311,7 +311,7 @@ function scheduleImageHistoryServerFilter() {
         clearTimeout(imageHistoryServerFilterTimer);
         imageHistoryServerFilterTimer = null;
     }
-    if (!getUserSetting('ImageHistoryServerFilter', true)) {
+    if (!getUserSetting('ui.history.serverfilter', true)) {
         return;
     }
     if (!imageHistoryBrowser.filter) {

@@ -74,7 +74,7 @@ function updateCurrentStatusDirect(data) {
         num_backends_waiting = data.waiting_backends;
     }
     let total = num_waiting_gens + num_models_loading + num_live_gens + num_backends_waiting;
-    if (isGeneratingPreviews && num_waiting_gens <= getRequiredElementById('usersettings_maxsimulpreviews').value) {
+    if (isGeneratingPreviews && num_waiting_gens <= getRequiredElementById('usersettings_ui.generate.maxsimulpreviews').value) {
         total = 0;
     }
     getRequiredElementById('alt_interrupt_button').classList.toggle('interrupt-button-none', total == 0);

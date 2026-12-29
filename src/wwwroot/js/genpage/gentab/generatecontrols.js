@@ -49,8 +49,8 @@ function toggleGenerateForever() {
     isGeneratingForever = !isGeneratingForever;
     if (isGeneratingForever) {
         button.innerText = stopGenerateForeverTranslatable.get();
-        let delaySeconds = parseFloat(getUserSetting('generateforeverdelay', '0.1'));
-        let minQueueSize = Math.max(1, parseInt(getUserSetting('generateforeverqueuesize', '1')));
+        let delaySeconds = parseFloat(getUserSetting('ui.generate.generateforeverdelay', '0.1'));
+        let minQueueSize = Math.max(1, parseInt(getUserSetting('ui.generate.generateforeverqueuesize', '1')));
         let delayMs = Math.max(parseInt(delaySeconds * 1000), 1);
         genForeverInterval = setInterval(() => {
             doGenForeverOnce(minQueueSize);
@@ -109,7 +109,7 @@ function needsNewPreview() {
     if (!isGeneratingPreviews) {
         return;
     }
-    let max = getRequiredElementById('usersettings_maxsimulpreviews').value;
+    let max = getRequiredElementById('usersettings_ui.generate.maxsimulpreviews').value;
     if (num_waiting_gens < max) {
         genOnePreview();
     }

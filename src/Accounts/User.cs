@@ -70,24 +70,48 @@ public class User
             Settings.TrySetFieldModified(field, false);
         }
         FDSSection settingsRaw = new(data.RawSettings);
-        // TODO: Legacy format patch from beta 0.9.2!
-        bool? autoCompleteEscapeParens = settingsRaw.GetBool("AutoCompleteEscapeParens", null);
-        if (autoCompleteEscapeParens.HasValue)
-        {
-            settingsRaw.Set("AutoComplete.EscapeParens", autoCompleteEscapeParens.Value);
-        }
-        string autoCompleteSource = settingsRaw.GetString("AutoCompletionsSource", null);
-        if (autoCompleteSource is not null)
-        {
-            settingsRaw.Set("AutoComplete.Source", autoCompleteSource);
-        }
-        string autoCompleteSuffix = settingsRaw.GetString("AutoCompleteSuffix", null);
-        if (autoCompleteSuffix is not null)
-        {
-            settingsRaw.Set("AutoComplete.Suffix", autoCompleteSuffix);
-        }
+        ApplyLegacySettings(settingsRaw);
         Settings.Load(settingsRaw);
         BuildRoles();
+    }
+
+    /// <summary>Updates legacy setting paths for saved users and server defaults.</summary>
+    internal static void ApplyLegacySettings(FDSSection settingsRaw)
+    {
+        void update(string oldPath, string newPath)
+        {
+            if (settingsRaw.GetData(oldPath) is FDSData value)
+            {
+                settingsRaw.SetData(newPath, value);
+            }
+        }
+        // TODO: Legacy format patch from beta 0.9.2!
+        update("AutoCompleteEscapeParens", "AutoComplete.EscapeParens");
+        update("AutoCompletionsSource", "AutoComplete.Source");
+        update("AutoCompleteSuffix", "AutoComplete.Suffix");
+        // TODO: Legacy format patch from beta 0.9.8!
+        update("Language", "UI.Language");
+        update("Theme", "UI.Theme");
+        update("MaxImagesInHistory", "UI.History.MaxImages");
+        update("MaxImagesScannedInHistory", "UI.History.MaxImagesScanned");
+        update("ImageHistoryServerFilter", "UI.History.ServerFilter");
+        update("ImageHistoryUsePreviews", "UI.History.UsePreviews");
+        update("ResetBatchSizeToOne", "UI.Parameters.ResetBatchSizeToOne");
+        update("ParameterMemoryDurationHours", "UI.Parameters.ParameterMemoryDurationHours");
+        update("HintFormat", "UI.Parameters.HintFormat");
+        update("HoverDelaySeconds", "UI.Parameters.HoverDelaySeconds");
+        update("MaxPromptLines", "UI.Parameters.MaxPromptLines");
+        update("CenterImageAlwaysGrow", "UI.OutputView.CenterImageAlwaysGrow");
+        update("AutoSwapImagesIncludesFullView", "UI.OutputView.AutoSwapImagesIncludesFullView");
+        update("ButtonsUnderMainImages", "UI.OutputView.ButtonsUnderMainImages");
+        update("ReuseParamExcludeList", "UI.OutputView.ReuseParamExcludeList");
+        update("ImageMetadataFormat", "UI.OutputView.ImageMetadataFormat");
+        update("UI.InterpretedPromptOnTop", "UI.OutputView.InterpretedPromptOnTop");
+        update("UI.DefaultHideMetadataInFullview", "UI.OutputView.DefaultHideMetadataInFullview");
+        update("MaxSimulPreviews", "UI.Generate.MaxSimulPreviews");
+        update("EnterKeyGenerates", "UI.Generate.EnterKeyGenerates");
+        update("GenerateForeverDelay", "UI.Generate.GenerateForeverDelay");
+        update("GenerateForeverQueueSize", "UI.Generate.GenerateForeverQueueSize");
     }
 
     /// <summary>Save this user's data to the internal user database.</summary>

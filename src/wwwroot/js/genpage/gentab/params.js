@@ -423,7 +423,7 @@ document.addEventListener('click', e => {
 });
 
 function getParamMemoryDays() {
-    return parseFloat(getUserSetting('parametermemorydurationhours', '6')) / 24;
+    return parseFloat(getUserSetting('ui.parameters.parametermemorydurationhours', '6')) / 24;
 }
 
 let readyToPersistPromptArea = false;
@@ -447,7 +447,7 @@ function persistPromptMediaParams() {
 
 /** Re-persist stored parameter values - to avoid some disappearing and others staying */
 function autoRepersistParams() {
-    let hrs = getUserSetting('parametermemorydurationhours', 'none');
+    let hrs = getUserSetting('ui.parameters.parametermemorydurationhours', 'none');
     if (hrs == 'none') { // (Avoid repersisting if the user setting isn't loaded)
         return;
     }
@@ -794,7 +794,7 @@ function genInputs(delay_final = false) {
             }
         }
         let inputBatchSize = document.getElementById('input_batchsize');
-        let shouldResetBatch = getUserSetting('resetbatchsizetoone', false);
+        let shouldResetBatch = getUserSetting('ui.parameters.resetbatchsizetoone', false);
         if (inputBatchSize && shouldResetBatch) {
             inputBatchSize.value = 1;
             triggerChangeFor(inputBatchSize);

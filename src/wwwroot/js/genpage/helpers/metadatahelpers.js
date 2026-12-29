@@ -414,7 +414,7 @@ function getFormattedMetadataEntries(metadata) {
                 prompt = originalPrompt;
             }
             else {
-                if (getUserSetting('ui.interpretedpromptontop', false)) {
+                if (getUserSetting('ui.outputview.interpretedpromptontop', false)) {
                     appendEntries(appendObject({ 'Interpreted Prompt': prompt }), true);
                     appendEntries(appendObject({ 'Original Prompt': originalPrompt }), true);
                 }

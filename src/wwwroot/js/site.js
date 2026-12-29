@@ -768,7 +768,7 @@ function getPopoverElemsFor(id, popover_button) {
     if (!popover_button) {
         return ['', ''];
     }
-    let settingElem = document.getElementById('usersettings_hintformat');
+    let settingElem = document.getElementById('usersettings_ui.parameters.hintformat');
     let format = 'BUTTON';
     if (settingElem) {
         format = settingElem.value;
@@ -780,7 +780,7 @@ function getPopoverElemsFor(id, popover_button) {
         return ['', ` onmouseover="doPopoverHover('${id}')" onmouseout="hidePopoverHover('${id}')"`];
     }
     else if (format == 'HOVER_DELAY') {
-        let seconds = document.getElementById('usersettings_hoverdelayseconds');
+        let seconds = document.getElementById('usersettings_ui.parameters.hoverdelayseconds');
         if (seconds) {
             let delayMs = parseInt(1000 * seconds.value);
             return ['', ` onmouseover="doPopoverHoverDelay('${id}', ${delayMs})" onmouseout="hidePopoverHover('${id}')"`]
@@ -886,7 +886,7 @@ function makeSecretInput(featureid, id, paramid, name, description, value, place
 }
 
 function dynamicSizeTextBox(elem, min=15, altMax = null) {
-    let maxHeight = altMax || parseInt(internalSiteJsGetUserSetting('maxpromptlines', '10'));
+    let maxHeight = altMax || parseInt(internalSiteJsGetUserSetting('ui.parameters.maxpromptlines', '10'));
     elem.style.height = '0px';
     let height = elem.scrollHeight;
     let fontSize = parseFloat(window.getComputedStyle(elem).fontSize);
