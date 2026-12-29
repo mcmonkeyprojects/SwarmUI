@@ -162,7 +162,7 @@ let allowedHtmlTagAttrs = ['href', 'title', 'style'];
 let allowedHtmlFullAttrs = ['target="_blank"', 'target="_new"', 'rel="noopener noreferrer"', 'rel="noopener"', 'rel="noreferrer"', 'rel="ugc"', 'class="translate"'];
 let autoExcludeHtmlAttrs = ['id', 'class'];
 /** Partially escapes HTML, allowing 'basic format' codes (bold, italic, etc) to remain. */
-function safeHtmlOnly(text) {
+function safeHtmlOnly(text, translatable = false) {
     function inner(text) {
         if (text == null) {
             return ['', null];
@@ -223,7 +223,7 @@ function safeHtmlOnly(text) {
         result += newResult;
         suffix = newSuffix;
     }
-    return `<div class="safe-html-only">${result}</div>`;
+    return `<div class="safe-html-only${translatable ? ' translate' : ''}">${result}</div>`;
 }
 
 /** Splits the text around the splitChar, but allowing for "quoted sections" to be contained. */

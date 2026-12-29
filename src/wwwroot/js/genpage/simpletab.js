@@ -200,7 +200,7 @@ class SimpleTab {
                             let infoButton = '';
                             let groupId = param.group.id;
                             if (param.group.description) {
-                                html += `<div class="sui-popover" id="popover_group_${groupId}"><b>${translateableHtml(escapeHtml(param.group.name))}</b>:<br>&emsp;${translateableHtml(safeHtmlOnly(param.group.description))}</div>`;
+                                html += `<div class="sui-popover" id="popover_group_${groupId}"><b>${translateableHtml(escapeHtml(param.group.name))}</b>:<br>&emsp;${safeHtmlOnly(param.group.description, true)}</div>`;
                                 infoButton = `<span class="auto-input-qbutton info-popover-button" onclick="doPopover('group_${groupId}', arguments[0])">?</span>`;
                             }
                             let shouldOpen = getCookie(`group_open_${groupId}`) || (param.group.open ? 'open' : 'closed');
@@ -227,6 +227,7 @@ class SimpleTab {
                     }
                 }
                 areaData[0].innerHTML = html;
+                applyTranslations(areaData[0]);
             }
             this.setNoImage();
             this.browser.fullContentDiv.style.display = 'none';

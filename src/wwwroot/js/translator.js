@@ -17,10 +17,11 @@ class Translatable {
 let neverTranslateCodes = [
     '192.168.', // addresses (eg backends list)
     '--listen', // args (eg backends list)
+    'test/', 'tests/', 'Bad/', // test file paths
     'GeForce RTX', // hardware (eg server info resources)
     'Stable Diffusion XL 1.0 Base', // Models list data
     'sdxlofficial/', // presets list
-    'raw/2024-', 'raw/2025-' // history list
+    'raw/2024-', 'raw/2025-', 'raw/2026-', '2026-' // history list
 ]
 
 /** Safety check for known text keys that definitely shouldn't be translated */
@@ -39,6 +40,14 @@ function translate(text) {
     if (validateTranslationSafety(text, "translate")) {
         return text;
     }
+    return text.split('\n').map(line => {
+        let key = line.trim();
+        return key ? line.replace(key, translateKey) : line;
+    }).join('\n');
+}
+
+/** Looks up one trimmed line and records missing translations. */
+function translateKey(text) {
     let result = translate_keys[text];
     if (!result) {
         translate_keys[text] = "";
@@ -49,7 +58,7 @@ function translate(text) {
 
 function translatable(key) {
     let val = translate_keys[key];
-    if (val) {
+    if (val && !key.includes('\n') && key == key.trim()) {
         return val;
     }
     return new Translatable(key);
@@ -57,6 +66,7 @@ function translatable(key) {
 
 function debugSubmitTranslatables() {
     let keys = Object.keys(translate_keys).concat(Object.keys(known_translatables));
+    keys = keys.flatMap(key => key.split('\n')).map(line => line.trim()).filter(key => key != '');
     genericRequest('DebugLanguageAdd', { set: keys }, data => { });
 }
 
@@ -75,24 +85,19 @@ function applyTranslations(root = null) {
         root = document;
     }
     function doTranslateNow(elem) {
-        if (elem.title) {
-            if (validateTranslationSafety(elem.dataset.pretranslated_title || elem.title, `element title ${elem.id}`)) {
-                return;
+        let title = elem.dataset.pretranslated_title || elem.title;
+        if (elem.title && !validateTranslationSafety(title, `element title ${elem.id}`)) {
+            let translated = translate(title);
+            if (translated != elem.title) {
+                elem.dataset.pretranslated_title = title;
+                elem.title = translated;
             }
-            let translated = translate(elem.dataset.pretranslated_title || elem.title);
-            if (translated == elem.title) {
-                return;
-            }
-            if (!elem.dataset.pretranslated_title) {
-                elem.dataset.pretranslated_title = elem.title;
-            }
-            elem.title = translated;
         }
         if (elem.placeholder) {
             if (validateTranslationSafety(elem.dataset.pretranslated_placeholder || elem.placeholder, `element placeholder ${elem.id}`)) {
                 return;
             }
-            let translated = translate(elem.dataset.pretranslated_placeholder || elem.placeholder);
+            let translated = (elem.dataset.pretranslated_placeholder || elem.placeholder).split(/<[^>]*>/).map(translate).join('');
             if (translated == elem.placeholder) {
                 return;
             }
@@ -106,39 +111,19 @@ function applyTranslations(root = null) {
             if (validateTranslationSafety(elem.dataset.pretranslated || elem.innerHTML, `element textContent ${elem.id}`)) {
                 return;
             }
-            let rawText = elem.innerHTML;
-            let firstBracket = rawText.indexOf('<');
-            let edited = false;
-            if (firstBracket != -1) {
-                edited = true;
-                if (firstBracket > 0 && rawText.substring(0, firstBracket).trim() != "") {
-                    rawText = `<span class="translate">${rawText.substring(0, firstBracket)}</span>${rawText.substring(firstBracket)}`;
+            for (let node of getTextNodesIn(elem)) {
+                if (node.nodeType != Node.TEXT_NODE || node.parentElement.closest('.translate, .translate-no-text') != elem) {
+                    continue;
+                }
+                let data = elem.firstChild == node && elem.lastChild == node ? elem.dataset : node;
+                let original = data.pretranslated ?? node.textContent;
+                let translated = translate(original);
+                if (translated != node.textContent) {
+                    data.pretranslated = original;
+                    elem.dataset.textContentWasTranslated = true;
+                    node.textContent = translated;
                 }
             }
-            let lastEndBracket = rawText.lastIndexOf('>');
-            if (lastEndBracket != -1) {
-                edited = true;
-                if (lastEndBracket < rawText.length - 1 && rawText.substring(lastEndBracket + 1).trim() != "") {
-                    rawText = `${rawText.substring(0, lastEndBracket + 1)}<span class="translate">${rawText.substring(lastEndBracket + 1)}</span>`;
-                }
-            }
-            if (edited) {
-                elem.innerHTML = rawText;
-                elem.classList.add("translate-no-text");
-                for (let subElem of elem.querySelectorAll(".translate")) {
-                    doTranslateNow(subElem);
-                }
-                return;
-            }
-            let translated = translate(elem.dataset.pretranslated || elem.textContent);
-            if (translated == elem.textContent) {
-                return;
-            }
-            if (!elem.dataset.pretranslated) {
-                elem.dataset.pretranslated = elem.textContent;
-            }
-            elem.dataset.textContentWasTranslated = true;
-            elem.textContent = translated;
         }
     }
     for (let elem of root.querySelectorAll(".translate")) {
@@ -172,8 +157,10 @@ function changeLanguage(code) {
 }
 
 function translateableHtml(key) {
-    if (key.replaceAll('<br>', '').includes('<')) {
-        return key;
-    }
-    return `<span class="translate" data-pretranslated="${key.replaceAll('<br>', '')}">${translate(key)}</span>`;
+    return key.split(/(<[^>]*>)/).map((part, i) => {
+        if (i % 2 || !part.trim()) {
+            return part;
+        }
+        return `<span class="translate" data-pretranslated="${part}">${translate(part)}</span>`;
+    }).join('');
 }
