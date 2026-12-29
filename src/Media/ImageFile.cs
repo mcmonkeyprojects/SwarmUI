@@ -9,7 +9,7 @@ using FreneticUtilities.FreneticExtensions;
 namespace SwarmUI.Media;
 
 /// <summary>A still image file. Also encompasses animation file types (eg gif, animated webp, etc.)</summary>
-public class ImageFile : MediaFile
+public class ImageFile : MediaFile, IDisposable
 {
     /// <summary>Creates an image object from a web image data URL string.</summary>
     public static ImageFile FromDataString(string data)
@@ -63,6 +63,16 @@ public class ImageFile : MediaFile
 
     /// <summary>Internal cache of <see cref="ToMagickFrames"/> to avoid reprocessing.</summary>
     public MagickImageCollection _CacheMagick;
+
+    /// <summary>Implements <see cref="IDisposable.Dispose"/>.</summary>
+    public void Dispose()
+    {
+        Interlocked.Exchange(ref _CacheMagick, null)?.Dispose();
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>Counts the frames in an animated-image.</summary>
+    public int FrameCount => _CacheMagick?.Count ?? MagickImageInfo.ReadCollection(RawData).Count();
 
     /// <summary>Gets the decoded frames, owned by this file. Do not dispose or modify these shared images.</summary>
     public MagickImageCollection ToMagickFrames

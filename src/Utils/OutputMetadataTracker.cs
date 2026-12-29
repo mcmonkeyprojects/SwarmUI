@@ -230,7 +230,7 @@ public static class OutputMetadataTracker
                 {
                     byte[] data = File.ReadAllBytes(file);
                     fileData = data;
-                    ImageFile img = new Image(data, MediaType.GetByExtension(ext));
+                    using ImageFile img = new Image(data, MediaType.GetByExtension(ext));
                     if (ext == "webp" && img.ToMagickFrames.Count == 1)
                     {
                         fileData = img.ToMetadataJpg()?.RawData;
@@ -288,7 +288,7 @@ public static class OutputMetadataTracker
                 }
                 else
                 {
-                    ImageFile newFile = new Image(data, MediaType.GetByExtension(target.AfterLast('.')));
+                    using ImageFile newFile = new Image(data, MediaType.GetByExtension(target.AfterLast('.')));
                     fileData = newFile.ToMetadataJpg()?.RawData;
                 }
             }
