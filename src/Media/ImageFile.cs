@@ -64,10 +64,26 @@ public class ImageFile : MediaFile, IDisposable
     /// <summary>Internal cache of <see cref="ToMagickFrames"/> to avoid reprocessing.</summary>
     public MagickImageCollection _CacheMagick;
 
+    /// <summary>Estimated bytes reported to the GC for the cached frames.</summary>
+    public long _cachePressure;
+
+    ~ImageFile()
+    {
+        if (_cachePressure > 0)
+        {
+            GC.RemoveMemoryPressure(_cachePressure);
+        }
+    }
+
     /// <summary>Implements <see cref="IDisposable.Dispose"/>.</summary>
     public void Dispose()
     {
         Interlocked.Exchange(ref _CacheMagick, null)?.Dispose();
+        long bytes = Interlocked.Exchange(ref _cachePressure, 0);
+        if (bytes > 0)
+        {
+            GC.RemoveMemoryPressure(bytes);
+        }
         GC.SuppressFinalize(this);
     }
 
@@ -95,6 +111,12 @@ public class ImageFile : MediaFile, IDisposable
                                 {
                                     RestoreWebpFrameDelays(images);
                                 }
+                            }
+                            long bytes = images.Sum(frame => (long)frame.Width * frame.Height * frame.ChannelCount * sizeof(ushort));
+                            if (bytes > 0)
+                            {
+                                GC.AddMemoryPressure(bytes);
+                                _cachePressure = bytes;
                             }
                             _CacheMagick = images;
                         }
