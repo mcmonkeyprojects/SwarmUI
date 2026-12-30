@@ -4,7 +4,7 @@ using SwarmUI.Utils;
 namespace SwarmUI.Media;
 
 /// <summary>Base class, represents a single media data file.</summary>
-public class MediaFile
+public class MediaFile : IDisposable
 {
     /// <summary>The raw binary data.</summary>
     public byte[] RawData;
@@ -24,7 +24,6 @@ public class MediaFile
         return $"data:{Type.MimeType};base64,{AsBase64}";
     }
 
-
     /// <summary>Returns the metadata from this media file, or null if none.</summary>
     public virtual string GetMetadata()
     {
@@ -41,5 +40,11 @@ public class MediaFile
     public override string ToString()
     {
         return $"MediaFile({Type}, {RawData.Length} bytes)";
+    }
+
+    /// <summary>Implements <see cref="IDisposable.Dispose"/>.</summary>
+    public virtual void Dispose()
+    {
+        GC.SuppressFinalize(this);
     }
 }

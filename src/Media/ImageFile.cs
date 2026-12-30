@@ -75,8 +75,8 @@ public class ImageFile : MediaFile, IDisposable
         }
     }
 
-    /// <summary>Implements <see cref="IDisposable.Dispose"/>.</summary>
-    public void Dispose()
+    /// <inheritdoc/>
+    public override void Dispose()
     {
         Interlocked.Exchange(ref _CacheMagick, null)?.Dispose();
         long bytes = Interlocked.Exchange(ref _cachePressure, 0);

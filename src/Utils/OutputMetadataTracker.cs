@@ -393,7 +393,8 @@ public static class OutputMetadataTracker
                     return null;
                 }
                 MediaType type = MediaType.GetByExtension(ext);
-                fileData = type.MetaType.FromRawData(data, type).GetMetadata();
+                using MediaFile media = type.MetaType.FromRawData(data, type);
+                fileData = media.GetMetadata();
             }
             string subPath = file.StartsWith(root) ? file[root.Length..] : Path.GetRelativePath(root, file);
             subPath = subPath.Replace('\\', '/').Trim('/');
